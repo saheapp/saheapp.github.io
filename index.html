@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.6.7</title>
+  <title>Sahe · Stefkoar Sahe v4.9.0</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -709,6 +709,25 @@
     @keyframes fx-sheet { from { transform: translateY(55%); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
     @keyframes fx-pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
+
+    /* ===== v4.7.0 · Globo, gestos y marcas del rival ===== */
+    .char-bubble { position: absolute; left: 8px; top: calc(100% + 6px); max-width: min(92%, 340px); z-index: 45; pointer-events: none; padding: .5rem .8rem; border-radius: 14px 14px 14px 4px; font-size: 12.5px; line-height: 1.35; font-weight: 600; color: #fff; background-color: rgb(var(--ob-800)); border: 1px solid rgb(var(--ob-700)); box-shadow: 0 6px 18px rgb(0 0 0 / .35); opacity: 0; transform: translateY(-4px); transition: opacity .18s ease, transform .18s ease; }
+    .char-bubble.on { opacity: 1; transform: none; }
+    html.light .char-bubble { color: #171827; }
+    #opp-avatar { transition: transform .2s ease; }
+    #opp-avatar.react-happy { animation: char-happy .9s ease 2; }
+    #opp-avatar.react-hurt { animation: char-hurt .5s ease 2; }
+    #opp-avatar.react-think { animation: char-think 1.2s ease 1; }
+    #opp-avatar.react-sad { animation: char-sad 1.4s ease 1; }
+    .char-mark { position: absolute; left: 24px; top: -8px; z-index: 5; pointer-events: none; animation: char-mark-in .3s ease; }
+    #opp-avatar.react-growl { animation: char-growl .35s ease 5; }
+    @keyframes char-growl { 0%, 100% { transform: none; } 25% { transform: translateX(-3px) scale(1.1); filter: saturate(1.6) hue-rotate(-12deg); } 75% { transform: translateX(3px) scale(1.1); } }
+    @keyframes char-happy { 0%, 100% { transform: none; } 35% { transform: translateY(-5px) scale(1.18); } 70% { transform: translateY(0) scale(1.05); } }
+    @keyframes char-hurt { 0%, 100% { transform: none; } 25% { transform: translateX(-4px) rotate(-6deg); } 75% { transform: translateX(4px) rotate(6deg); } }
+    @keyframes char-think { 0%, 100% { transform: none; } 30% { transform: rotate(-9deg) scale(1.06); } 70% { transform: rotate(7deg) scale(1.06); } }
+    @keyframes char-sad { 0% { transform: none; } 30%, 80% { transform: translateY(3px) rotate(-8deg) scale(.94); } 100% { transform: none; } }
+    @keyframes char-mark-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
     /* ===== v4.6.7 · Reacciones con iconos propios ===== */
     .rx { width: 1em; height: 1em; display: block; overflow: visible; flex: none; }
     .react-tray { max-width: 330px; touch-action: none; }
@@ -982,7 +1001,7 @@
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.6.7</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.9.0</p>
   </div>
 
   <!-- =====================================================================
@@ -1031,7 +1050,7 @@
           </button>
           <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-obsidian-800 shrink-0">
             <span class="text-base font-extrabold tracking-tight text-white">Sahe</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.6.7</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.9.0</span>
           </div>
         </div>
       </div>
@@ -1079,11 +1098,14 @@
       <section id="view-lessons" class="hidden max-w-2xl mx-auto"><div id="lessons-box" class="space-y-3"></div></section>
       <section id="view-lesson" class="hidden max-w-xl mx-auto"><div id="lesson-box" class="space-y-3"></div></section>
 
+      <section id="view-lab" class="hidden max-w-xl mx-auto"><div id="lab-box" class="space-y-3"></div></section>
+
       <section id="view-book" class="hidden max-w-3xl mx-auto"><div id="book-box" class="space-y-4"></div></section>
       <section id="view-play" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="board-col lg:col-span-7 flex flex-col items-center">
           <!-- Opponent Bar -->
-          <div class="w-full max-w-[540px] flex items-center justify-between glass-card bg-obsidian-900 border border-obsidian-800 rounded-2xl p-2.5 sm:p-3 mb-2.5 gap-2">
+          <div class="w-full max-w-[540px] flex items-center justify-between glass-card bg-obsidian-900 border border-obsidian-800 rounded-2xl p-2.5 sm:p-3 mb-2.5 gap-2 relative">
+            <div id="opp-bubble" class="char-bubble" role="status" aria-live="polite"></div>
             <div class="flex items-center gap-2.5 min-w-0">
               <div id="opp-avatar" onclick="tapMentor()" class="w-9 h-9 rounded-full bg-obsidian-800 border border-obsidian-700 flex items-center justify-center text-sm font-bold text-violet-400 shrink-0">H</div>
               <div class="min-w-0">
@@ -1326,10 +1348,10 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h2 class="text-xl font-extrabold text-white">Modo Historia · Crónicas de Sahe</h2>
-              <p class="text-xs text-gray-400">8 capítulos con 3 niveles progresivos cada uno (24 niveles). No altera tu Elo.</p>
+              <p class="text-xs text-gray-400">12 capítulos con 3 niveles progresivos cada uno (36 niveles). No altera tu Elo.</p>
             </div>
             <span id="story-progress-badge" class="px-3 py-1.5 rounded-xl bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-bold">
-              0 / 24 Completados
+              0 / 36 Completados
             </span>
           </div>
           <div id="story-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -1691,6 +1713,12 @@
             <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Sonido de notificaciones</p><p class="text-[11px] text-gray-400">Si lo apagas, las notificaciones llegan y se ven igual, pero sin sonar.</p></div><button type="button" id="panel-notify" role="switch" aria-checked="false" onclick="toggleNotifySound()" class="panel-switch text-white">Activado</button></div>
             <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Efectos reducidos</p><p class="text-[11px] text-gray-400">Fondos sólidos, sin animaciones, desenfoques ni brillos. Puede ayudar en teléfonos modestos.</p></div><button type="button" id="fx-btn" role="switch" aria-checked="false" onclick="toggleEffects()" class="panel-switch text-white">Desactivados</button></div>
           </div>
+          <div class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800">
+            <h3 class="text-sm font-extrabold text-violet-400 mb-1">Configuración de personajes</h3>
+            <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Gestos</p><p class="text-[11px] text-gray-400">El rival reacciona en su retrato: se alegra, se queja o piensa según la partida.</p></div><button type="button" id="panel-char-gestures" role="switch" aria-checked="false" onclick="toggleCharPref('gestures')" class="panel-switch text-white">Activado</button></div>
+            <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Sonidos de personajes</p><p class="text-[11px] text-gray-400">Cada rival tiene su propia voz. Respetan el interruptor de sonidos del juego.</p></div><button type="button" id="panel-char-sounds" role="switch" aria-checked="false" onclick="toggleCharPref('sounds')" class="panel-switch text-white">Activado</button></div>
+            <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Frases</p><p class="text-[11px] text-gray-400">Un globo de texto con lo que dice el rival al capturar, dar jaque o terminar la partida.</p></div><button type="button" id="panel-char-phrases" role="switch" aria-checked="false" onclick="toggleCharPref('phrases')" class="panel-switch text-white">Activado</button></div>
+          </div>
           <div id="panel-personal" class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800">
             <h3 class="text-sm font-extrabold text-violet-400 mb-1">Personalización</h3>
             <label class="import-choice"><input type="checkbox" id="import-personalize" onchange="toggleImportPersonalize(this.checked)"><span><b>Personalizar con mis importadas</b></span></label>
@@ -1936,7 +1964,7 @@
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.6.7</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.9.0</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -1981,6 +2009,7 @@
               <button onclick="menuNavigate('story')" data-view="story" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Historia</span></button>
               <button onclick="menuNavigate('modes')" data-view="modes" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Modos de juego</span></button>
               <button onclick="menuNavigate('puzzles')" data-view="puzzles" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Puzzles</span></button>
+              <button onclick="menuNavigate('lab')" data-view="lab" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Tableros experimentales</span></button>
             </div>
           </div>
           <div>
@@ -2452,7 +2481,7 @@
     <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 rounded-3xl bg-obsidian-900 border border-obsidian-700 space-y-3">
       <div class="flex items-center justify-between gap-3"><h3 class="text-base font-bold text-white">Licencias de software</h3><button onclick="closeLicenses()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Cerrar</button></div>
       <h4 class="text-sm font-bold text-white pt-1">Sahe</h4>
-      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.6.7, 1 de diciembre de 2026.</p>
+      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.9.0, 2 de diciembre de 2026.</p>
       <p class="text-xs text-gray-300"><b>Propósito:</b> Sahe nace para jugar y aprender ajedrez entre amigos. Es la intención de quien la hizo, no una condición de la licencia: la GPL permite usar el código para cualquier fin.</p>
       <h4 class="text-sm font-bold text-white pt-1">Cómo conseguir el código</h4>
       <p class="text-xs text-gray-300"><b>Sahe:</b> el propio archivo HTML es su código y se puede abrir con un editor de texto.</p>
@@ -3622,8 +3651,22 @@ Public License instead of this License.  But first, please read
       { id: 'aeliana', name: 'Aeliana', title: 'Cap. 5 · Dama de las Diagonales', elo: 850, desc: 'Domina el tablero con la pareja de alfiles.', levels: ['Corte Diagonal', 'Fianchetto Supremo', 'Precisión Cristalina'] },
       { id: 'gorhild', name: 'Gorhild', title: 'Cap. 6 · Bastión del Norte', elo: 1000, desc: 'Contraataque letal tras absorber la presión.', levels: ['Escudo de Hierro', 'Fortaleza Inexpugnable', 'Contragolpe Pesado'] },
       { id: 'adelheyd', name: 'Adelheyd', title: 'Cap. 7 · Estratega Imperial', elo: 1200, desc: 'Calcula transiciones exactas al final.', levels: ['Control Profiláctico', 'Ventaja Microscópica', 'Ejecución Magistral'] },
-      { id: 'henckel', name: 'Henckel', title: 'Cap. 8 · El Espejo Supremo', elo: 1350, desc: 'La prueba definitiva del mentor de Sahe.', levels: ['Reflejo Táctico', 'Juicio Quirúrgico', 'Evolución Total'] }
+      { id: 'henckel', name: 'Henckel', title: 'Cap. 8 · El Espejo Supremo', elo: 1350, desc: 'La prueba definitiva del mentor de Sahe.', levels: ['Reflejo Táctico', 'Juicio Quirúrgico', 'Evolución Total'] },
+      { id: 'kommi', name: 'Kommi', title: 'Cap. 9 · El Gato Embaucador', elo: 1450, desc: 'Te aconseja con dulzura... hasta que le quitas ventaja.', levels: ['Consejo Amistoso', 'Zarpazo Inesperado', 'Maullido Final'] },
+      { id: 'eunice', name: 'Eunice', title: 'Cap. 10 · La del Club', elo: 1650, desc: 'Enroca pronto y ataca con combinaciones rápidas.', levels: ['Enroque Relámpago', 'Combinación del Club', 'Final de Precisión'] },
+      { id: 'lang', name: 'Lang', title: 'Cap. 11 · El Muro', elo: 1850, desc: 'Defensa de veterano: paciencia y finales largos.', levels: ['Primera Piedra', 'Río Paciente', 'Muro Inquebrantable'] },
+      { id: 'turco', name: 'El Turco', title: 'Cap. 12 · El Autómata', elo: 2150, desc: 'La máquina de ajedrez más famosa de la historia.', levels: ['Engranajes en Marcha', 'Cajón de Misterios', 'El Último Jaque'] }
     ];
+    /* v4.8.0 · Segunda parte: se abre al vencer a Henckel */
+    const STORY_PART2 = ['kommi', 'eunice', 'lang', 'turco'];
+    const STORY_STYLE = { kommi: 'Posicional', eunice: 'Ofensivo', lang: 'Defensivo', turco: 'Maestro' };
+    /* v4.9.0 · Los niveles se abren en orden: solo el nivel 1 de Anton está abierto desde el principio */
+    const STORY_ORDER = STORY_CHAPTERS.flatMap(c => c.levels.map((l, i) => `${c.id}_${i}`));
+    const storyOpen = (key, u) => {
+      const done = (u && u.storyCompleted) || [], i = STORY_ORDER.indexOf(key);
+      return i === 0 || (i > 0 && (done.includes(key) || done.includes(STORY_ORDER[i - 1])));
+    };
+    const storyLocked = (id, u) => !storyOpen(`${id}_0`, u);
 
     /* ===== v3.19.0 · Colección de personajes y premios secretos (arte propio en SVG) ===== */
     const artUrl = svg => `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')}')`;
@@ -3705,6 +3748,29 @@ Public License instead of this License.  But first, please read
     const COLLECTION_BOTS = [['anton', 'Anton', 'Llamas rojas'], ['cosima', 'Cosima', 'Planos de arquitecta'], ['falishadine', 'Falishadine', 'Saltos de caballo'], ['erot', 'Erot', 'Avance de peones'], ['aeliana', 'Aeliana', 'Diagonales de cristal'], ['gorhild', 'Gorhild', 'Fortaleza'], ['adelheyd', 'Adelheyd', 'Corona real']];
     const COLLECTION_PRICES = { frame: 300, banner: 350, chat: 300 };
 
+    /* ===== v4.9.0 · Paquetes de la segunda parte (se ganan en la Historia) ===== */
+    const paw = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".32"><ellipse cx="0" cy="6" rx="9" ry="7"/><circle cx="-10" cy="-5" r="3.500"/><circle cx="-3.500" cy="-10" r="3.500"/><circle cx="3.500" cy="-10" r="3.500"/><circle cx="10" cy="-5" r="3.500"/></g>`;
+    const gearArt = (c = '#C9A227') => spin(8, `<rect x="43" y="3" width="14" height="17" rx="2" fill="${c}"/>`) + `<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="11"/><circle cx="50" cy="50" r="9" fill="${c}"/>`;
+    Object.assign(FRAME_ART, {
+      bot_kommi: ['#f8fafc', '#93c5fd', '<path d="M20 24L24 3l17 12z" fill="#fbf9f4" stroke="#cfc9bd" stroke-width="1.500"/><path d="M80 24L76 3 59 15z" fill="#fbf9f4" stroke="#cfc9bd" stroke-width="1.500"/><path d="M25 17l1-8 7 5zM75 17l-1-8-7 5z" fill="#f2b8b8"/>' + spin(20, '<circle cx="50" cy="3" r="3" fill="#fbf9f4"/>', 9)],
+      bot_eunice: ['#B7CDB4', '#6f8f6a', spin(12, '<rect x="47" y="0" width="6" height="6" fill="#1f1f24"/>') + '<g fill="none" stroke="#1f1f24" stroke-width="3" stroke-linecap="round"><circle cx="77" cy="77" r="10" fill="#fff" fill-opacity=".45"/><path d="M84 84l9 9"/></g>'],
+      bot_lang: ['#a3a39a', '#4a4a42', spin(9, '<ellipse cx="50" cy="4" rx="8" ry="5" fill="#d8d8d2" stroke="#3a3a33" stroke-width="1"/>') + '<path d="M14 80q9-6 18 0t18 0 18 0 18 0" fill="none" stroke="#9db4c0" stroke-width="2.500" opacity=".8"/>'],
+      bot_turco: ['#e6c35a', '#7a5a1c', spin(12, '<path d="M46 0h8l2 8H44z" fill="#C9A227" stroke="#5a3f0f" stroke-width="1"/>') + '<circle cx="50" cy="50" r="41.500" fill="none" stroke="#5a3f0f" stroke-width="1.500" stroke-dasharray="3 3"/><path d="M36 14q14-12 28 0z" fill="#B3262E"/>']
+    });
+    Object.assign(BANNER_ART, {
+      bot_kommi: () => scene('#0b1a33', '#27507f', paw(60, 150, 1.3) + paw(130, 95, 1) + paw(215, 160, 1.2) + paw(300, 70, 1.1) + paw(360, 150, 1.3) + `<circle cx="470" cy="120" r="46" fill="#f9a8d4"/><path d="M430 100q40 20 82 0M426 125q44 22 88 0M440 150q30 14 62 -4M452 82q22 30 8 78" fill="none" stroke="#be185d" stroke-width="3" opacity=".7"/><g stroke="#f8fafc" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M540 24l22 90M556 20l22 90M572 26l22 90"/></g>`),
+      bot_eunice: () => scene('#17221a', '#4f6b4b', spread(14, i => spread(5, j => (i + j) % 2 ? '' : `<rect x="${i * 44 - 10}" y="${j * 44 - 12}" width="44" height="44" fill="#B7CDB4" opacity=".18"/>`)) + `<g fill="none" stroke="#B7CDB4" stroke-width="8" stroke-linecap="round"><circle cx="450" cy="90" r="52" fill="#fff" fill-opacity=".1"/><path d="M488 128l50 52"/></g>` + place(95, 40, 1.1, ART.knight('#e8f0e5'), .9) + place(235, 70, .8, ART.pawn('#e8f0e5'), .8)),
+      bot_lang: () => scene('#1c1c17', '#6b6a60', `<circle cx="470" cy="62" r="32" fill="#e7d8a4" opacity=".7"/><path d="M0 120q75-24 150 0t150 0 150 0 150 0v40H0z" fill="#7d97a3" opacity=".55"/><path d="M0 150q75-18 150 0t150 0 150 0 150 0v50H0z" fill="#9db4c0" opacity=".45"/>` + `<g fill="#8a8a82" stroke="#2c2c26" stroke-width="2"><rect x="20" y="132" width="86" height="40" rx="6"/><rect x="110" y="150" width="70" height="38" rx="6"/><rect x="56" y="96" width="78" height="38" rx="6"/><rect x="430" y="140" width="96" height="44" rx="6"/><rect x="480" y="102" width="76" height="40" rx="6"/></g>`),
+      bot_turco: () => scene('#2a1a08', '#a47a2e', `<g opacity=".55">${place(40, 20, 1.3, gearArt('#C9A227'), .8)}${place(420, 30, 1.7, gearArt('#7a5a1c'), .9)}${place(300, 90, .9, gearArt('#e6c35a'), .8)}</g>` + spread(15, i => `<rect x="${i * 40}" y="172" width="40" height="28" fill="${i % 2 ? '#3b2a1a' : '#f0e6d0'}" opacity=".85"/>`) + `<path d="M0 0h70q-20 60 0 120t-30 80H0z" fill="#8a1c24"/><path d="M600 0h-70q20 60 0 120t30 80h40z" fill="#8a1c24"/>`)
+    });
+    Object.assign(CHAT_ART, {
+      bot_kommi: ['#0b1a33', '#2f6fb5', '#fff', '#16315a', '#dbeafe', '#f8fafc', '<g fill="#f8fafc"><ellipse cx="50" cy="64" rx="22" ry="18"/><circle cx="23" cy="40" r="9"/><circle cx="40" cy="22" r="9"/><circle cx="60" cy="22" r="9"/><circle cx="77" cy="40" r="9"/></g>'],
+      bot_eunice: ['#17221a', '#4f7a52', '#fff', '#243a27', '#e4f0e1', '#B7CDB4', '<g fill="none" stroke="#B7CDB4" stroke-width="8" stroke-linecap="round"><circle cx="42" cy="42" r="27"/><path d="M62 62l26 26"/></g>'],
+      bot_lang: ['#1c1c17', '#6b6a60', '#fff', '#33332c', '#e8e6dc', '#c9c9c4', '<g fill="#c9c9c4"><rect x="8" y="62" width="40" height="26" rx="6"/><rect x="52" y="62" width="40" height="26" rx="6"/><rect x="28" y="32" width="44" height="26" rx="6"/></g>'],
+      bot_turco: ['#2a1a08', '#8a6a1f', '#fff', '#44300f', '#f6ecd0', '#C9A227', gearArt()]
+    });
+    const COLLECTION_PART2 = [['kommi', 'Kommi', 'Pelaje y zarpazos'], ['eunice', 'Eunice', 'Club de ajedrez'], ['lang', 'Lang', 'Muro y río'], ['turco', 'El Turco', 'Autómata']];
+
     (function installCosmetics() {
       let css = ANNIVERSARY_CSS;
       const addFrame = (id, name, extra) => {
@@ -3727,6 +3793,13 @@ Public License instead of this License.  But first, please read
         addFrame(id, `Marco de ${name}`, { price: COLLECTION_PRICES.frame, bot: key });
         PRESET_BANNERS.push({ id, name: `Fondo de ${name}`, price: COLLECTION_PRICES.banner, bot: key, css: BANNER_ART[id]() });
         addChat(id, `Chat de ${name}`, { price: COLLECTION_PRICES.chat, bot: key });
+      });
+      /* Segunda parte: no se compran, se ganan al pasar los niveles 1, 2 y 3 del capítulo */
+      COLLECTION_PART2.forEach(([key, name]) => {
+        const id = `bot_${key}`;
+        addFrame(id, `Marco de ${name}`, { price: 0, bot: key, story: key });
+        PRESET_BANNERS.push({ id, name: `Fondo de ${name}`, price: 0, secret: true, bot: key, story: key, css: BANNER_ART[id]() });
+        addChat(id, `Chat de ${name}`, { price: 0, bot: key, story: key });
       });
       PRESET_BANNERS.push({ id: 'sec_henckel', name: 'Incógnitas de Henckel', price: 0, secret: true, fx: 'banner-fall', css: `${questionTile()} 0 0 / 180px 180px repeat, #000` });
       PRESET_BANNERS.push({ id: 'sec_library', name: 'Biblioteca', price: 0, secret: true, css: BANNER_ART.sec_library() });
@@ -4071,7 +4144,90 @@ const henckel=wrap(
  <text x="100" y="119" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800" fill="#ddd6fe">?</text>
  <path d="M68 144l32 22 32-22M100 166v34" stroke="#5b4fc0" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="M91 178h18v6h-5l3 12H93l3-12h-5z" fill="#c4b5fd"/><circle cx="100" cy="173" r="5" fill="#c4b5fd"/>`);
-const all={anton,cosima,falishadine,erot,aeliana,gorhild,adelheyd,henckel};
+/* ---------- v4.8.0 · SEGUNDA PARTE: Kommi, Eunice, Lang y El Turco ---------- */
+const kommi=wrap(
+ RG('k-bg',[[0,'#dbeafe'],[.5,'#7aa7d9'],[1,'#1b3555']],'cx=".5" cy=".38" r=".8"'),
+ `<rect width="200" height="200" fill="url(#k-bg)"/>
+ <g fill="#fff" fill-opacity=".55"><circle cx="30" cy="40" r="2"/><circle cx="172" cy="34" r="2.4"/><circle cx="24" cy="110" r="1.6"/><circle cx="178" cy="100" r="1.8"/></g>
+ <g transform="translate(2,14) scale(1.15)">
+ <ellipse cx="85" cy="136" rx="52" ry="24" fill="#F4F1EA" stroke="#CFC9BD"/>
+ <polygon points="38,56 44,16 74,40" fill="#FBF9F4" stroke="#CFC9BD"/><polygon points="132,56 126,16 96,40" fill="#FBF9F4" stroke="#CFC9BD"/>
+ <polygon points="46,46 49,28 64,40" fill="#F2B8B8"/><polygon points="124,46 121,28 106,40" fill="#F2B8B8"/>
+ <circle cx="36" cy="92" r="11" fill="#FBF9F4"/><circle cx="40" cy="106" r="10" fill="#FBF9F4"/><circle cx="134" cy="92" r="11" fill="#FBF9F4"/><circle cx="130" cy="106" r="10" fill="#FBF9F4"/>
+ <ellipse cx="85" cy="82" rx="54" ry="44" fill="#FBF9F4" stroke="#CFC9BD"/>
+ <circle cx="58" cy="78" r="13" fill="#D98A2B"/><circle cx="112" cy="78" r="13" fill="#D98A2B"/>
+ <circle cx="58" cy="78" r="6.5" fill="#1A1A1A"/><circle cx="112" cy="78" r="6.5" fill="#1A1A1A"/>
+ <circle cx="62" cy="74" r="2.5" fill="#fff"/><circle cx="116" cy="74" r="2.5" fill="#fff"/>
+ <polygon points="79,92 91,92 85,99" fill="#E8909A"/>
+ <path d="M85 99V103M85 103Q80 108 74 104M85 103Q90 108 96 104" stroke="#9A8A80" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ <path d="M52 100L20 95M52 105L22 109M118 100L150 95M118 105L148 109" stroke="#B5B0A6" stroke-width="1" fill="none"/>
+ </g>`);
+const eunice=wrap(
+ RG('e-bg',[[0,'#eef4ec'],[.5,'#8fae8b'],[1,'#22301f']],'cx=".5" cy=".38" r=".8"'),
+ `<rect width="200" height="200" fill="url(#e-bg)"/>
+ <g stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"><path d="M16 34h26M158 28h28M22 168h22M160 160h26"/></g>
+ <g transform="translate(2,14) scale(1.15)">
+ <path d="M45,70 Q45,28 85,26 Q125,28 125,70 L132,136 L38,136 Z" fill="#B7CDB4" stroke="#8FAE8B"/>
+ <path d="M28,152 Q34,124 64,118 L106,118 Q136,124 142,152 Z" fill="#1F1F24"/>
+ <rect x="78" y="106" width="14" height="16" fill="#F7E6DA"/>
+ <polygon points="66,118 85,142 104,118 96,118 85,130 74,118" fill="#fff"/>
+ <ellipse cx="85" cy="84" rx="32" ry="38" fill="#F7E6DA" stroke="#E0C8B8"/>
+ <path d="M51,82 Q49,40 85,38 Q121,40 119,82 L109,64 L97,78 L86,60 L74,78 L62,64 Z" fill="#B7CDB4" stroke="#8FAE8B"/>
+ <path d="M50,80 L47,126 L60,120 L58,84 Z" fill="#B7CDB4" stroke="#8FAE8B"/><path d="M120,80 L123,126 L110,120 L112,84 Z" fill="#B7CDB4" stroke="#8FAE8B"/>
+ <circle cx="69" cy="90" r="14" fill="#fff" fill-opacity=".35" stroke="#3B3B3B" stroke-width="2"/><circle cx="101" cy="90" r="14" fill="#fff" fill-opacity=".35" stroke="#3B3B3B" stroke-width="2"/>
+ <path d="M83 90H87M55 88L49 85M115 88L121 85" stroke="#3B3B3B" stroke-width="2" fill="none"/>
+ <ellipse cx="69" cy="91" rx="6.5" ry="8" fill="#6B4226"/><ellipse cx="101" cy="91" rx="6.5" ry="8" fill="#6B4226"/>
+ <ellipse cx="69" cy="92" rx="3" ry="4.5" fill="#2A1608"/><ellipse cx="101" cy="92" rx="3" ry="4.5" fill="#2A1608"/>
+ <circle cx="71" cy="88" r="2" fill="#fff"/><circle cx="103" cy="88" r="2" fill="#fff"/>
+ <circle cx="58" cy="104" r="5" fill="#F2C4C0" fill-opacity=".6"/><circle cx="112" cy="104" r="5" fill="#F2C4C0" fill-opacity=".6"/>
+ <path d="M80 110Q85 114 90 110" stroke="#C47A7A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ </g>`);
+const lang=wrap(
+ RG('l-bg',[[0,'#e4dfd2'],[.5,'#908f86'],[1,'#26261f']],'cx=".5" cy=".38" r=".8"'),
+ `<rect width="200" height="200" fill="url(#l-bg)"/>
+ <g fill="#fff" fill-opacity=".18"><rect x="14" y="132" width="34" height="14"/><rect x="24" y="118" width="26" height="14"/><rect x="152" y="140" width="34" height="14"/><rect x="160" y="126" width="26" height="14"/></g>
+ <g transform="translate(2,14) scale(1.15)">
+ <path d="M25,152 Q32,124 62,118 L108,118 Q138,124 145,152 Z" fill="#8A8A82"/>
+ <rect x="75" y="104" width="20" height="16" fill="#D9B590"/>
+ <polygon points="66,118 85,142 104,118 96,118 85,130 74,118" fill="#EDE9DF"/>
+ <circle cx="85" cy="140" r="2" fill="#5F5F58"/><circle cx="85" cy="148" r="2" fill="#5F5F58"/>
+ <circle cx="51" cy="84" r="7" fill="#E6C7A4" stroke="#C9A880"/><circle cx="119" cy="84" r="7" fill="#E6C7A4" stroke="#C9A880"/>
+ <ellipse cx="85" cy="80" rx="34" ry="40" fill="#E6C7A4" stroke="#C9A880"/>
+ <path d="M52,68 Q49,92 55,102 L59,76 Z" fill="#C9C9C4"/><path d="M118,68 Q121,92 115,102 L111,76 Z" fill="#C9C9C4"/>
+ <path d="M47,62 Q50,26 85,24 Q120,26 123,62 Z" fill="#6B6A64"/><path d="M42,64 Q85,50 128,64 L120,72 Q85,62 50,72 Z" fill="#55544F"/>
+ <ellipse cx="70" cy="82" rx="7" ry="4.5" fill="#fff"/><ellipse cx="100" cy="82" rx="7" ry="4.5" fill="#fff"/>
+ <circle cx="70" cy="83" r="2.8" fill="#3A2A1A"/><circle cx="100" cy="83" r="2.8" fill="#3A2A1A"/>
+ <path d="M62 80Q70 75 78 80M92 80Q100 75 108 80" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+ <path d="M60 72L78 70M92 70L110 72" stroke="#B8B8B2" stroke-width="4" stroke-linecap="round"/>
+ <path d="M85 84Q81 94 85 97" stroke="#C9A07A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ <path d="M60 102Q73 93 85 99Q97 93 110 102Q97 110 85 105Q73 110 60 102Z" fill="#CFCFCA" stroke="#A9A9A4"/>
+ </g>`);
+const turco=wrap(
+ RG('t-bg',[[0,'#f3e6c4'],[.5,'#b8923f'],[1,'#33220d']],'cx=".5" cy=".38" r=".8"'),
+ `<rect width="200" height="200" fill="url(#t-bg)"/>
+ <g fill="none" stroke="#7a5a1c" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 3"><circle cx="30" cy="48" r="14"/><circle cx="172" cy="40" r="10"/><circle cx="168" cy="102" r="16"/></g>
+ <g transform="translate(2,14) scale(1.15)">
+ <rect x="12" y="130" width="146" height="22" fill="#7A4A24"/>
+ <rect x="30" y="122" width="15" height="8" fill="#F0E6D0"/><rect x="45" y="122" width="15" height="8" fill="#3B2A1A"/><rect x="60" y="122" width="15" height="8" fill="#F0E6D0"/><rect x="75" y="122" width="15" height="8" fill="#3B2A1A"/><rect x="90" y="122" width="15" height="8" fill="#F0E6D0"/><rect x="105" y="122" width="15" height="8" fill="#3B2A1A"/><rect x="120" y="122" width="15" height="8" fill="#F0E6D0"/>
+ <circle cx="26" cy="141" r="7" fill="none" stroke="#C9A227" stroke-width="3" stroke-dasharray="3 2"/><circle cx="144" cy="141" r="7" fill="none" stroke="#C9A227" stroke-width="3" stroke-dasharray="3 2"/>
+ <path d="M36,124 Q40,104 68,98 L102,98 Q130,104 134,124 Z" fill="#2B4C8C"/>
+ <path d="M85,98V124M70,98L85,112L100,98" stroke="#C9A227" stroke-width="2" fill="none"/>
+ <rect x="76" y="92" width="18" height="10" fill="#DDB080"/>
+ <ellipse cx="85" cy="76" rx="28" ry="32" fill="#DDB080" stroke="#B88C5C"/>
+ <path d="M52,64 Q52,26 85,24 Q118,26 118,64 Q85,50 52,64 Z" fill="#B3262E"/>
+ <path d="M57,48 Q85,32 113,48M55,58 Q85,42 115,58" stroke="#8A1A21" stroke-width="1.5" fill="none"/>
+ <path d="M85,44 Q92,24 106,18 Q98,32 90,46 Z" fill="#E8DCC0"/><circle cx="85" cy="48" r="4.5" fill="#C9A227"/>
+ <circle cx="72" cy="76" r="7.5" fill="#fff" stroke="#7A5A3A"/><circle cx="98" cy="76" r="7.5" fill="#fff" stroke="#7A5A3A"/>
+ <circle cx="72" cy="76" r="3.8" fill="#1D3A5A"/><circle cx="98" cy="76" r="3.8" fill="#1D3A5A"/>
+ <circle cx="72" cy="76" r="1.6" fill="#000"/><circle cx="98" cy="76" r="1.6" fill="#000"/>
+ <path d="M62 66Q72 61 81 65M89 65Q98 61 108 66" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M85 80Q82 88 85 91" stroke="#B88C5C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ <path d="M58,94 Q72,86 85,93 Q98,86 112,94 Q100,102 85,97 Q70,102 58,94 Z" fill="#1A1A1A"/>
+ <path d="M58,94 Q52,92 54,87M112,94 Q118,92 116,87" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M80 105H90" stroke="#8A5A3A" stroke-width="1.5" stroke-linecap="round"/>
+ </g>`);
+
+const all={anton,cosima,falishadine,erot,aeliana,gorhild,adelheyd,henckel,kommi,eunice,lang,turco};
 return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class="bot-avatar" data-bot="${key}" alt="" draggable="false" src="data:image/svg+xml,${encodeURIComponent(art.replace('viewBox="0 0 200 200"','viewBox="0 0 200 200" width="200" height="200"')).replace(/'/g,'%27')}">`]));
     })();
     function setAvatar(id, botKey, fallback, photo) {
@@ -4124,7 +4280,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         { id: 'story_1', title: 'Inicio de la Crónica', desc: 'Supera tu primer nivel en Modo Historia.', reward: 60, check: u => u.storyCompleted.length >= 1 },
         { id: 'story_6', title: 'Viajero Táctico', desc: 'Completa 6 niveles del Modo Historia.', reward: 120, check: u => u.storyCompleted.length >= 6 },
         { id: 'story_12', title: 'Mitad del Camino', desc: 'Completa 12 niveles del Modo Historia.', reward: 200, check: u => u.storyCompleted.length >= 12 },
-        { id: 'story_24', title: 'Leyenda de Sahe', desc: 'Completa los 24 niveles del Modo Historia.', reward: 500, check: u => u.storyCompleted.length >= 24 },
+        { id: 'story_24', title: 'Leyenda de Sahe', desc: 'Completa los 24 niveles de la primera parte del Modo Historia.', reward: 500, check: u => STORY_CHAPTERS.slice(0, 8).every(c => [0, 1, 2].every(i => u.storyCompleted.includes(`${c.id}_${i}`))) },
         { id: 'elo_850', title: 'Ascenso Inicial', desc: 'Alcanza 850 de Elo competitivo.', reward: 80, check: u => u.elo >= 850 },
         { id: 'elo_1000', title: 'Club de los Mil', desc: 'Alcanza 1000 de Elo competitivo.', reward: 150, check: u => u.elo >= 1000 },
         { id: 'elo_1200', title: 'Estratega Consolidado', desc: 'Alcanza 1200 de Elo competitivo.', reward: 250, check: u => u.elo >= 1200 },
@@ -4337,7 +4493,1247 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         });
       } catch (e) {}
     }
-    function playMoveSound(move) { playSound(chess.in_check() ? 'check' : move.captured ? 'capture' : 'move'); }
+    /* v4.7.0 · El sonido sale de la propia jugada (jaque en la notación, captura), no del tablero global */
+    function sanSound(san, captured) {
+      san = san || '';
+      return /[+#]/.test(san) ? 'check' : (captured || /x/.test(san)) ? 'capture' : 'move';
+    }
+    function playMoveSound(move) {
+      if (!move) return;
+      playSound(move.san ? sanSound(move.san, move.captured) : (chess.in_check() ? 'check' : move.captured ? 'capture' : 'move'));
+    }
+    const playSanSound = san => { if (san) playSound(sanSound(san)); };
+
+    /* ===== v4.7.0 · Personajes con voz: frases, gestos y sonidos ===== */
+    /* Cada situación de la partida puede tener varias frases; sale una al azar. Una sola vez por partida y nunca seguidas */
+    const CHAR_LINES = {
+ "anton": {
+  "start": [
+   "¡Vamos, {nombre}! Yo ya estoy atacando en mi cabeza."
+  ],
+  "youCap": [
+   "¡Ay! Mi {pieza}... bueno, ya me vengo."
+  ],
+  "botCap": [
+   "¡Mira eso! ¿Viste cómo salté a {casilla}?"
+  ],
+  "checkYou": [
+   "¡Jaque! ¡Corre, corre!"
+  ],
+  "checkMe": [
+   "¿Jaque? Eso es de cobardes, {nombre}."
+  ],
+  "gift": [
+   "¿En serio me regalas eso? No me lo creo, pero lo acepto."
+  ],
+  "queens": [
+   "¡Sin damas es más aburrido! Pero sigo atacando."
+  ],
+  "endgame": [
+   "Ya quedan pocas piezas... ¡más espacio para correr!"
+  ],
+  "castle": [
+   "Escondes al rey. Qué precavido eres."
+  ],
+  "advBot": [
+   "¡Esto va viento en popa!"
+  ],
+  "advYou": [
+   "Eh... esto no estaba en mis planes."
+  ],
+  "own": [
+   "¿Sabes que nunca he terminado una partida sin atacar?"
+  ],
+  "botWin": [
+   "¡Gané! ¡Gané! Revancha cuando quieras."
+  ],
+  "botLoss": [
+   "Vaya... me atacaste mejor que yo."
+  ],
+  "draw": [
+   "¿Tablas? Pero si yo todavía tenía ganas de atacar..."
+  ]
+ },
+ "cosima": {
+  "start": [
+   "Con calma, {nombre}. Una buena posición se construye ladrillo a ladrillo."
+  ],
+  "youCap": [
+   "Puedes llevarte {pieza}. La estructura aguanta."
+  ],
+  "botCap": [
+   "Lo tomé en {casilla}. Todo estaba en su sitio."
+  ],
+  "checkYou": [
+   "Jaque. Sin prisa."
+  ],
+  "checkMe": [
+   "Un jaque. Lo esperaba."
+  ],
+  "gift": [
+   "Gracias. Las cosas buenas llegan a quien espera."
+  ],
+  "queens": [
+   "Un tablero más tranquilo es un tablero más justo."
+  ],
+  "endgame": [
+   "Ahora cada casilla importa el doble."
+  ],
+  "castle": [
+   "Un rey protegido... eso me gusta."
+  ],
+  "advBot": [
+   "Mis peones ya están donde debían."
+  ],
+  "advYou": [
+   "Has encontrado un buen plan. Reconsideremos el mío."
+  ],
+  "own": [
+   "Siempre dibujo los planos antes de mover una sola pieza."
+  ],
+  "botWin": [
+   "La paciencia ganó. Buena partida, {nombre}."
+  ],
+  "botLoss": [
+   "Un fallo en los cimientos. Lo reviso."
+  ],
+  "draw": [
+   "Un equilibrio perfecto. Bien por los dos."
+  ]
+ },
+ "falishadine": {
+  "start": [
+   "Ven, {nombre}. Mira bien el tablero... no todo es lo que parece."
+  ],
+  "youCap": [
+   "¿Seguro que querías {pieza}? A veces un regalo tiene hilo."
+  ],
+  "botCap": [
+   "Un hilo tirado en {casilla}, y cayó."
+  ],
+  "checkYou": [
+   "Jaque... y mira lo que hay detrás de tu rey."
+  ],
+  "checkMe": [
+   "Oh, un jaque. Pensaba que tardarías más."
+  ],
+  "gift": [
+   "Qué bonito espejismo. Yo no lo creía, pero lo acepto."
+  ],
+  "queens": [
+   "Sin damas el humo se despeja. Interesante."
+  ],
+  "endgame": [
+   "Los espejismos pierden fuerza con pocas piezas. Aún así..."
+  ],
+  "castle": [
+   "Escondes al rey. Yo ya sé dónde mirar."
+  ],
+  "advBot": [
+   "El hilo está tenso. Un movimiento más..."
+  ],
+  "advYou": [
+   "Vaya, viste a través del espejismo."
+  ],
+  "own": [
+   "Dicen que las clavadas son trampas; yo las llamo costumbre."
+  ],
+  "botWin": [
+   "El espejismo funcionó. Otra vez, si quieres."
+  ],
+  "botLoss": [
+   "Me atrapaste. Pocos lo logran."
+  ],
+  "draw": [
+   "Un empate... también puede ser una ilusión."
+  ]
+ },
+ "erot": {
+  "start": [
+   "¡Que empiece el asalto, {nombre}! No pienso guardarme nada."
+  ],
+  "youCap": [
+   "Llévate {pieza}. Un peón menos y la columna se abre."
+  ],
+  "botCap": [
+   "¡{casilla} es mía! ¡Sin piedad!"
+  ],
+  "checkYou": [
+   "¡Jaque! ¡Y no me detendré aquí!"
+  ],
+  "checkMe": [
+   "Un jaque no frena un ariete."
+  ],
+  "gift": [
+   "Oh, ¿me haces el trabajo fácil? Gracias."
+  ],
+  "queens": [
+   "Sin damas, mis torres mandan."
+  ],
+  "endgame": [
+   "Final abierto... la torre en séptima me espera."
+  ],
+  "castle": [
+   "Escóndete cuanto quieras. Esa columna ya es mía."
+  ],
+  "advBot": [
+   "¡La presión crece, {nombre}!"
+  ],
+  "advYou": [
+   "Buena defensa... pero me quedan peones que sacrificar."
+  ],
+  "own": [
+   "Un peón regalado es una columna abierta, siempre lo digo."
+  ],
+  "botWin": [
+   "¡El ariete derribó la puerta!"
+  ],
+  "botLoss": [
+   "Me frenaste. Qué raro. Qué bien."
+  ],
+  "draw": [
+   "¿Tablas? Yo quería ver caer el castillo."
+  ]
+ },
+ "aeliana": {
+  "start": [
+   "Que las diagonales hablen, {nombre}. Yo escucharé con atención."
+  ],
+  "youCap": [
+   "Llevaste {pieza}. Pero mis alfiles siguen mirando."
+  ],
+  "botCap": [
+   "Una diagonal limpia hasta {casilla}. Qué elegante."
+  ],
+  "checkYou": [
+   "Jaque, por la diagonal. Con estilo."
+  ],
+  "checkMe": [
+   "Un jaque. Qué directo."
+  ],
+  "gift": [
+   "Con gusto. Un alfil nunca rechaza un regalo."
+  ],
+  "queens": [
+   "Sin damas, la pareja de alfiles brilla más."
+  ],
+  "endgame": [
+   "En un tablero abierto, mis alfiles se sienten en casa."
+  ],
+  "castle": [
+   "Enrocas con el rey en el ala... y yo ya miro esa diagonal."
+  ],
+  "advBot": [
+   "Mira cuántas casillas cubren mis alfiles."
+  ],
+  "advYou": [
+   "Has cerrado mis diagonales. Pocas veces ocurre."
+  ],
+  "own": [
+   "La belleza de una buena diagonal es que nadie la ve venir."
+  ],
+  "botWin": [
+   "Una victoria limpia, en diagonal."
+  ],
+  "botLoss": [
+   "Me superaste. Lo admito con elegancia."
+  ],
+  "draw": [
+   "Un empate... también puede tener estilo."
+  ]
+ },
+ "gorhild": {
+  "start": [
+   "El norte es paciente, {nombre}. Ataca cuando quieras."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. El frío no se mueve por eso."
+  ],
+  "botCap": [
+   "Llevo {casilla}. La muralla se cierra."
+  ],
+  "checkYou": [
+   "Jaque. La nieve no perdona."
+  ],
+  "checkMe": [
+   "Jaque. No temo al viento."
+  ],
+  "gift": [
+   "Un regalo del invierno. Lo guardaré."
+  ],
+  "queens": [
+   "Menos piezas, más frío. Sigo en pie."
+  ],
+  "endgame": [
+   "En el final se ve quién aguantó el invierno."
+  ],
+  "castle": [
+   "Te refugias. Yo ya conozco ese camino."
+  ],
+  "advBot": [
+   "La presión era tuya. Ahora el contraataque, {nombre}."
+  ],
+  "advYou": [
+   "Fuerte empuje. Pero toda tormenta se agota."
+  ],
+  "own": [
+   "Mi abuelo decía: quien aguanta, gana la última jugada."
+  ],
+  "botWin": [
+   "El invierno ganó. Buena partida."
+  ],
+  "botLoss": [
+   "La muralla cayó. Se reconstruye."
+  ],
+  "draw": [
+   "Un empate. El frío es justo."
+  ]
+ },
+ "adelheyd": {
+  "start": [
+   "{apertura}. Interesante elección, {nombre}. Ya tengo el plan."
+  ],
+  "youCap": [
+   "Has tomado {pieza}. Un precio razonable, veamos el total."
+  ],
+  "botCap": [
+   "{casilla} cae. Todo según el cálculo."
+  ],
+  "checkYou": [
+   "Jaque. Previsto tres jugadas atrás."
+  ],
+  "checkMe": [
+   "Un jaque correcto. Ahora te toca defender tu posición."
+  ],
+  "gift": [
+   "Un error de cálculo, {nombre}. Lo agradezco."
+  ],
+  "queens": [
+   "Excelente. Aquí es donde se decide el final."
+  ],
+  "endgame": [
+   "Los finales son aritmética. Y yo cuento bien."
+  ],
+  "castle": [
+   "Un movimiento correcto. Ahora, ¿qué haces con el resto?"
+  ],
+  "advBot": [
+   "La transición al final está calculada. Solo falta ejecutarla."
+  ],
+  "advYou": [
+   "Has superado mis cálculos. Reconsidero."
+  ],
+  "own": [
+   "Un imperio se mide por cómo termina cada campaña."
+  ],
+  "botWin": [
+   "Final exacto. Gracias por la partida."
+  ],
+  "botLoss": [
+   "Un error en el cálculo. Lo anoto para la próxima."
+  ],
+  "draw": [
+   "Empate. Un resultado técnicamente justo."
+  ]
+ },
+ "henckel": {
+  "start": [
+   "{apertura}, {nombre}. Veamos qué aprendiste desde la última vez."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. ¿Viste lo que dejaste atrás?"
+  ],
+  "botCap": [
+   "{casilla}. Esa casilla estaba débil. Aprende a protegerla."
+  ],
+  "checkYou": [
+   "Jaque. Ahora piensa tu respuesta con calma."
+  ],
+  "checkMe": [
+   "Buen jaque. Pero no es suficiente."
+  ],
+  "gift": [
+   "Un descuido. En el ajedrez, pocos se perdonan."
+  ],
+  "queens": [
+   "Sin damas, ahora se ve quién sabe jugar de verdad."
+  ],
+  "endgame": [
+   "Los finales distinguen al estudiante del maestro."
+  ],
+  "castle": [
+   "Bien. La seguridad del rey primero."
+  ],
+  "advBot": [
+   "Con esta ventaja, ¿qué harías tú en mi lugar? Piensa."
+  ],
+  "advYou": [
+   "Lo estás haciendo bien. No te relajes."
+  ],
+  "own": [
+   "Un espejo no miente: refleja lo que haces, no lo que quieres."
+  ],
+  "botWin": [
+   "Revisa esta partida. Ahí está lo que te falta."
+  ],
+  "botLoss": [
+   "Bien jugado. Ahora sí estás listo para los que vienen."
+  ],
+  "draw": [
+   "Empate. Pudiste ganar, y pudiste perder. Analízalo."
+  ]
+ }
+};
+    const CHAR_PREF_KEYS = { gestures: 'sahe_char_gestures', sounds: 'sahe_char_sounds', phrases: 'sahe_char_phrases' };
+    const charPref = {};
+    Object.keys(CHAR_PREF_KEYS).forEach(k => { charPref[k] = true; try { charPref[k] = localStorage.getItem(CHAR_PREF_KEYS[k]) !== 'off'; } catch (e) {} });
+    function toggleCharPref(k) {
+      if (!(k in charPref)) return;
+      charPref[k] = !charPref[k];
+      try { localStorage.setItem(CHAR_PREF_KEYS[k], charPref[k] ? 'on' : 'off'); } catch (e) {}
+      if (!charPref.phrases) charHideBubble();
+      renderPanelView();
+      if (charPref[k] && k === 'sounds') charPlayVoice('anton', 'happy', true);
+    }
+    /* Situación -> ánimo (para el gesto y el sonido) */
+    const CHAR_MOOD = { start: 'happy', youCap: 'hurt', botCap: 'happy', checkYou: 'happy', checkMe: 'hurt', gift: 'happy', queens: 'think', endgame: 'think', castle: 'think', advBot: 'happy', advYou: 'hurt', own: 'think', botWin: 'happy', botLoss: 'sad', draw: 'think' };
+    /* Voz propia de cada personaje: nota base, forma de onda y volumen */
+    const CHAR_VOICE = {
+      anton: { f: 392, w: 'square', g: .16 }, cosima: { f: 262, w: 'sine', g: .17 }, falishadine: { f: 587, w: 'triangle', g: .14 },
+      erot: { f: 330, w: 'sawtooth', g: .1 }, aeliana: { f: 698, w: 'sine', g: .14 }, gorhild: { f: 165, w: 'triangle', g: .2 },
+      adelheyd: { f: 440, w: 'triangle', g: .15 }, henckel: { f: 349, w: 'sine', g: .17 }
+    };
+    const CHAR_NOTES = {
+      happy: [[1, 0, .09], [1.26, .09, .16]], hurt: [[1, 0, .08], [.75, .09, .18]], think: [[1, 0, .14]],
+      sad: [[1, 0, .1], [.84, .12, .12], [.67, .25, .24]]
+    };
+    function charPlayVoice(persona, mood, force) {
+      if (!force && (!soundOn || !charPref.sounds)) return;
+      if (force && !soundOn) return;
+      const v = (charState && charState.mad && CHAR_VOICE[persona + '_mad']) || CHAR_VOICE[persona]; if (!v) return;
+      try {
+        const voices = (CHAR_NOTES[mood] || CHAR_NOTES.think).map(([r, at, dur]) => tone(v.f * r, at, dur, v.w, v.g));
+        if (v.gear) voices.unshift(hit(1500, 0, .035, .3, 4), hit(950, .06, .035, .25, 4));
+        playVoices(voices);
+      } catch (e) {}
+    }
+    const CHAR_MARKS = {
+      happy: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#fbbf24"/></svg>',
+      hurt: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="#38bdf8"/></svg>',
+      think: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="#a78bfa"><circle cx="5" cy="14" r="2.4"/><circle cx="12" cy="14" r="2.4"/><circle cx="19" cy="14" r="2.4"/></g></svg>',
+      sad: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4c3 4 5 7 5 9.5a5 5 0 01-10 0C7 11 9 8 12 4z" fill="#60a5fa"/><path d="M4 20h16" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>'
+    };
+
+    /* ===== v4.8.0 · Segunda parte: frases, gestos y sonidos de Kommi, Eunice, Lang y El Turco ===== */
+    Object.assign(CHAR_LINES, {
+ "kommi": {
+  "start": [
+   "Empezamos igualitos, {nombre}. Yo solo quiero ayudarte."
+  ],
+  "youCap": [
+   "Llévate {pieza}, ¡así vas ganando! Confiado... mrrr."
+  ],
+  "botCap": [
+   "Uy, tomé en {casilla}. Perdón, no pude resistirme."
+  ],
+  "checkYou": [
+   "Un jaquecito de nada. No te asustes."
+  ],
+  "checkMe": [
+   "¿Jaque? Qué detalle de tu parte."
+  ],
+  "gift": [
+   "Ay, qué generoso. Yo te había dado un consejo mejor."
+  ],
+  "queens": [
+   "Cambiamos damas, ¿verdad? Así estamos tranquilos."
+  ],
+  "endgame": [
+   "Tranquilo, tranquilo, que ya casi terminamos."
+  ],
+  "castle": [
+   "Qué bien que protejas al rey. Como yo con mi cola."
+  ],
+  "advBot": [
+   "Mira, te dije que confiaras en mí."
+  ],
+  "advYou": [
+   "Vas ganando... ¿no te parece sospechoso?"
+  ],
+  "own": [
+   "Una vez, en una partida contra un perro... bueno, otra historia."
+  ],
+  "botWin": [
+   "Miau. Te dije que era buen consejero."
+  ],
+  "botLoss": [
+   "Vaya, no esperaba esto... Fue un buen consejo, ¿eh?"
+  ],
+  "draw": [
+   "Un empate... qué aburrido. ¿Otro intento?"
+  ]
+ },
+ "eunice": {
+  "start": [
+   "¡Hola, {nombre}! En el club siempre decimos: enroca pronto y ataca después."
+  ],
+  "youCap": [
+   "¡Buena captura de {pieza}! Pero no será suficiente."
+  ],
+  "botCap": [
+   "¡{casilla}! Combinación rápida, como en las prácticas del club."
+  ],
+  "checkYou": [
+   "¡Jaque! Y esto es solo el principio."
+  ],
+  "checkMe": [
+   "Un jaque. ¡Lo estaba esperando!"
+  ],
+  "gift": [
+   "¿En serio? En el club te pedían que revisaras antes de mover."
+  ],
+  "queens": [
+   "Cambiar damas... y ahora a ganar el final."
+  ],
+  "endgame": [
+   "¡Finales! Mi parte favorita del entrenamiento."
+  ],
+  "botCastle": [
+   "Rey a salvo. ¡Ahora sí, a atacar!"
+  ],
+  "castle": [
+   "Enroque rápido, me gusta. Estamos en el mismo nivel de club."
+  ],
+  "advBot": [
+   "¡Esto lo ensayamos mil veces en el club!"
+  ],
+  "advYou": [
+   "Ey, eso estuvo bien. ¡Otra, otra!"
+  ],
+  "own": [
+   "En el club hay un reloj de pared que siempre va cinco minutos tarde."
+  ],
+  "botWin": [
+   "¡Buena partida, {nombre}! Otra más."
+  ],
+  "botLoss": [
+   "¡Wow! Esa se la cuento a todo el club."
+  ],
+  "draw": [
+   "Empate. Nos debemos una final."
+  ]
+ },
+ "lang": {
+  "start": [
+   "Despacio, {nombre}. Quien corre al principio llega cansado al final."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. El agua que sobra siempre vuelve al río."
+  ],
+  "botCap": [
+   "{casilla}. Cada piedra en su lugar."
+  ],
+  "checkYou": [
+   "Jaque. No hay prisa en un camino largo."
+  ],
+  "checkMe": [
+   "Un jaque. El roble no se asusta del viento."
+  ],
+  "gift": [
+   "El tiempo me trae lo que busco. Gracias."
+  ],
+  "queens": [
+   "Con menos piezas, la paciencia pesa más."
+  ],
+  "endgame": [
+   "En el final gana el que sabe esperar."
+  ],
+  "castle": [
+   "Un rey a salvo es medio camino hecho."
+  ],
+  "advBot": [
+   "Lo importante no es ir rápido, sino no retroceder."
+  ],
+  "advYou": [
+   "Tu ataque es fuerte, pero todo río se calma."
+  ],
+  "own": [
+   "Cuando era joven corría; ahora cruzo el río con calma."
+  ],
+  "botWin": [
+   "El muro sigue en pie. Descansa, {nombre}."
+  ],
+  "botLoss": [
+   "El muro cayó hoy. Mañana se levanta otra vez."
+  ],
+  "draw": [
+   "Dos muros, ninguna grieta. Un buen resultado."
+  ]
+ },
+ "turco": {
+  "start": [
+   "Clic, clac. Nueva ciudad, nuevo retador. Mueva usted, {nombre}."
+  ],
+  "youCap": [
+   "Tic-tac. Ha tomado {pieza}. Observo y calculo."
+  ],
+  "botCap": [
+   "Clac. {casilla} es mía, con la precisión de un engranaje."
+  ],
+  "checkYou": [
+   "Clic. Jaque, mi estimado. El rey debe huir."
+  ],
+  "checkMe": [
+   "Tic. Un jaque. Interesante, pero previsto."
+  ],
+  "gift": [
+   "Clac-clac. Un descuido humano. La máquina no los comete."
+  ],
+  "queens": [
+   "Clic. Se simplifica la partida. Así lo prefiero."
+  ],
+  "endgame": [
+   "Tic-tac. Los finales son mi especialidad. Sigo calculando."
+  ],
+  "castle": [
+   "Clic. Un rey prudente. Lo respeto."
+  ],
+  "advBot": [
+   "Clac. Mi mecanismo no se detiene."
+  ],
+  "advYou": [
+   "...clic... clac. Hay un atasco en mi mecanismo. Inusual."
+  ],
+  "own": [
+   "He jugado ante reyes y emperadores. Todos termináis igual."
+  ],
+  "botWin": [
+   "Clac. Una victoria más para la máquina. Hasta la próxima ciudad."
+  ],
+  "botLoss": [
+   "Silencio. Quizá el mecanismo debe revisarse."
+  ],
+  "draw": [
+   "Tic. Un empate con un mortal. Memorable."
+  ],
+  "wink": [
+   "(Se oye un estornudo dentro del cajón. ...Es el aceite. Nada más.)"
+  ]
+ }
+});
+    const CHAR_LINES_MAD = {
+ "kommi": {
+  "youCap": [
+   "¡GRRR! ¡Mi {pieza}! Eso te va a costar."
+  ],
+  "botCap": [
+   "¡Miau! ¡{casilla} es mía!"
+  ],
+  "checkYou": [
+   "¡Jaque! ¡Y otro más, {nombre}! Sin descanso."
+  ],
+  "checkMe": [
+   "¡GRRR! ¿Te atreves a darme jaque?"
+  ],
+  "gift": [
+   "Fffsss... gracias por el regalo, humano."
+  ],
+  "queens": [
+   "¡Sin damas ni piedad! Rrrr."
+  ],
+  "endgame": [
+   "Ahora sí. Te voy a perseguir hasta el final."
+  ],
+  "castle": [
+   "Muy bien. Eso no te va a salvar. Grrr."
+  ],
+  "advBot": [
+   "¡Ya casi, {nombre}! ¡Rindete ahora!"
+  ],
+  "advYou": [
+   "¡GRRRR! ¡Esto no se queda así!"
+  ],
+  "own": [
+   "Mrrr... Cuando juego así, pierdo hasta el sueño."
+  ],
+  "botWin": [
+   "¡Ja! ¡Rendición total, {nombre}!"
+  ],
+  "botLoss": [
+   "GRRRRR. Revancha. Ahora mismo."
+  ],
+  "draw": [
+   "Fffsss... ¿Tablas? Qué insulto."
+  ]
+ }
+};
+    Object.assign(CHAR_MOOD, { botCastle: 'happy', wink: 'think' });
+    Object.assign(CHAR_VOICE, {
+      kommi: { f: 520, w: 'triangle', g: .15 }, kommi_mad: { f: 120, w: 'sawtooth', g: .14 },
+      eunice: { f: 784, w: 'sine', g: .15 }, lang: { f: 147, w: 'triangle', g: .2 },
+      turco: { f: 330, w: 'square', g: .12, gear: true }
+    });
+    CHAR_NOTES.growl = [[1, 0, .14], [.85, .12, .2], [.7, .3, .3]];
+    CHAR_MARKS.growl = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 8l6 3M20 8l-6 3M7 18c3-3 7-3 10 0" stroke="#ef4444" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+    let charState = null, charBubbleTimer = 0, charReactTimer = 0;
+    function charReset() { charState = { used: {}, lastSayPly: -9, open: null }; charHideBubble(); }
+    function charPersona() {
+      if (currentStoryContext) return CHAR_LINES[currentStoryContext.chapterId] ? currentStoryContext.chapterId : null;
+      if (currentRivalType === 'bot') { const k = document.getElementById('bot-rival-select').value; return CHAR_LINES[k] ? k : null; }
+      if (currentRivalType === 'henckel') return 'henckel';
+      return null;
+    }
+    const CHAR_PIECE = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' };
+    function charHideBubble() {
+      clearTimeout(charBubbleTimer);
+      const b = document.getElementById('opp-bubble'); if (b) b.classList.remove('on');
+    }
+    function charReact(persona, mood) {
+      const av = document.getElementById('opp-avatar'); if (!av) return;
+      const host = av.parentElement;
+      clearTimeout(charReactTimer);
+      ['happy', 'hurt', 'think', 'sad', 'growl'].forEach(m => av.classList.remove('react-' + m));
+      host.querySelectorAll('.char-mark').forEach(e => e.remove());
+      void av.offsetWidth;
+      av.classList.add('react-' + mood);
+      host.classList.add('relative');
+      const mark = document.createElement('span');
+      mark.className = 'char-mark'; mark.innerHTML = CHAR_MARKS[mood] || ''; host.appendChild(mark);
+      charReactTimer = setTimeout(() => { av.classList.remove('react-' + mood); mark.remove(); }, 2200);
+    }
+    function charSay(ev, vars = {}, force = false) {
+      const persona = charPersona(), st = charState;
+      if (!persona || !st || st.used[ev]) return false;
+      const ply = chess.history().length;
+      if (!force && ply - st.lastSayPly < 3) return false;
+      const list = (st.mad && (CHAR_LINES_MAD[persona] || {})[ev]) || (CHAR_LINES[persona] || {})[ev]; if (!list || !list.length) return false;
+      const user = getActiveUser();
+      const all = Object.assign({ nombre: (user && user.username) || 'amigo', pieza: 'pieza', casilla: '', apertura: 'esta apertura' }, vars);
+      const text = list[Math.floor(Math.random() * list.length)].replace(/\{(\w+)\}/g, (m, k) => (k in all ? all[k] : m));
+      st.used[ev] = true; st.lastSayPly = ply;
+      let mood = CHAR_MOOD[ev] || 'think';
+      if (st.mad && mood === 'hurt') mood = 'growl';
+      if (charPref.gestures) charReact(persona, mood);
+      charPlayVoice(persona, mood);
+      if (charPref.phrases) {
+        const b = document.getElementById('opp-bubble');
+        if (b) { b.textContent = text; b.classList.add('on'); clearTimeout(charBubbleTimer); charBubbleTimer = setTimeout(charHideBubble, 5200); }
+      }
+      return true;
+    }
+    function charStart() {
+      const persona = charPersona(); if (!persona) return;
+      const line = ((CHAR_LINES[persona] || {}).start || [''])[0];
+      if (!line.includes('{apertura}')) setTimeout(() => { if (gameActive) charSay('start', {}, true); }, 900);
+    }
+    const charCountPieces = () => chess.board().flat().filter(s => s && s.type !== 'p' && s.type !== 'k').length;
+    function charAfterMove(move, who) {
+      try {
+        const persona = charPersona(), st = charState; if (!persona || !st || !move) return;
+        const ply = chess.history().length, san = move.san || '';
+        /* La apertura se conoce por el libro; algunos personajes la nombran al empezar */
+        if (!st.open && ply <= 10 && typeof bookIndex === 'function') {
+          const hit = bookIndex().get(bookKey(chess.fen()));
+          if (hit) {
+            st.open = hit.name;
+            if (((CHAR_LINES[persona] || {}).start || [''])[0].includes('{apertura}')) charSay('start', { apertura: hit.name }, true);
+          }
+        }
+        const check = /[+#]/.test(san), eval_ = evaluatePositionSimple(chess), botSide = otherColor(myColor);
+        const botAdv = botSide === 'w' ? eval_ : -eval_;
+        /* Kommi: amable hasta que pierde ventaja; entonces se enfurece y ataca sin descanso */
+        if (persona === 'kommi' && !st.mad && ply >= 8 && botAdv <= -1.5) {
+          st.mad = true; st.used = {}; st.lastSayPly = -9;
+          if (charPref.gestures) charReact(persona, 'growl');
+          charPlayVoice(persona, 'growl');
+          charSay('advYou', {}, true);
+          return;
+        }
+        if (persona === 'turco' && who === 'bot' && soundOn && charPref.sounds) { try { playVoices([hit(1400, 0, .03, .25, 4), hit(900, .07, .03, .2, 4)]); } catch (e) {} }
+        if (persona === 'turco' && who === 'bot' && !st.wink && ply >= 20 && botAdv >= 5 && Math.random() < .4) { st.wink = true; charSay('wink', {}, true); return; }
+        const queensOff = move.captured === 'q' && !chess.board().flat().some(s => s && s.type === 'q');
+        const candidates = [];
+        if (who === 'bot') {
+          if (check) candidates.push(['checkYou', {}]);
+          if (/^O-O/.test(san)) candidates.push(['botCastle', {}]);
+          if (move.captured) {
+            const recapture = chess.moves({ verbose: true }).some(m => m.to === move.to && m.captured);
+            if (!recapture && 'nbrq'.includes(move.captured)) candidates.push(['gift', { pieza: CHAR_PIECE[move.captured] }]);
+            candidates.push(['botCap', { casilla: move.to }]);
+          }
+        } else {
+          if (check) candidates.push(['checkMe', {}]);
+          if (move.captured) candidates.push(['youCap', { pieza: CHAR_PIECE[move.captured] }]);
+          if (/^O-O/.test(san)) candidates.push(['castle', {}]);
+        }
+        if (queensOff) candidates.push(['queens', {}]);
+        if (botAdv >= 3) candidates.push(['advBot', {}]);
+        if (botAdv <= -3) candidates.push(['advYou', {}]);
+        if (ply >= 20 && charCountPieces() <= 4) candidates.push(['endgame', {}]);
+        if (ply >= 12 && Math.random() < .12) candidates.push(['own', {}]);
+        for (const [ev, vars] of candidates) if (charSay(ev, vars)) break;
+      } catch (e) { console.warn(e); }
+    }
+    function charEnd(result) {
+      try {
+        if (!charPersona() || !charState) return;
+        const ev = result === 'win' ? 'botLoss' : result === 'loss' ? 'botWin' : 'draw';
+        setTimeout(() => charSay(ev, {}, true), 700);
+      } catch (e) { console.warn(e); }
+    }
+
+
+    /* ===== v4.7.0 · Tableros experimentales (todo vive en este dispositivo) ===== */
+    /* Posiciones difíciles: cada una fue comprobada con Stockfish. goal: mate (n jugadas), win (mantener la ventaja) o draw (salvar las tablas) */
+    const LAB_POSITIONS = [{"fen":"r1b2rk1/pp1p1pbp/6p1/3p4/1q1Nn3/N3P3/PPPQ1PPP/R3K2R b KQ - 2 13","goal":"mate","n":2,"best":"b4d2","cp":null,"second":1494,"kind":"mid"},{"fen":"8/2k5/8/2P5/5K2/8/8/1N6 b - - 0 1","goal":"draw","n":0,"best":"c7c6","cp":0,"second":-869,"kind":"KNPK"},{"fen":"8/8/K7/8/8/8/3P4/3k4 b - - 0 1","goal":"draw","n":0,"best":"d1d2","cp":0,"second":-5389,"kind":"KPK"},{"fen":"4K3/2b5/1P1R4/8/8/6k1/8/8 b - - 0 1","goal":"draw","n":0,"best":"c7d6","cp":0,"second":-901,"kind":"KRPKB"},{"fen":"r4k1r/1p5p/p7/2pNpp2/6Q1/2N1P2P/P1P2PP1/R1K5 w - f6 0 18","goal":"mate","n":4,"best":"g4f5","cp":null,"second":99999,"kind":"mid"},{"fen":"3N4/2P5/1k6/8/K7/8/8/8 w - - 0 1","goal":"mate","n":2,"best":"c7c8q","cp":null,"second":99999,"kind":"KNPK"},{"fen":"5k2/8/8/7P/1P1K4/1p6/8/8 b - - 0 1","goal":"win","n":0,"best":"b3b2","cp":623,"second":-1247,"kind":"KPPKP"},{"fen":"3K4/8/1P6/3P4/8/p7/6k1/8 b - - 0 1","goal":"draw","n":0,"best":"a3a2","cp":0,"second":-363,"kind":"KPPKP"},{"fen":"8/2b5/8/4P3/8/4k1BK/8/8 w - - 0 1","goal":"win","n":0,"best":"e5e6","cp":828,"second":8,"kind":"KBPKB"},{"fen":"8/K6k/8/8/8/P7/8/4rR2 b - - 0 1","goal":"win","n":0,"best":"e1f1","cp":483,"second":-285,"kind":"KRPKR"},{"fen":"1K6/5p2/8/8/4k3/P7/1P6/8 w - - 0 1","goal":"win","n":0,"best":"a3a4","cp":625,"second":35,"kind":"KPPKP"},{"fen":"3r2k1/p1p2p2/1p6/1P5p/2P2P1P/P3R2P/8/R2Q3K w - - 2 33","goal":"mate","n":2,"best":"e3g3","cp":null,"second":99999,"kind":"mid"},{"fen":"2K5/8/8/7B/7k/4P3/8/8 b - - 0 1","goal":"draw","n":0,"best":"h4h5","cp":0,"second":-983,"kind":"KBPK"},{"fen":"8/R1K5/1r6/7P/8/8/2k5/8 b - - 0 1","goal":"draw","n":0,"best":"b6h6","cp":-3,"second":-311,"kind":"KRPKR"},{"fen":"5b2/2k5/7R/1K6/8/1P6/8/8 b - - 0 1","goal":"draw","n":0,"best":"f8h6","cp":-1,"second":-680,"kind":"KRPKB"},{"fen":"8/3k4/8/8/6r1/8/8/KQ6 b - - 0 1","goal":"draw","n":0,"best":"g4a4","cp":0,"second":-275,"kind":"KQKR"},{"fen":"r3k2r/pp2bp1p/2p5/P2p1p2/5P2/2n5/1PP3PP/1RBQ2K1 w kq - 0 18","goal":"win","n":0,"best":"b2c3","cp":620,"second":49,"kind":"mid"},{"fen":"5K2/8/8/7P/4rR2/1k6/8/8 b - - 0 1","goal":"draw","n":0,"best":"e4f4","cp":0,"second":-579,"kind":"KRPKR"},{"fen":"8/2k5/8/pQ6/4B1PP/8/PP3P2/2K2R2 w - - 3 39","goal":"mate","n":2,"best":"f1d1","cp":null,"second":99999,"kind":"mid"},{"fen":"8/8/4K3/8/5Pr1/2R5/2k5/8 b - - 0 1","goal":"draw","n":0,"best":"c2c3","cp":0,"second":-488,"kind":"KRPKR"},{"fen":"8/2N3P1/8/8/1K6/8/8/7k w - - 0 1","goal":"mate","n":4,"best":"g7g8q","cp":null,"second":99999,"kind":"KNPK"},{"fen":"2r3R1/p1p2k1p/2p2B2/2N2n2/P7/3P4/1PP1K2P/RQ6 w - - 3 24","goal":"mate","n":2,"best":"b1a2","cp":null,"second":99999,"kind":"mid"},{"fen":"8/4P3/1P6/8/3K4/6k1/6p1/8 b - - 0 1","goal":"win","n":0,"best":"g2g1q","cp":656,"second":0,"kind":"KPPKP"},{"fen":"1k6/3KP3/8/8/8/5B2/8/5b2 w - - 0 1","goal":"mate","n":3,"best":"e7e8q","cp":null,"second":99999,"kind":"KBPKB"},{"fen":"r6r/1R6/5k2/2b1p1p1/1P4Rp/5P2/5n1P/6K1 b - - 1 34","goal":"mate","n":3,"best":"a8a1","cp":null,"second":99999,"kind":"mid"},{"fen":"6k1/5p1p/1p3p2/2q1n3/2p2P1N/2P1P2P/2b2KP1/3r3R b - - 2 25","goal":"mate","n":4,"best":"d1d2","cp":null,"second":99999,"kind":"mid"},{"fen":"4Q3/8/8/4K3/8/3r4/8/1k6 b - - 0 1","goal":"win","n":0,"best":"d3e3","cp":584,"second":-303,"kind":"KQKR"},{"fen":"3b4/B7/8/6P1/8/3K4/k7/8 b - - 0 1","goal":"draw","n":0,"best":"d8g5","cp":-15,"second":-570,"kind":"KBPKB"},{"fen":"4k1r1/5p2/5p1p/p1Q5/8/8/RPP1PPPP/4KB1R w K - 3 18","goal":"mate","n":4,"best":"a2a5","cp":null,"second":4792,"kind":"mid"},{"fen":"1B6/1Pk5/K7/8/8/8/8/8 b - - 0 1","goal":"draw","n":0,"best":"c7b8","cp":0,"second":-8500,"kind":"KBPK"},{"fen":"2b1k1r1/1rp2p1p/6p1/1PQ5/B3q3/R1P3P1/3P1P1P/2B2K1R b - - 8 28","goal":"mate","n":2,"best":"c8h3","cp":null,"second":236,"kind":"mid"},{"fen":"2bq1rk1/rpp1bppp/5N2/p3nN2/3p4/3P4/PPPBBPPP/1R1Q1RK1 b - - 0 13","goal":"draw","n":0,"best":"e7f6","cp":10,"second":-266,"kind":"mid"},{"fen":"8/8/8/4k3/8/7b/7R/7K w - - 0 1","goal":"win","n":0,"best":"h2h3","cp":627,"second":49,"kind":"KRKB"},{"fen":"rn1qkb1r/pp1bpppp/8/3p2B1/3P4/2N5/PPPNBnPP/R2QK2R w KQkq - 0 9","goal":"win","n":0,"best":"e1f2","cp":480,"second":-423,"kind":"mid"},{"fen":"2B5/8/8/7P/8/1K6/4b1k1/8 w - - 0 1","goal":"win","n":0,"best":"h5h6","cp":575,"second":15,"kind":"KBPKB"},{"fen":"rn4k1/pp1b1r2/8/2pPq1pp/n5PP/3B1P2/P1P5/3R1K1R b - - 1 28","goal":"mate","n":2,"best":"f7f3","cp":null,"second":99999,"kind":"mid"},{"fen":"8/8/b2K4/8/8/2k5/3RP3/8 w - - 0 1","goal":"win","n":0,"best":"d2a2","cp":660,"second":42,"kind":"KRPKB"},{"fen":"8/8/7P/8/3b1R2/8/5K2/7k w - - 0 1","goal":"mate","n":2,"best":"f4d4","cp":null,"second":99999,"kind":"KRPKB"},{"fen":"6k1/6r1/2N2pp1/1b6/6pP/4P1P1/5K2/2R5 b - - 3 43","goal":"win","n":0,"best":"g7c7","cp":483,"second":3,"kind":"mid"},{"fen":"8/8/8/8/8/2k5/b1R5/K7 b - - 0 1","goal":"draw","n":0,"best":"c3c2","cp":0,"second":-9121,"kind":"KRKB"},{"fen":"8/7K/8/8/8/8/3P4/2k5 b - - 0 1","goal":"draw","n":0,"best":"c1d2","cp":0,"second":-6177,"kind":"KPK"},{"fen":"8/8/8/4P3/8/R7/r7/1k2K3 b - - 0 1","goal":"win","n":0,"best":"a2a3","cp":460,"second":-579,"kind":"KRPKR"},{"fen":"K4R2/8/4k3/8/8/4b3/8/8 w - - 0 1","goal":"win","n":0,"best":"f8e8","cp":609,"second":21,"kind":"KRKB"},{"fen":"5R2/6k1/P7/8/8/8/1r6/6K1 w - - 0 1","goal":"win","n":0,"best":"a6a7","cp":683,"second":20,"kind":"KRPKR"},{"fen":"8/5P2/2b3R1/8/8/8/5K2/1k6 w - - 0 1","goal":"mate","n":4,"best":"g6c6","cp":null,"second":99999,"kind":"KRPKB"},{"fen":"8/8/8/1k6/1R5b/8/8/7K b - - 0 1","goal":"draw","n":0,"best":"b5b4","cp":9,"second":-6469,"kind":"KRKB"},{"fen":"8/8/8/3R1K2/8/8/8/1k2b3 w - - 0 1","goal":"win","n":0,"best":"d5d1","cp":620,"second":28,"kind":"KRKB"},{"fen":"7k/8/4K3/8/8/8/3Qr3/8 w - - 0 1","goal":"mate","n":4,"best":"d2e2","cp":null,"second":-505,"kind":"KQKR"},{"fen":"5k1K/8/8/1r3Q2/8/8/8/8 b - - 0 1","goal":"mate","n":3,"best":"b5f5","cp":null,"second":-99999,"kind":"KQKR"},{"fen":"8/7k/8/6P1/8/5B2/1K6/8 b - - 0 1","goal":"draw","n":0,"best":"h7g6","cp":0,"second":-99999,"kind":"KBPK"},{"fen":"8/5k2/8/8/6B1/1K6/2bP4/8 w - - 0 1","goal":"win","n":0,"best":"b3c2","cp":873,"second":31,"kind":"KBPKB"},{"fen":"r5rk/1p3p2/7b/3R2N1/p7/3nP2q/PP1B4/R2Q2K1 b - - 3 28","goal":"mate","n":2,"best":"h3g3","cp":null,"second":99999,"kind":"mid"}];
+    const LAB_HOLD_MOVES = 8, LAB_NODES = 70000, LAB_HINT_COST = [10, 20];
+    let lab = { screen: 'menu', token: 0 }, labTimer = 0;
+    const labTrack = () => lab.token;
+    const labBox = () => document.getElementById('lab-box');
+    const labBoardFrame = id => `<div class="rounded-2xl overflow-hidden border-2 border-obsidian-700 w-full max-w-[460px] mx-auto"><div id="${id}" class="board-grid"></div></div>`;
+    const labBackBtn = (to = 'menu', text = 'Tableros experimentales') => `<button type="button" onclick="labGo('${to}')" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-gray-200 text-xs font-bold">‹ ${text}</button>`;
+    const labBtn = (label, call, main, extra = '') => `<button type="button" onclick="${call}" ${extra} class="sheet-btn ${main ? 'sheet-btn-main' : 'menu-glass'} disabled:opacity-40">${label}</button>`;
+    function labLeave() { clearInterval(labTimer); labTimer = 0; lab.token++; }
+    function labGo(screen) {
+      const t = lab.token + 1; labLeave(); lab = { screen, token: t + 1 };
+      if (screen === 'rl') lab.rl = { game: new Chess(), flip: false, selected: null, result: null, last: null };
+      if (screen === 'hc') lab.hc = { step: 'setup', bot: 'anton', piece: 'q', color: 'w' };
+      if (screen === 'pd') lab.pd = { filter: 'all', state: null };
+      if (screen === 'vz') lab.vz = { kind: null };
+      renderLab();
+    }
+    function renderLab() {
+      const box = labBox(); if (!box) return;
+      const s = lab.screen;
+      if (s === 'rl') return renderLabReal();
+      if (s === 'pd') return renderLabHard();
+      if (s === 'vz') return renderLabVision();
+      if (s === 'hc') return renderLabHandicap();
+      const card = (id, title, text) => `<button type="button" onclick="labGo('${id}')" class="w-full text-left home-glass rounded-2xl p-4 space-y-1"><span class="block text-sm font-extrabold text-white">${title}</span><span class="block text-[12px] text-gray-300">${text}</span></button>`;
+      box.innerHTML = `<div><h2 class="text-xl font-extrabold text-white">Tableros experimentales</h2><p class="text-xs text-gray-400">Pruebas y entrenamientos distintos. Nada de aquí cambia tu Elo ni se sube a la nube.</p></div>
+        ${card('rl', 'Partida en la vida real', 'Anota las jugadas de una partida con tablero físico, o juega con alguien pasándose el teléfono. Luego puedes guardarla y analizarla.')}
+        ${card('pd', 'Posición difícil', 'Te dejamos en una posición complicada y tienes que resolverla: dar mate, mantener la ventaja o salvar las tablas.')}
+        ${card('vz', 'Visión de ajedrez', 'Tablero sin piezas ni coordenadas. Encuentra casillas, colores y saltos de caballo contra el reloj.')}
+        ${card('hc', 'Con ventaja', 'Contra un bot, el jugador con más Elo empieza sin una pieza. Partida sin Elo, para igualar fuerzas.')}`;
+    }
+
+    /* ---------- 1. Partida en la vida real ---------- */
+    const labTurnName = g => g.turn() === 'w' ? 'Blancas' : 'Negras';
+    function labSan(g) { const h = g.history(); return h.map((m, i) => `${i % 2 === 0 ? `${i / 2 + 1}. ` : ''}${m}`).join(' '); }
+    function labResultOf(g) {
+      if (g.in_checkmate()) return g.turn() === 'w' ? '0-1' : '1-0';
+      if (g.in_stalemate() || g.in_draw()) return '1/2-1/2';
+      return null;
+    }
+    function renderLabReal() {
+      const r = lab.rl, g = r.game, over = labResultOf(g), res = r.result || over;
+      const hist = g.history();
+      const status = res ? ({ '1-0': 'Ganan las blancas', '0-1': 'Ganan las negras', '1/2-1/2': 'Tablas' })[res] : `Mueven las ${labTurnName(g).toLowerCase()}${g.in_check() ? ' · jaque' : ''}`;
+      let ending = '';
+      if (res) {
+        ending = `<div class="home-glass rounded-2xl p-3 space-y-2"><p class="text-xs text-gray-300">Partida terminada. ¿La guardas entre tus partidas importadas para analizarla?</p>
+          <div class="grid grid-cols-3 gap-2">${labBtn('Yo fui blancas', "labSaveReal('w')", true)}${labBtn('Yo fui negras', "labSaveReal('b')", true)}${labBtn('No es mía', "labSaveReal('')")}</div>
+          ${labBtn('Copiar PGN', 'labCopyPgn()')}</div>`;
+      } else if (hist.length) {
+        ending = `<div class="grid grid-cols-3 gap-2">${labBtn('Gana blanco', "labSetResult('1-0')")}${labBtn('Tablas', "labSetResult('1/2-1/2')")}${labBtn('Gana negro', "labSetResult('0-1')")}</div>`;
+      }
+      labBox().innerHTML = `${labBackBtn()}
+        <div><h2 class="text-lg font-extrabold text-white">Partida en la vida real</h2><p class="text-[11px] text-gray-400">Toca la pieza y su casilla, como en una partida normal. Se mueve por los dos bandos. Sin reloj.</p></div>
+        <p class="text-sm font-bold text-violet-300 text-center" role="status" id="lab-rl-status">${status}</p>
+        ${labBoardFrame('lab-board')}
+        <div class="grid grid-cols-3 gap-2 max-w-[460px] mx-auto">${labBtn('Deshacer', 'labUndoReal()', false, hist.length && !r.result ? '' : 'disabled')}${labBtn('Girar', 'labFlipReal()')}${labBtn('Empezar de nuevo', 'labGo(\'rl\')')}</div>
+        <p class="text-[12px] font-mono text-gray-300 max-w-[460px] mx-auto break-words">${escapeHtml(labSan(g)) || 'Aún no hay jugadas.'}</p>
+        <div class="max-w-[460px] mx-auto space-y-2">${ending}</div>`;
+      labPaintReal();
+    }
+    function labPaintReal() {
+      const r = lab.rl, el = document.getElementById('lab-board'); if (!el) return;
+      const targets = r.selected ? r.game.moves({ square: r.selected, verbose: true }).map(m => m.to) : [];
+      drawBoard(el, r.game, { flip: r.flip, selected: r.selected, last: r.last, targets, onSquare: labClickReal });
+    }
+    function labClickReal(sq) {
+      const r = lab.rl; if (!r || r.result || labResultOf(r.game)) return;
+      const g = r.game;
+      if (r.selected) {
+        const move = g.moves({ square: r.selected, verbose: true }).find(m => m.to === sq);
+        if (move) {
+          r.selected = null;
+          const token = labTrack();
+          withPromotion(move, g.turn(), chosen => {
+            if (token !== labTrack() || lab.rl !== r) return;
+            const done = g.move({ from: chosen.from, to: chosen.to, promotion: chosen.promotion || 'q' });
+            if (!done) return;
+            r.last = { from: done.from, to: done.to }; playMoveSound(done);
+            renderLabReal();
+          });
+          return;
+        }
+      }
+      const piece = g.get(sq);
+      r.selected = piece && piece.color === g.turn() && r.selected !== sq ? sq : null;
+      labPaintReal();
+    }
+    function labUndoReal() { const r = lab.rl; if (!r || r.result) return; r.game.undo(); const h = r.game.history({ verbose: true }), l = h[h.length - 1]; r.last = l ? { from: l.from, to: l.to } : null; r.selected = null; renderLabReal(); }
+    function labFlipReal() { lab.rl.flip = !lab.rl.flip; labPaintReal(); }
+    function labSetResult(res) { lab.rl.result = res; renderLabReal(); }
+    function labPgnOf(g, res) {
+      const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      return `[Event "Partida en la vida real"]\n[Site "Sahe"]\n[Date "${date}"]\n[White "Blancas"]\n[Black "Negras"]\n[Result "${res || '*'}"]\n\n${labSan(g)} ${res || '*'}`;
+    }
+    function labCopyPgn() { const r = lab.rl; copyTextToClipboard(labPgnOf(r.game, r.result || labResultOf(r.game)), 'PGN copiado.'); }
+    function labSaveGame(game, mine) {
+      const u = getActiveUser(); if (!u) return false;
+      if (importList(u).length >= importLimit(u)) { showToast(`No te quedan espacios (${importList(u).length}/${importLimit(u)}). Borra una partida importada primero.`, 'warning'); return false; }
+      if (importList(u).some(x => x.white === game.white && x.black === game.black && (x.startFen || '') === (game.startFen || '') && x.uci.join(' ') === game.uci.join(' '))) { showToast('Esa partida ya está guardada.', 'info'); return false; }
+      u.imports = [buildImport(game, mine, Date.now()), ...importList(u)];
+      saveMasterDb(); showToast('Guardada en tus partidas importadas.', 'success'); return true;
+    }
+    function labSaveReal(mine) {
+      const r = lab.rl, res = r.result || labResultOf(r.game);
+      const uci = r.game.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
+      const d = new Date(), pgnDate = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      labSaveGame({ white: 'Blancas', black: 'Negras', pgnResult: res || '*', pgnDate, event: 'Partida en la vida real', startFen: null, uci }, mine);
+    }
+
+    /* ---------- 2. Posición difícil ---------- */
+    const labPdKey = () => { const u = getActiveUser(); return `sahe_lab_pd_${u ? u.id : 'x'}`; };
+    function labPdSeen() { try { return JSON.parse(localStorage.getItem(labPdKey()) || '[]'); } catch (e) { return []; } }
+    function labPdMark(i) { try { const s = labPdSeen(); if (!s.includes(i)) s.push(i); localStorage.setItem(labPdKey(), JSON.stringify(s.slice(-200))); } catch (e) {} }
+    const labGoalText = p => p.goal === 'mate' ? `Da mate en ${p.n} ${p.n === 1 ? 'jugada' : 'jugadas'}.` : p.goal === 'win' ? `Tienes ventaja. Mantén la posición ganada durante ${LAB_HOLD_MOVES} jugadas.` : `Estás peor. Salva las tablas: resiste ${LAB_HOLD_MOVES} jugadas sin caer en posición perdida.`;
+    function labPdPick() {
+      const f = lab.pd.filter, seen = labPdSeen();
+      const pool = LAB_POSITIONS.map((p, i) => ({ p, i })).filter(x => f === 'all' || x.p.goal === f);
+      const fresh = pool.filter(x => !seen.includes(x.i));
+      const list = fresh.length ? fresh : pool;
+      if (!fresh.length && pool.length) { try { localStorage.removeItem(labPdKey()); } catch (e) {} }
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    function labPdStart(pick) {
+      pick = pick || labPdPick(); if (!pick) return;
+      const g = new Chess(pick.p.fen);
+      lab.pd.state = { idx: pick.i, pos: pick.p, game: g, side: g.turn(), moves: 0, selected: null, last: null, busy: false, over: null, msg: '', hint: null, hints: 0 };
+      labPdMark(pick.i);
+      renderLabHard();
+    }
+    function renderLabHard() {
+      const pd = lab.pd, st = pd.state;
+      if (!st) {
+        const chip = (v, label) => `<button type="button" onclick="labPdFilter('${v}')" aria-pressed="${pd.filter === v}" class="sheet-chip ${pd.filter === v ? 'sheet-chip-on' : ''}">${label}</button>`;
+        const count = f => LAB_POSITIONS.filter(p => f === 'all' || p.goal === f).length;
+        labBox().innerHTML = `${labBackBtn()}
+          <div><h2 class="text-lg font-extrabold text-white">Posición difícil</h2><p class="text-xs text-gray-400">${LAB_POSITIONS.length} posiciones comprobadas con Stockfish. El rival defiende lo mejor que puede.</p></div>
+          <div class="grid grid-cols-4 gap-2">${chip('all', 'Todas')}${chip('mate', 'Mate')}${chip('win', 'Ganar')}${chip('draw', 'Tablas')}</div>
+          <p class="text-[11px] text-gray-400">Con este filtro hay ${count(pd.filter)} posiciones. Las pistas cuestan monedas: ${LAB_HINT_COST[0]} para ver qué pieza mover y ${LAB_HINT_COST[1]} para ver la jugada.</p>
+          ${labBtn('Dame una posición', 'labPdStart()', true)}`;
+        return;
+      }
+      const g = st.game, mine = st.side;
+      const hintBtns = `<div class="grid grid-cols-2 gap-2">${labBtn(`Pista ${LAB_HINT_COST[0]}`, 'labPdHint(1)', false, st.over || st.busy || (st.hint && st.hint.level >= 1) ? 'disabled' : '')}${labBtn(`Jugada ${LAB_HINT_COST[1]}`, 'labPdHint(2)', false, st.over || st.busy || (st.hint && st.hint.level >= 2) ? 'disabled' : '')}</div>`;
+      const end = st.over ? `<div class="home-glass rounded-2xl p-3 space-y-2"><p class="text-sm font-bold ${st.over === 'win' ? 'text-emerald-400' : 'text-rose-400'}">${st.over === 'win' ? 'Resuelta' : 'No salió'}</p><p class="text-xs text-gray-300">${escapeHtml(st.msg)}</p><div class="grid grid-cols-2 gap-2">${labBtn('Reintentar', 'labPdRetry()')}${labBtn('Otra posición', 'labPdStart()', true)}</div></div>` : '';
+      labBox().innerHTML = `${labBackBtn('pd', 'Posición difícil')}
+        <div class="home-glass rounded-2xl p-3"><p class="text-[11px] text-gray-400">Juegas con ${mine === 'w' ? 'blancas' : 'negras'} · ${st.pos.goal === 'mate' ? 'Mate' : st.pos.goal === 'win' ? 'Ganar' : 'Tablas'}</p><p class="text-sm font-bold text-white">${labGoalText(st.pos)}</p>
+        <p class="text-[11px] text-gray-400 mt-1" id="lab-pd-count">${st.moves} ${st.moves === 1 ? 'jugada hecha' : 'jugadas hechas'}</p></div>
+        ${labBoardFrame('lab-board')}
+        <p class="text-xs text-center text-gray-300 min-h-[1.25rem]" id="lab-pd-msg" role="status">${st.busy ? 'El rival está pensando…' : escapeHtml(st.over ? '' : st.msg)}</p>
+        <div class="max-w-[460px] mx-auto space-y-2">${st.over ? end : hintBtns}</div>`;
+      labPaintHard();
+    }
+    function labPaintHard() {
+      const st = lab.pd.state, el = document.getElementById('lab-board'); if (!st || !el) return;
+      const targets = st.selected ? st.game.moves({ square: st.selected, verbose: true }).map(m => m.to) : (st.hint && st.hint.level >= 2 ? [st.hint.to] : []);
+      drawBoard(el, st.game, { flip: st.side === 'b', selected: st.selected || (st.hint ? st.hint.from : null), last: st.last, targets, onSquare: labClickHard });
+    }
+    function labPdFilter(v) { lab.pd.filter = v; renderLabHard(); }
+    function labPdRetry() { const st = lab.pd.state; if (st) labPdStart({ p: st.pos, i: st.idx }); }
+    function labClickHard(sq) {
+      const st = lab.pd.state; if (!st || st.over || st.busy) return;
+      const g = st.game;
+      if (g.turn() !== st.side) return;
+      if (st.selected) {
+        const move = g.moves({ square: st.selected, verbose: true }).find(m => m.to === sq);
+        if (move) {
+          st.selected = null;
+          const token = labTrack();
+          withPromotion(move, st.side, chosen => { if (token === labTrack() && lab.pd.state === st && !st.busy && !st.over) labPdPlay(chosen); });
+          return;
+        }
+      }
+      const piece = g.get(sq);
+      st.selected = piece && piece.color === st.side && st.selected !== sq ? sq : null;
+      labPaintHard();
+    }
+    async function labPdPlay(chosen) {
+      const st = lab.pd.state, g = st.game, token = labTrack(), goal = st.pos.goal;
+      const mv = g.move({ from: chosen.from, to: chosen.to, promotion: chosen.promotion || 'q' });
+      if (!mv) return;
+      st.moves++; st.last = { from: mv.from, to: mv.to }; st.hint = null; playMoveSound(mv);
+      const finish = (kind, msg) => { st.over = kind; st.msg = msg; st.busy = false; if (kind === 'win') playSound('win'); renderLabHard(); };
+      if (g.in_checkmate()) return goal === 'draw' ? finish('lose', 'Diste mate: ganaste, pero la idea era salvar las tablas.') : finish('win', 'Mate. Bien resuelto.');
+      if (g.in_stalemate() || g.in_draw()) return goal === 'draw' ? finish('win', 'Tablas conseguidas. Lo salvaste.') : finish('lose', 'La partida terminó en tablas y se escapó la ventaja.');
+      st.busy = true; st.msg = ''; renderLabHard();
+      let found = null;
+      try { found = await sfSearch(`position fen ${g.fen()}`, LAB_NODES); } catch (e) { console.warn(e); }
+      if (token !== labTrack() || lab.pd.state !== st) return;
+      if (!found || !found.length) return finish('lose', 'No pude consultar a Stockfish. Prueba otra posición.');
+      let top = found[0];
+      /* Valor desde tu lado: top mide al rival, que es quien mueve ahora */
+      const judge = t => {
+        const myCp = t.mate !== null ? (t.mate < 0 ? 100000 : -100000) : -t.cp;
+        const myMate = t.mate !== null && t.mate < 0 ? -t.mate : null;
+        if (goal === 'mate') {
+          const left = st.pos.n - st.moves;
+          if (!(myMate !== null && myMate <= left)) return { kind: 'lose', msg: left <= 0 ? `Pasaron las ${st.pos.n} jugadas sin dar mate.` : 'Con esa jugada el mate forzado se escapó.' };
+        } else if (goal === 'win') {
+          if (myCp < 120) return { kind: 'lose', msg: 'Con esa jugada la ventaja se escapó.' };
+          if (st.moves >= LAB_HOLD_MOVES) return { kind: 'win', msg: 'Mantuviste la posición ganada. Bien convertida.' };
+        } else {
+          if (myCp < -90) return { kind: 'lose', msg: 'Con esa jugada la posición quedó perdida.' };
+          if (st.moves >= LAB_HOLD_MOVES) return { kind: 'win', msg: 'Resististe. Las tablas están a salvo.' };
+        }
+        return null;
+      };
+      let verdict = judge(top);
+      /* Antes de dar una jugada por mala se vuelve a mirar con más cálculo, para no castigar una alternativa válida */
+      if (verdict && verdict.kind === 'lose') {
+        try { const deep = await sfSearch(`position fen ${g.fen()}`, LAB_NODES * 5); if (token !== labTrack() || lab.pd.state !== st) return; if (deep && deep.length) { top = deep[0]; verdict = judge(top); } } catch (e) { console.warn(e); }
+      }
+      if (verdict) return finish(verdict.kind, verdict.msg);
+      const u = top.move, reply = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+      await new Promise(r => setTimeout(r, 350));
+      if (token !== labTrack() || lab.pd.state !== st) return;
+      st.busy = false;
+      if (!reply) return finish('lose', 'El rival no tenía jugada.');
+      st.last = { from: reply.from, to: reply.to }; playMoveSound(reply);
+      if (g.in_checkmate()) return finish('lose', 'Te dieron mate.');
+      if (g.in_stalemate() || g.in_draw()) return goal === 'draw' ? finish('win', 'Tablas conseguidas. Lo salvaste.') : finish('lose', 'Terminó en tablas y se escapó la ventaja.');
+      renderLabHard();
+    }
+    async function labPdHint(level) {
+      const st = lab.pd.state, u = getActiveUser(); if (!st || !u || st.over || st.busy) return;
+      const have = st.hint ? st.hint.level : 0;
+      if (have >= level) return;
+      const cost = level === 2 && have === 1 ? LAB_HINT_COST[1] - LAB_HINT_COST[0] : LAB_HINT_COST[level - 1];
+      if ((u.coins || 0) < cost) { showToast('No tienes monedas suficientes para esta pista.', 'warning'); return; }
+      let best = st.moves === 0 ? st.pos.best : null;
+      if (!best) {
+        st.busy = true; renderLabHard();
+        try { const r = await sfSearch(`position fen ${st.game.fen()}`, LAB_NODES); best = r && r[0] && r[0].move; } catch (e) { console.warn(e); }
+        st.busy = false;
+        if (!best) { renderLabHard(); showToast('No pude calcular la pista. No se cobró nada.', 'warning'); return; }
+      }
+      u.coins -= cost; saveMasterDb(); syncUserHeaderAndAvatars(); playSound('coin');
+      st.hint = { level, from: best.slice(0, 2), to: best.slice(2, 4) }; st.hints += cost;
+      st.msg = level === 1 ? 'La pieza marcada es la que debes mover.' : 'La jugada está marcada en el tablero.';
+      renderLabHard();
+    }
+
+    /* ---------- 3. Visión de ajedrez ---------- */
+    const LAB_FILES = 'abcdefgh';
+    const labRandSq = () => LAB_FILES[Math.floor(Math.random() * 8)] + (1 + Math.floor(Math.random() * 8));
+    const labIsLight = sq => (LAB_FILES.indexOf(sq[0]) + (+sq[1])) % 2 === 1;
+    function labBlankBoard(el, o = {}) {
+      const user = getActiveUser(), set = PIECE_SETS_CATALOG.find(p => p.id === (user && user.equippedPieceSet)) || PIECE_SETS_CATALOG[0];
+      el.className = 'board-grid';
+      let html = '';
+      for (let i = 0; i < 64; i++) {
+        const k = o.flip ? 63 - i : i, r = Math.floor(k / 8), c = k % 8, sq = LAB_FILES[c] + (8 - r);
+        const light = (r + c) % 2 === 0;
+        const bg = (o.paint && o.paint[sq]) || (light ? set.lightSq : set.darkSq);
+        html += `<div class="square" data-sq="${sq}" style="background-color:${bg}"></div>`;
+      }
+      el.innerHTML = html;
+      el.onclick = o.onSquare ? e => { const s = e.target.closest('[data-sq]'); if (s) o.onSquare(s.dataset.sq); } : null;
+    }
+    const labVzBestKey = k => `sahe_lab_vz_${k}`;
+    const labVzBest = k => { try { return +localStorage.getItem(labVzBestKey(k)) || 0; } catch (e) { return 0; } };
+    function renderLabVision() {
+      const v = lab.vz;
+      if (!v.kind) {
+        const card = (id, t, text) => `<button type="button" onclick="labVzStart('${id}')" class="w-full text-left home-glass rounded-2xl p-4 space-y-1"><span class="block text-sm font-extrabold text-white">${t}</span><span class="block text-[12px] text-gray-300">${text}</span><span class="block text-[11px] text-violet-300">Tu mejor marca: ${labVzBest(id)}</span></button>`;
+        labBox().innerHTML = `${labBackBtn()}<div><h2 class="text-lg font-extrabold text-white">Visión de ajedrez</h2><p class="text-xs text-gray-400">Tres ejercicios de ${LAB_VZ_SECONDS} segundos sobre un tablero vacío y sin coordenadas.</p></div>
+          ${card('sq', 'Encuentra la casilla', 'Te decimos una casilla, como e4. Tócala lo más rápido que puedas.')}
+          ${card('col', 'Clara u oscura', 'Te decimos una casilla y dices si es clara u oscura.')}
+          ${card('kn', 'Saltos de caballo', 'Un caballo está en una casilla. Toca todas las casillas a las que puede saltar.')}`;
+        return;
+      }
+      const titles = { sq: 'Encuentra la casilla', col: 'Clara u oscura', kn: 'Saltos de caballo' };
+      labBox().innerHTML = `${labBackBtn('vz', 'Visión de ajedrez')}
+        <div class="flex items-center justify-between gap-2"><h2 class="text-lg font-extrabold text-white">${titles[v.kind]}</h2><span class="font-mono text-sm text-gray-300" id="lab-vz-time"></span></div>
+        <div class="home-glass rounded-2xl p-3 text-center space-y-1"><p class="text-3xl font-extrabold text-white font-mono" id="lab-vz-prompt">-</p><p class="text-[11px] text-gray-400" id="lab-vz-sub"></p></div>
+        ${v.kind === 'col' ? '' : labBoardFrame('lab-board')}
+        ${v.kind === 'col' ? `<div class="grid grid-cols-2 gap-2 max-w-[460px] mx-auto">${labBtn('Clara', "labVzColor(true)", true, 'id="lab-vz-light"')}${labBtn('Oscura', "labVzColor(false)", true, 'id="lab-vz-dark"')}</div>` : ''}
+        <div id="lab-vz-end" class="max-w-[460px] mx-auto space-y-2"></div>`;
+    }
+    const LAB_VZ_SECONDS = 30;
+    function labVzStart(kind) {
+      labLeave(); const t = lab.token;
+      lab = { screen: 'vz', token: t, vz: { kind, score: 0, left: LAB_VZ_SECONDS, flip: false, target: null, found: [], running: true } };
+      renderLabVision(); labVzNext();
+      lab.vz.deadline = Date.now() + LAB_VZ_SECONDS * 1000;
+      labTimer = setInterval(labVzTick, 250); labVzTick();
+    }
+    function labVzTick() {
+      const v = lab.vz; if (!v || !v.running) return;
+      v.left = Math.max(0, Math.ceil((v.deadline - Date.now()) / 1000));
+      const t = document.getElementById('lab-vz-time'); if (t) t.textContent = `${v.left}s · ${v.score} pts`;
+      if (v.left <= 0) labVzEnd();
+    }
+    function labVzNext() {
+      const v = lab.vz; if (!v || !v.running) return;
+      v.flip = Math.random() < .5;
+      let sq; do { sq = labRandSq(); } while (sq === v.target);
+      v.target = sq; v.found = [];
+      const p = document.getElementById('lab-vz-prompt'), sub = document.getElementById('lab-vz-sub');
+      if (v.kind === 'sq') { p.textContent = sq; sub.textContent = v.flip ? 'Tablero visto desde las negras' : 'Tablero visto desde las blancas'; labBlankBoard(document.getElementById('lab-board'), { flip: v.flip, onSquare: labVzTap }); }
+      else if (v.kind === 'col') { p.textContent = sq; sub.textContent = '¿Clara u oscura?'; }
+      else {
+        p.textContent = `Caballo en ${sq}`; sub.textContent = 'Toca todas las casillas a las que salta';
+        labBlankBoard(document.getElementById('lab-board'), { flip: v.flip, onSquare: labVzTap, paint: { [sq]: '#8b5cf6' } });
+      }
+    }
+    const labKnightTargets = sq => { const c = LAB_FILES.indexOf(sq[0]), r = +sq[1], out = []; [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([dc, dr]) => { const nc = c + dc, nr = r + dr; if (nc >= 0 && nc < 8 && nr >= 1 && nr <= 8) out.push(LAB_FILES[nc] + nr); }); return out; };
+    function labVzFlash(sq, color) {
+      const el = document.querySelector(`#lab-board [data-sq="${sq}"]`); if (!el) return;
+      const old = el.style.backgroundColor; el.style.backgroundColor = color;
+      setTimeout(() => { if (el.isConnected && !el.dataset.keep) el.style.backgroundColor = old; }, 350);
+    }
+    function labVzTap(sq) {
+      const v = lab.vz; if (!v || !v.running) return;
+      if (v.kind === 'sq') {
+        if (sq === v.target) { v.score++; playSound('move'); labVzFlash(sq, '#22c55e'); setTimeout(() => labVzNext(), 200); }
+        else { playSound('capture'); labVzFlash(sq, '#ef4444'); v.deadline -= 1500; }
+        labVzTick(); return;
+      }
+      if (v.kind === 'kn') {
+        const want = labKnightTargets(v.target);
+        if (v.found.includes(sq) || sq === v.target) return;
+        if (want.includes(sq)) {
+          v.found.push(sq); playSound('move');
+          const el = document.querySelector(`#lab-board [data-sq="${sq}"]`); if (el) { el.style.backgroundColor = '#22c55e'; el.dataset.keep = '1'; }
+          if (v.found.length === want.length) { v.score++; setTimeout(() => labVzNext(), 250); }
+        } else { playSound('capture'); labVzFlash(sq, '#ef4444'); v.deadline -= 2000; }
+        labVzTick();
+      }
+    }
+    function labVzColor(light) {
+      const v = lab.vz; if (!v || !v.running || v.kind !== 'col') return;
+      if (labIsLight(v.target) === light) { v.score++; playSound('move'); } else { playSound('capture'); v.deadline -= 2000; }
+      labVzNext(); labVzTick();
+    }
+    function labVzEnd() {
+      const v = lab.vz; if (!v || !v.running) return;
+      v.running = false; clearInterval(labTimer); labTimer = 0;
+      const best = labVzBest(v.kind), record = v.score > best;
+      if (record) { try { localStorage.setItem(labVzBestKey(v.kind), String(v.score)); } catch (e) {} }
+      playSound(v.score > 0 ? 'win' : 'loss');
+      const end = document.getElementById('lab-vz-end');
+      if (end) end.innerHTML = `<div class="home-glass rounded-2xl p-3 space-y-2"><p class="text-sm font-bold text-white">Tiempo. Hiciste ${v.score} ${v.score === 1 ? 'punto' : 'puntos'}${record ? ' · nueva mejor marca' : ` · tu mejor marca es ${best}`}.</p><div class="grid grid-cols-2 gap-2">${labBtn('Repetir', `labVzStart('${v.kind}')`, true)}${labBtn('Otro ejercicio', "labGo('vz')")}</div></div>`;
+      document.querySelectorAll('#lab-board [data-sq]').forEach(e => { e.style.pointerEvents = 'none'; });
+      ['lab-vz-light', 'lab-vz-dark'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+    }
+
+    /* ---------- 4. Con ventaja ---------- */
+    const LAB_PIECES = { q: ['Dama', 3], r: ['Torre', 0], b: ['Alfil', 2], n: ['Caballo', 1] };
+    function labHandicapFen(strongColor, piece) {
+      const idx = { q: 3, r: 0, b: 2, n: 1 }[piece];
+      const rows = strongColor === 'w' ? 'RNBQKBNR' : 'rnbqkbnr';
+      const arr = rows.split(''); arr[idx] = '1';
+      const rank = arr.join('').replace(/1+/g, m => String(m.length));
+      let fen = strongColor === 'w' ? `rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/${rank} w KQkq - 0 1` : `${rank}/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1`;
+      if (piece === 'r') fen = fen.replace(' KQkq ', strongColor === 'w' ? ' Kkq ' : ' KQk ');
+      return fen;
+    }
+    function renderLabHandicap() {
+      const h = lab.hc, u = getActiveUser(), mine = (u && u.elo) || 800;
+      if (h.step === 'setup') {
+        const bot = BOT_PROFILES[h.bot], strongMe = mine >= bot.elo;
+        const chip = (key, value, label) => `<button type="button" onclick="labHcSet('${key}','${value}')" aria-pressed="${h[key] === value}" class="sheet-chip ${h[key] === value ? 'sheet-chip-on' : ''}">${label}</button>`;
+        labBox().innerHTML = `${labBackBtn()}
+          <div><h2 class="text-lg font-extrabold text-white">Con ventaja</h2><p class="text-xs text-gray-400">Quien tenga más Elo empieza sin la pieza que elijas. No cambia tu Elo.</p></div>
+          <label class="block text-xs font-bold text-gray-300">Bot<select onchange="labHcSet('bot', this.value)" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-white">${Object.entries(BOT_PROFILES).map(([k, b]) => `<option value="${k}" ${k === h.bot ? 'selected' : ''}>${b.name} · ${b.elo} Elo · ${b.style}</option>`).join('')}</select></label>
+          <p class="text-xs font-bold text-gray-300">Pieza que se quita</p><div class="grid grid-cols-4 gap-2">${Object.entries(LAB_PIECES).map(([k, [n]]) => chip('piece', k, n)).join('')}</div>
+          <p class="text-xs font-bold text-gray-300">Tu color</p><div class="grid grid-cols-3 gap-2">${chip('color', 'w', 'Blancas')}${chip('color', 'b', 'Negras')}${chip('color', 'r', 'Al azar')}</div>
+          <div class="home-glass rounded-2xl p-3 text-xs text-gray-200">Tú tienes ${mine} Elo y ${bot.name} ${bot.elo}. Empieza sin ${LAB_PIECES[h.piece][0].toLowerCase()} <b class="text-white">${strongMe ? 'tú' : bot.name}</b>.</div>
+          ${labBtn('Empezar', 'labHcStart()', true)}`;
+        return;
+      }
+      const g = h.game, bot = BOT_PROFILES[h.bot];
+      const over = h.over || (g.game_over() ? (g.in_checkmate() ? (g.turn() === h.my ? 'loss' : 'win') : 'draw') : null);
+      const text = over ? ({ win: 'Ganaste', loss: `Gana ${bot.name}`, draw: 'Tablas' })[over] : (g.turn() === h.my ? 'Te toca' : `${bot.name} está pensando…`);
+      const end = over ? `<div class="home-glass rounded-2xl p-3 space-y-2"><p class="text-xs text-gray-300">Esta partida no cambió tu Elo. ¿La guardas entre tus importadas?</p><div class="grid grid-cols-2 gap-2">${labBtn('Guardar', 'labHcSave()', true)}${labBtn('Otra partida', "labGo('hc')")}</div></div>` : `<div class="grid grid-cols-2 gap-2 max-w-[460px] mx-auto">${labBtn('Rendirme', 'labHcResign()')}${labBtn('Salir', "labGo('hc')")}</div>`;
+      labBox().innerHTML = `${labBackBtn('hc', 'Con ventaja')}
+        <div class="flex items-center gap-2.5"><span class="lesson-coach" aria-hidden="true">${BOT_ART[h.bot] || ''}</span><div class="min-w-0"><p class="text-sm font-bold text-white truncate">${bot.name} · ${bot.elo} Elo</p><p class="text-[11px] text-gray-400">Empieza sin ${LAB_PIECES[h.piece][0].toLowerCase()}: ${h.strongIsMe ? 'tú' : bot.name}</p></div></div>
+        <p class="text-sm font-bold text-violet-300 text-center" role="status">${text}</p>
+        ${labBoardFrame('lab-board')}
+        <div class="max-w-[460px] mx-auto space-y-2">${end}</div>`;
+      labPaintHandicap();
+    }
+    function labHcSet(key, value) { lab.hc[key] = value; renderLabHandicap(); }
+    function labHcStart() {
+      const h = lab.hc, u = getActiveUser(), bot = BOT_PROFILES[h.bot], mine = (u && u.elo) || 800;
+      h.my = h.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : h.color;
+      h.strongIsMe = mine >= bot.elo;
+      const strongColor = h.strongIsMe ? h.my : (h.my === 'w' ? 'b' : 'w');
+      h.startFen = labHandicapFen(strongColor, h.piece);
+      h.game = new Chess(h.startFen); h.step = 'play'; h.selected = null; h.last = null; h.over = null; h.busy = false;
+      renderLabHandicap();
+      if (h.game.turn() !== h.my) labHcBot();
+    }
+    function labPaintHandicap() {
+      const h = lab.hc, el = document.getElementById('lab-board'); if (!h || !el) return;
+      const targets = h.selected ? h.game.moves({ square: h.selected, verbose: true }).map(m => m.to) : [];
+      drawBoard(el, h.game, { flip: h.my === 'b', selected: h.selected, last: h.last, targets, onSquare: labClickHandicap });
+    }
+    function labClickHandicap(sq) {
+      const h = lab.hc; if (!h || h.step !== 'play' || h.over || h.busy || h.game.game_over() || h.game.turn() !== h.my) return;
+      const g = h.game;
+      if (h.selected) {
+        const move = g.moves({ square: h.selected, verbose: true }).find(m => m.to === sq);
+        if (move) {
+          h.selected = null; const token = labTrack();
+          withPromotion(move, h.my, chosen => {
+            if (token !== labTrack() || lab.hc !== h) return;
+            const done = g.move({ from: chosen.from, to: chosen.to, promotion: chosen.promotion || 'q' }); if (!done) return;
+            h.last = { from: done.from, to: done.to }; playMoveSound(done);
+            renderLabHandicap(); if (!g.game_over()) labHcBot(); else labHcFinish();
+          });
+          return;
+        }
+      }
+      const piece = g.get(sq);
+      h.selected = piece && piece.color === h.my && h.selected !== sq ? sq : null;
+      labPaintHandicap();
+    }
+    async function labHcBot() {
+      const h = lab.hc, g = h.game, token = labTrack(), bot = BOT_PROFILES[h.bot];
+      h.busy = true; const started = Date.now();
+      let pick = null;
+      try { pick = await runEngine('chooseMove', g.fen(), bot.elo, { style: bot.style, persona: h.bot, variant: 'rapid' }); } catch (e) { console.warn(e); }
+      await new Promise(r => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
+      if (token !== labTrack() || lab.hc !== h || h.over) return;
+      const legal = g.moves({ verbose: true });
+      const m = (pick && legal.find(x => x.from === pick.from && x.to === pick.to)) || legal[Math.floor(Math.random() * legal.length)];
+      h.busy = false; if (!m) return labHcFinish();
+      const done = g.move({ from: m.from, to: m.to, promotion: 'q' });
+      h.last = { from: done.from, to: done.to }; playMoveSound(done);
+      renderLabHandicap(); if (g.game_over()) labHcFinish();
+    }
+    function labHcFinish() {
+      const h = lab.hc, g = h.game; if (!g.game_over()) return;
+      const res = g.in_checkmate() ? (g.turn() === h.my ? 'loss' : 'win') : 'draw';
+      h.over = res; playSound(res); renderLabHandicap();
+    }
+    function labHcResign() { const h = lab.hc; if (!h || h.over) return; h.over = 'loss'; playSound('loss'); renderLabHandicap(); }
+    function labHcSave() {
+      const h = lab.hc, g = h.game, bot = BOT_PROFILES[h.bot], u = getActiveUser();
+      const uci = g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
+      if (!uci.length) { showToast('No hay jugadas que guardar.', 'info'); return; }
+      const res = h.over === 'win' ? (h.my === 'w' ? '1-0' : '0-1') : h.over === 'loss' ? (h.my === 'w' ? '0-1' : '1-0') : '1/2-1/2';
+      const me = (u && u.username) || 'Yo', d = new Date();
+      const pgnDate = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      labSaveGame({ white: h.my === 'w' ? me : bot.name, black: h.my === 'b' ? me : bot.name, pgnResult: res, pgnDate, event: 'Con ventaja', startFen: h.startFen, uci }, h.my);
+    }
+
     function syncPreferenceButtons() {
       renderPanelView();
     }
@@ -4776,7 +6172,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         b.setAttribute('aria-checked', String(Boolean(on))); b.textContent = on ? yes : no;
       };
       const theme = document.getElementById('panel-theme'); if (theme) theme.textContent = light ? 'Diurno' : 'Nocturno';
-      set('panel-sound', soundOn); set('panel-notify', notifySoundOn); set('fx-btn', fxLite, 'Activados', 'Desactivados');
+      set('panel-sound', soundOn); set('panel-char-gestures', charPref.gestures); set('panel-char-sounds', charPref.sounds); set('panel-char-phrases', charPref.phrases); set('panel-notify', notifySoundOn); set('fx-btn', fxLite, 'Activados', 'Desactivados');
       const box = document.getElementById('panel-personal');
       if (box) box.classList.toggle('hidden', officialMode(u));
       const imp = document.getElementById('import-personalize'); if (imp) imp.checked = Boolean(u && u.importPersonalize);
@@ -4821,7 +6217,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (currentView === 'play' && viewName !== 'play') pauseMatch(true);
       navTrack(viewName);
       restoreStoreGrids();
-      const views = ['panel', 'storeall', 'book', 'lessons', 'lesson', 'review', 'live', 'edit', 'puzzles', 'play', 'profile', 'analysis', 'story', 'modes', 'store', 'achievements', 'history', 'messages', 'settings', 'nerds', 'help', 'reports', 'inventory', 'gifts', 'guide', 'news', 'home', 'article', 'support', 'watch'];
+      const views = ['lab', 'panel', 'storeall', 'book', 'lessons', 'lesson', 'review', 'live', 'edit', 'puzzles', 'play', 'profile', 'analysis', 'story', 'modes', 'store', 'achievements', 'history', 'messages', 'settings', 'nerds', 'help', 'reports', 'inventory', 'gifts', 'guide', 'news', 'home', 'article', 'support', 'watch'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
@@ -4858,6 +6254,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (viewName === 'analysis') runDeepPlayerAnalysis();
       if (viewName === 'story') renderStoryChapters();
       if (viewName === 'modes') renderGameModesView();
+      if (viewName === 'lab') { lab = { screen: 'menu', token: lab.token + 1 }; renderLab(); } else if (lab.screen !== 'menu') { labLeave(); lab = { screen: 'menu', token: lab.token }; }
       if (viewName === 'store') renderStoreView();
       if (viewName === 'achievements') renderAchievementsView();
       if (viewName === 'book') renderBookView();
@@ -5184,6 +6581,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       startClock();
       paintMatchLayout();
       playSound('start');
+      charReset(); charStart();
       showToast(`¡Partida iniciada! Juegas con ${colorName(myColor)}.`, 'info');
       if (chess.turn() !== myColor) makeAiMove();
     }
@@ -5607,7 +7005,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         await sendCloudMessage(f, `Te comparto una partida [sahe-partida:${share.id}]`, { value: '' });
         showToast(share.rivalOk ? `Partida enviada a ${f.username}.` : `Enviada. ${f.username} podrá verla cuando tu rival lo permita.`, 'success');
         syncShares();
-      } catch (e) { console.warn(e); showToast('No se pudo compartir. Revisa tu conexión y que las reglas v4.6.7 estén publicadas.', 'error'); }
+      } catch (e) { console.warn(e); showToast('No se pudo compartir. Revisa tu conexión y que las reglas v4.6.4 estén publicadas.', 'error'); }
       finally { sharing = false; }
     }
     function shareCardHtml(id) {
@@ -5671,6 +7069,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const next = where === 'first' ? 0 : where === 'prev' ? at - 1 : where === 'next' ? at + 1 : total;
       watching.ply = next >= total ? null : Math.max(0, next);
       renderWatch();
+      const shown = watching.ply === null ? total : watching.ply;
+      if (shown > 0 && shown !== at) { const b = replayShare(d, shown); if (b.last) playMoveSound(b.last); }
     }
     function watchResultText(d) {
       if (d.status !== 'done') return '';
@@ -5985,6 +7385,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       updateMoveListUI();
       renderBoard();
       playMoveSound(move);
+      charAfterMove(move, 'me');
 
       if (checkVariantWinConditions(myColor)) return;
       setTimeout(() => { if (gameActive && !matchPaused && !chess.game_over()) makeAiMove(); }, 350);
@@ -6102,7 +7503,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
 
     function getOpponentStrength() {
       const user = getActiveUser(), mine = (user && user.elo) || 800;
-      if (currentStoryContext) return { elo: currentStoryContext.elo, style: (BOT_PROFILES[currentStoryContext.chapterId] || {}).style, persona: BOT_PROFILES[currentStoryContext.chapterId] ? currentStoryContext.chapterId : null };
+      if (currentStoryContext) {
+        const cid = currentStoryContext.chapterId;
+        let st = (BOT_PROFILES[cid] || {}).style || STORY_STYLE[cid];
+        if (cid === 'kommi' && typeof charState !== 'undefined' && charState && charState.mad) st = 'Agresivo';
+        return { elo: currentStoryContext.elo, style: st, persona: BOT_PROFILES[cid] ? cid : null };
+      }
       if (currentRivalType === 'bot') {
         const key = document.getElementById('bot-rival-select').value;
         const bot = BOT_PROFILES[key] || BOT_PROFILES.anton;
@@ -6152,7 +7558,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       await new Promise(r => setTimeout(r, Math.max(0, pause - (Date.now() - startedAt))));
       /* Si entretanto se reinició, terminó o retrocedió la partida, se descarta la jugada */
       if (token !== positionToken || !gameActive || chess.fen() !== fen) return;
-      const chosen = (pick && moves.find(m => m.from === pick.from && m.to === pick.to)) || moves[Math.floor(Math.random() * moves.length)];
+      let chosen = (pick && moves.find(m => m.from === pick.from && m.to === pick.to)) || moves[Math.floor(Math.random() * moves.length)];
+      if (currentStoryContext && currentStoryContext.chapterId === 'eunice' && modeId !== 'antichess') {
+        try { const alt = eunicePick(moves, aiColor, chosen); if (alt) chosen = alt; } catch (e) { console.warn(e); }
+      }
       const applied = chess.move({ from: chosen.from, to: chosen.to, promotion: 'q' });
       const mode = GAME_MODES_DATA.find(m => m.id === modeId) || GAME_MODES_DATA[0];
       if (aiColor === 'w') whiteTimeMs += mode.incSec * 1000; else blackTimeMs += mode.incSec * 1000;
@@ -6161,7 +7570,24 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       updateMoveListUI();
       renderBoard();
       playMoveSound(applied);
+      charAfterMove(applied, 'bot');
       checkVariantWinConditions(aiColor);
+    }
+
+    /* v4.8.0 · Eunice enroca pronto y, a veces, prefiere un jaque rápido (sin repetirse) */
+    function eunicePick(moves, aiColor, chosen) {
+      const ply = chess.history().length, hist = chess.history({ verbose: true });
+      const isCastle = m => m.piece === 'k' && (/[kq]/.test(m.flags || '') || Math.abs(m.from.charCodeAt(0) - m.to.charCodeAt(0)) === 2);
+      if (isCastle(chosen)) return null;
+      const castled = hist.some(m => m.color === aiColor && isCastle(m));
+      const cm = moves.find(isCastle);
+      if (cm && !castled && ply <= 18 && Math.random() < .5) return cm;
+      if (Math.random() >= .1) return null;
+      if (hist.slice(-6).some(m => m.color === aiColor && /[+#]/.test(m.san || ''))) return null;
+      const val = m => { chess.move({ from: m.from, to: m.to, promotion: 'q' }); const e = evaluatePositionSimple(chess), chk = chess.in_check(); chess.undo(); return { v: aiColor === 'w' ? e : -e, chk }; };
+      const base = val(chosen).v; let best = null;
+      for (const m of moves) { if (m === chosen) continue; const r = val(m); if (r.chk && r.v >= base - .6 && (!best || r.v > best.v)) best = { m, v: r.v }; }
+      return best ? best.m : null;
     }
 
     /* Antiajedrez: con más Elo se evita más a menudo la jugada que obliga a uno mismo a capturar todo */
@@ -6367,6 +7793,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           user.storyCompleted.push(key);
           user.coins += 35;
           addNotice(`Nivel de Historia completado (${currentStoryContext.name} · nivel ${currentStoryContext.levelIdx + 1}): +35 monedas.`, { type: 'reward', go: 'story' });
+          announceStoryRewards(user, syncStoryRewards(user));
         }
       }
 
@@ -6404,6 +7831,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
 
       noteBoardOutcome(result, reason);
       playSound(result);
+      charEnd(result);
       if (result === 'win') celebrate();
       const resLabel = result === 'win' ? 'Victoria' : result === 'loss' ? 'Derrota' : 'Tablas';
       const eloText = rated ? ` (${eloDelta >= 0 ? '+' : ''}${eloDelta} Elo)` : ' (Sin cambio de Elo)';
@@ -6629,26 +8057,34 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
 
     function renderStoryChapters() {
       const user = getActiveUser(); if (!user) return;
-      document.getElementById('story-progress-badge').textContent = `${user.storyCompleted.length} / 24 Completados`;
-      document.getElementById('story-chapters-grid').innerHTML = STORY_CHAPTERS.map(ch => `
-        <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-obsidian-800 space-y-3">
+      announceStoryRewards(user, syncStoryRewards(user));
+      document.getElementById('story-progress-badge').textContent = `${user.storyCompleted.length} / ${STORY_CHAPTERS.length * 3} Completados`;
+      document.getElementById('story-chapters-grid').innerHTML = STORY_CHAPTERS.map(ch => {
+        const locked = storyLocked(ch.id, user);
+        const head = ch.id === 'kommi' ? `<div class="pt-2"><h3 class="text-sm font-extrabold text-violet-300">Segunda parte</h3><p class="text-[11px] text-gray-400">${locked ? 'Se abre al vencer a Henckel (Capítulo 8).' : 'Cuatro rivales más fuertes. Sus premios no se compran: se ganan aquí.'}</p></div>` : '';
+        const prize = STORY_PART2.includes(ch.id) ? `<p class="text-[10px] text-violet-300/80">Premios: nivel 1 marco · nivel 2 fondo de perfil · nivel 3 fondo de chat</p>` : '';
+        return head + `
+        <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-obsidian-800 space-y-3 ${locked ? 'opacity-60' : ''}">
           <div class="flex items-center justify-between">
-            <div class="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-obsidian-700" ${ch.id === 'henckel' ? 'onclick="tapMentor(true)"' : ''}>${BOT_ART[ch.id]}</div>
-            <div class="flex-1 min-w-0 px-2.5"><h3 class="text-sm font-bold text-white">${ch.title}</h3><p class="text-[11px] text-gray-400">${ch.desc}</p></div>
+            <div class="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-obsidian-700 ${locked ? 'grayscale' : ''}" ${ch.id === 'henckel' ? 'onclick="tapMentor(true)"' : ''}>${BOT_ART[ch.id]}</div>
+            <div class="flex-1 min-w-0 px-2.5"><h3 class="text-sm font-bold text-white">${ch.title}</h3><p class="text-[11px] text-gray-400">${locked ? (ch.id === 'kommi' ? 'Bloqueado: vence a Henckel.' : 'Bloqueado: termina el capítulo anterior.') : ch.desc}</p></div>
             <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-obsidian-800 text-violet-400">~${ch.elo}</span>
           </div>
+          ${prize}
           <div class="space-y-1.5">
             ${ch.levels.map((lvl, idx) => {
               const done = user.storyCompleted.includes(`${ch.id}_${idx}`);
+              if (!storyOpen(`${ch.id}_${idx}`, user)) return `<div class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-800 text-gray-500 text-xs"><span>Nivel ${idx + 1}: ${lvl}</span><span class="text-[11px] font-semibold shrink-0">Bloqueado</span></div>`;
               return `<div class="space-y-1"><button onclick="launchStoryLevel('${ch.id}', ${idx})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl ${done ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-200' : 'bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-800 text-gray-200'} text-xs transition"><span>Nivel ${idx + 1}: ${lvl}</span><span class="text-[11px] font-semibold text-violet-400 shrink-0">${done ? 'Completado' : 'Jugar'}</span></button>${done ? `<div class="flex justify-end">${newsShareButton('story', `${ch.id}_${idx}`)}</div>` : ''}</div>`;
             }).join('')}
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function launchStoryLevel(chapterId, levelIdx) {
       const ch = STORY_CHAPTERS.find(c => c.id === chapterId); if (!ch) return;
+      if (!storyOpen(`${ch.id}_${levelIdx}`, getActiveUser())) { try { showToast('Completa antes el nivel anterior.'); } catch (e) {} return; }
       currentStoryContext = { chapterId: ch.id, levelIdx, name: ch.name, levelName: ch.levels[levelIdx], elo: ch.elo + levelIdx * 40 };
       document.getElementById('game-mode-select').value = 'rapid';
       updateMatchConfig();
@@ -7185,12 +8621,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.7', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.9.0', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.7', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.9.0', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -7464,6 +8900,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       { id: 'untouchable', name: 'Intocable', hint: 'Que ningún noble caiga.', items: [['frame', 'sec_crystal']] },
       { id: 'phoenix', name: 'Desde las cenizas', hint: 'Cuando todo parece perdido, quizá no lo esté.', items: [['chat', 'sec_phoenix']] },
       { id: 'crowns', name: 'Dos coronas', hint: 'Hay quien no se conforma con una sola corona.', items: [['chat', 'sec_crowns']] },
+      { id: 'turco', name: 'Había alguien dentro', hint: 'Un autómata guarda algo más que engranajes.', items: [['badge', 'sec_turco']] },
       { id: 'guardian', name: 'Guardián de secretos', hint: 'Para quien no deja nada oculto.', items: [['frame', 'sec_guardian']] }
     ];
     const SECRET_MIN_MOVES = 10;
@@ -7493,6 +8930,43 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         if (currentView === 'achievements') renderSecrets();
       }
       return true;
+    }
+
+    /* ===== v4.9.0 · Premios de la segunda parte de la Historia ===== */
+    const STORY_REWARD_KIND = ['frame', 'banner', 'chat'];
+    const STORY_REWARD_NAME = { frame: 'el marco', banner: 'el fondo de perfil', chat: 'el fondo de chat' };
+    /* Idempotente: entrega lo que falte según los niveles ganados (también tras importar una copia) */
+    function syncStoryRewards(u) {
+      const got = [], done = (u && u.storyCompleted) || [];
+      STORY_PART2.forEach(ch => [0, 1, 2].forEach(i => {
+        if (!done.includes(`${ch}_${i}`)) return;
+        const kind = STORY_REWARD_KIND[i], id = `bot_${ch}`, field = SECRET_FIELDS[kind];
+        if ((u[field] || []).includes(id)) return;
+        u[field] = [...(u[field] || []), id];
+        noteAcquired(u, kind, id, 'story');
+        got.push({ kind, id, ch });
+      }));
+      if ([0, 1, 2].every(i => done.includes(`turco_${i}`))) unlockSecret('turco', u);
+      return got;
+    }
+    function storyRewardToast(g) {
+      const c = document.getElementById('toast-container'); if (!c) return;
+      const name = (COLLECTION_PART2.find(x => x[0] === g.ch) || [])[1] || '';
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-2xl border bg-violet-950/95 border-violet-500/50 text-violet-200 text-xs font-medium shadow-2xl backdrop-blur-md flex items-center gap-3';
+      const t = document.createElement('span'); t.className = 'flex-1'; t.textContent = `Desbloqueaste ${STORY_REWARD_NAME[g.kind]} de ${name}.`;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Equipar';
+      b.className = 'px-3 py-1.5 rounded-xl bg-violet-600 text-white font-bold shrink-0';
+      b.onclick = () => { ({ frame: equipFrame, banner: equipBanner, chat: equipChatTheme })[g.kind](g.id); el.remove(); showToast('Equipado.', 'success'); };
+      el.append(t, b); c.innerHTML = ''; c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 8000);
+    }
+    function announceStoryRewards(u, got) {
+      got.forEach(g => {
+        const name = (COLLECTION_PART2.find(x => x[0] === g.ch) || [])[1] || '';
+        addNotice(`Desbloqueaste ${STORY_REWARD_NAME[g.kind]} de ${name}.`, { type: 'reward', go: 'inventory', user: u });
+      });
+      if (got.length) setTimeout(() => storyRewardToast(got[got.length - 1]), 1400);
     }
     function discoverByTouch(id) {
       if (unlockSecret(id)) { playSound('coin'); showToast('¡Has descubierto un secreto! Míralo en la campana.', 'success'); }
@@ -7568,10 +9042,11 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     function renderStoreCollection(user) {
       const box = document.getElementById('store-collection-grid'); if (!box) return;
       const actions = { frame: ['Marco', 'buyStoreFrame', 'equipFrame', 'ownedFrames', 'equippedFrame'], banner: ['Fondo', 'buyBanner', 'equipBanner', 'ownedBanners', 'bannerId'], chat: ['Chat', 'buyChatTheme', 'equipChatTheme', 'ownedChatThemes', 'equippedChatTheme'] };
-      box.innerHTML = COLLECTION_BOTS.map(([key, name, motto]) => {
-        const id = `bot_${key}`, banner = PRESET_BANNERS.find(b => b.id === id), chat = CHAT_THEMES_CATALOG.find(t => t.id === id);
+      box.innerHTML = [...COLLECTION_BOTS, ...COLLECTION_PART2].map(([key, name, motto]) => {
+        const part2 = STORY_PART2.includes(key), id = `bot_${key}`, banner = PRESET_BANNERS.find(b => b.id === id), chat = CHAT_THEMES_CATALOG.find(t => t.id === id);
         const buttons = Object.entries(actions).map(([kind, [label, buy, equip, field, current]]) => {
           const owned = (user[field] || []).includes(id), on = user[current] === id && (kind !== 'banner' || !user.customBanner);
+          if (part2 && !owned) { const n = ['frame', 'banner', 'chat'].indexOf(kind) + 1; return `<button type="button" data-col="${kind}:${id}" onclick="showToast('Pasa el nivel ${n} de ${name} en la Historia para desbloquearlo.')" class="py-2 px-1 rounded-xl text-[11px] font-bold bg-obsidian-900 border border-obsidian-800 text-gray-500"><span class="block">${label}</span><span class="block text-[10px] font-semibold">Pasa el nivel ${n}</span></button>`; }
           return `<button data-col="${kind}:${id}" onclick="${owned ? equip : buy}('${id}')" class="py-2 px-1 rounded-xl text-[11px] font-bold ${on ? 'bg-violet-600 text-white' : owned ? 'bg-obsidian-800 text-white' : 'bg-violet-500/15 border border-violet-500/30 text-violet-300'}"><span class="block">${label}</span><span class="block font-semibold">${on ? 'Equipado' : owned ? 'Equipar' : `<span class="coin"></span> ${COLLECTION_PRICES[kind]}`}</span></button>`;
         }).join('');
         return `<div class="collection-card rounded-2xl overflow-hidden bg-obsidian-950 border border-obsidian-800">
@@ -7737,6 +9212,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       { id: 'king', name: 'Rey', piece: 'wK', color: '#b45309', event: { name: 'Semana del Ajedrez', from: [7, 18], to: [7, 26], wins: 3, label: '18 al 26 de julio' } }
     ];
     BADGES_CATALOG.push({ id: 'sec_giant', name: 'Pequeño gigante', secret: true });
+    BADGES_CATALOG.push({ id: 'sec_turco', name: 'Autómata', secret: true });
     BADGES_CATALOG.push({ id: 'first100', name: 'Primeros usuarios', special: true }, { id: 'fairplay', name: 'Juego limpio', special: true });
     /* ===== v4.5 · Insignias especiales, códigos firmados y premium ===== */
     /* Cada tipo de código firma su propia etiqueta: un código de un tipo no sirve como otro */
@@ -7961,6 +9437,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       /* Un peón cuya sombra es un rey */
       if (b.id === 'first100') return '<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="#3b2a07" stroke="#facc15" stroke-width="2"/><path d="M21 7h3v3h3v3h-3v4h-3v-4h-3v-3h3z" fill="#fde047"/><path d="M22.500 17c3 0 5 2 5 4.500 3-3 9.500-1.500 9.500 3.500 0 4-4 5.500-5.500 8h-18C12 30.500 8 29 8 25c0-5 6.500-6.500 9.500-3.500 0-2.500 2-4.500 5-4.500z" fill="#facc15" stroke="#a16207" stroke-width="1.200"/><rect x="13" y="34" width="19" height="4.500" rx="1.500" fill="#fde047" stroke="#a16207" stroke-width="1.200"/></svg>';
       if (b.id === 'fairplay') return '<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><path d="M22.500 2L40 8.500V21c0 11-7.500 18.500-17.500 22C12.500 39.500 5 32 5 21V8.500z" fill="#047857" stroke="#6ee7b7" stroke-width="2"/><path d="M13.500 22.500l6.500 6.500 12-13" fill="none" stroke="#ffffff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      if (b.id === 'sec_turco') return '<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="#3b2a07" stroke="#C9A227" stroke-width="1.500"/><g transform="translate(22.500 24)" fill="#C9A227">'+[0,45,90,135].map(a=>'<rect x="-2.500" y="-14" width="5" height="28" rx="1" transform="rotate('+a+')"/>').join('')+'<circle r="9" fill="#3b2a07" stroke="#C9A227" stroke-width="3"/><circle r="3"/></g><path d="M15 12q7.500-8 15 0z" fill="#B3262E"/></svg>';
       if (b.id === 'sec_giant') return '<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="#f4e6b8" stroke="#b45309" stroke-width="1.500"/><g fill="#7c5a18" opacity=".62"><path d="M31 5h3v3h3v3h-3v3h-3v-3h-3V8h3z"/><path d="M25 17c5-4 10-2 12 1 2-3 5-2 5 2 0 5-5 7-5 12v6H27v-6c0-6-6-9-2-15z"/><path d="M13 38l14-7 11 7z"/></g><g fill="#fff" stroke="#18181b" stroke-width="1.300" stroke-linejoin="round"><circle cx="15" cy="20" r="4.500"/><path d="M11 24h8v2.500h-2c0 4 2 6 4 8.500H9c2-2.500 4-4.500 4-8.500h-2zM7.500 35h15v4h-15z"/></g></svg>';
       const inner = PIECE_UNICODE_SVG[b.piece].replace('<svg class="piece-svg piece-w"', '<svg x="7" y="7" width="31" height="31"');
       return `<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="${b.color}" stroke="#e5e7eb" stroke-width="1.500"/>${inner}</svg>`;
@@ -8736,7 +10213,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.6.7', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.9.0', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -9788,7 +11265,11 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const bookMoves = () => (bookOpen.picked < 0 ? bookOpen.base : bookOpen.lines[bookOpen.picked].uci).split(' ');
     function pickBookLine(index) { bookOpen.picked = index; bookOpen.ply = bookMoves().length; paintBookDetail(); const body = document.getElementById('home-sheet-body'); if (body) body.scrollTop = 0; }
-    function stepBook(ply) { bookOpen.ply = Math.max(0, Math.min(bookMoves().length, ply)); paintBookDetail(); }
+    function stepBook(ply) {
+      const before = bookOpen.ply;
+      bookOpen.ply = Math.max(0, Math.min(bookMoves().length, ply)); paintBookDetail();
+      if (bookOpen.ply !== before && bookOpen.ply > 0) { const r = bookReplay(bookMoves(), bookOpen.ply); if (r.last) playMoveSound(r.last); }
+    }
     function bookResults(title, r) {
       const row = (label, x) => `<tr><td>${label}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`;
       return `<div><p class="text-xs font-bold text-white">${title} · ${bookTimes(r.n)}</p><table class="book-table"><thead><tr><th>Con</th><th>Victorias</th><th>Tablas</th><th>Derrotas</th></tr></thead><tbody>${row('Blancas', r.w)}${row('Negras', r.b)}</tbody></table></div>`;
@@ -10936,8 +12417,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const reviewGame = () => { const u = getActiveUser(); return u && reviewState && findGame(u, reviewState.id); };
     function reviewGo(ply) {
       if (!reviewState) return;
+      const before = reviewState.ply;
       reviewState.ply = Math.max(0, Math.min(reviewState.moves.uci.length, ply));
       renderReview();
+      if (reviewState.ply !== before && reviewState.ply > 0) playMoveSound(reviewState.lastMove);
     }
     const reviewStep = d => reviewGo(reviewState.ply + d);
     function renderReviewHeader() {
@@ -10966,6 +12449,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { moves, ply } = reviewState, rv = isCurrentReview(g.review) ? g.review : null;
       const board = replayTo(g, moves, ply);
       const hist = board.history({ verbose: true }), last = hist[hist.length - 1] || null;
+      reviewState.lastMove = last;
       const sym = rv && ply > 0 ? rv.marks[ply - 1] : '';
       const flip = myColorOf(g) === 'b';
       drawBoard(document.getElementById('review-board'), board, { flip, last, mark: sym && last ? { square: last.to, sym } : null });
@@ -11177,7 +12661,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         <p class="text-xs font-bold text-gray-300">Tu color</p>${colorSegHtml('sheet-color', ['w', 'b', 'random'], s.color, 'pickSheetColor', 'Azar')}`}
         ${s.rival === 'friend' && friend && !linkedFriend(friend.id) ? '<p class="text-[11px] text-gray-400">Duelo de práctica: la IA juega por tu amigo.</p>' : ''}
         ${action}
-        <div class="grid grid-cols-2 gap-2">${sheetButton('Historia', "closeSheet(); switchMainView('story')")}${sheetButton('Ir al tablero', "closeSheet(); switchMainView('play')")}</div>`);
+        <div class="grid grid-cols-2 gap-2">${sheetButton('Historia', "closeSheet(); switchMainView('story')")}${sheetButton('Ir al tablero', "closeSheet(); switchMainView('play')")}</div>
+        ${sheetButton('Tableros experimentales', "closeSheet(); switchMainView('lab')")}`);
       paintColorSeg(document.getElementById('sheet-color'), s.color);
       document.querySelectorAll('#home-sheet-body select[data-key]').forEach(el => { el.value = s[el.dataset.key]; if (el.selectedIndex < 0) el.selectedIndex = 0; s[el.dataset.key] = el.value; });
     }
@@ -11213,7 +12698,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const withErrors = u.history.find(g => reviewable(g) && g.an && ((g.an.marks['?'] || 0) + (g.an.marks['??'] || 0)) > 0 && !used.err.includes(g.id));
       if (withErrors) list.push({ title: 'Revisa tus errores', text: `Tu partida contra ${withErrors.rival} tiene jugadas por repasar. Está en Mi registro.`, view: 'history' });
       if (mistakesOf(u).length) list.push({ title: 'Corrige tus propios errores', text: 'Tienes ejercicios creados a partir de tus partidas.', view: 'puzzles' });
-      const chapter = STORY_CHAPTERS.find(c => c.levels.some((l, i) => !u.storyCompleted.includes(`${c.id}_${i}`)));
+      const chapter = STORY_CHAPTERS.find(c => !storyLocked(c.id, u) && c.levels.some((l, i) => !u.storyCompleted.includes(`${c.id}_${i}`)));
       if (chapter && u.storyCompleted.length) list.push({ title: 'Sigue la Historia', text: `Continúa con ${chapter.title}.`, view: 'story' });
       if (u.history.length < 3) list.push({ title: 'Empieza con Henckel', text: 'Practica sin arriesgar tu Elo.', call: 'practiceHenckel()' });
       list.push({ title: 'Resuelve ejercicios', text: 'Unos pocos puzzles al día ayudan a ver mejor la táctica.', view: 'puzzles' });
@@ -11874,6 +13359,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (v.ply === null) v.total = len;
       v.ply = ply >= len ? null : ply;
       if (which === 'play') { selectedSquare = null; renderBoard(); } else { live.selected = null; renderLive(); }
+      if (ply !== at && ply > 0) { try { playMoveSound((which === 'play' ? chess : live.chess).history({ verbose: true })[ply - 1]); } catch (e) {} }
     }
     function resetMoveView(which) { moveView[which].ply = null; }
     const warnViewing = () => showToast('Estás viendo jugadas anteriores. Vuelve a la posición actual para mover.', 'info');
@@ -13010,7 +14496,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         showToast(`Listo: la cuenta oficial ahora es ${OFFICIAL_ID}.`, 'success');
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? 'No se pudo cambiar el ID: publica primero las reglas v4.6.7 en Firebase.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? 'No se pudo cambiar el ID: publica primero las reglas v4.6.4 en Firebase.' : cloudErrorText(e), 'error');
       } finally { officialBusy = false; }
     }
 
@@ -13236,7 +14722,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         target.sentToday = (day && day.total) || 0;
       } catch (e) {
         console.warn(e);
-        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.6.7.' : cloudErrorText(e);
+        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.6.4.' : cloudErrorText(e);
       }
       if (giftTarget === target) renderGiftModal();
     }
@@ -13368,6 +14854,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const date = formatSpanishDate(new Date(got.at));
       if (got.how === 'gift') return `Regalo de ${escapeHtml(got.from || 'un amigo')} · ${date}`;
       if (got.how === 'event') return `Premio de evento · ${date}`;
+      if (got.how === 'story') return `Premio de Historia · ${date}`;
       if (got.how === 'secret') return `Premio secreto · ${date}`;
       return `Comprado el ${date}`;
     }
@@ -13457,6 +14944,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           '<b>Estilo</b>: <b>Cristal</b> tiene superficies translúcidas y <b>Sólido</b> las deja opacas. Es la misma app, con las mismas cosas en el mismo lugar.',
           '<b>Sonidos del juego</b>: movimientos, capturas, jaque, resultados y demás sonidos al jugar o usar la app.',
           '<b>Sonido de notificaciones</b>: si lo apagas, los avisos y mensajes llegan y se ven igual, pero sin sonar.',
+          '<b>Configuración de personajes:</b> tres interruptores. <b>Gestos</b> (el rival reacciona en su retrato), <b>Sonidos de personajes</b> (cada rival tiene su voz) y <b>Frases</b> (un globo de texto en la partida).',
           'La canción de un perfil solo deja de empezar sola si apagas los dos. Siempre tiene su propio reproductor.'] },
         { t: 'Inicio', go: ['home', 'Ir a Inicio'], items: [
           '<b>Círculos:</b> Henckel va primero. Toca a Henckel para ver su información o practicar. Toca a un amigo para ver su perfil completo, las estadísticas entre ustedes o invitarlo a una partida.',
@@ -13504,7 +14992,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           '<b>Amigos:</b> «Retar» es contra la IA de Sahe con el nivel de tu amigo.',
           'Elige el rival y pulsa <b>Iniciar Partida</b>.'] },
         { t: 'Historia', go: ['story', 'Ir a Historia'], items: [
-          'Son 8 capítulos con 3 niveles cada uno. No cambian tu Elo.',
+          'Son 12 capítulos con 3 niveles cada uno. Se abren en orden: empiezas con Anton y cada nivel que ganas abre el siguiente. No cambian tu Elo.',
           'Cada nivel da 35 monedas la primera vez que lo ganas.'] },
         { t: 'Modos de juego', go: ['modes', 'Ir a Modos de juego'], modes: true, items: [
           'Se desbloquean al llegar al Elo indicado o con monedas.'] },
@@ -13512,7 +15000,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           '<b>Entrenar:</b> mates en 1 y en 2.',
           '<b>Corregir mis errores:</b> posiciones de tus errores graves.',
           '<b>Puzzles de tus partidas:</b> dan 5, 3 o 2 monedas.',
-          'Puedes pedir una pista o ver la solución.'] }
+          'Puedes pedir una pista o ver la solución.'] },
+        { t: 'Tableros experimentales', go: ['lab', 'Ir a Tableros experimentales'], items: [
+          '<b>Partida en la vida real:</b> anota una partida de tablero físico, o juega con alguien pasándose el teléfono. Al terminar puedes guardarla entre tus importadas para analizarla.',
+          '<b>Posición difícil:</b> te dejamos en una posición comprobada con Stockfish. Según el caso debes dar mate, mantener la ventaja o salvar las tablas. La pista de la pieza cuesta 10 monedas y la jugada 20 en total.',
+          '<b>Visión de ajedrez:</b> tablero vacío y sin coordenadas. Encuentra casillas, di si son claras u oscuras o marca los saltos de un caballo en 30 segundos.',
+          '<b>Con ventaja:</b> contra un bot, quien tenga más Elo empieza sin la pieza que elijas. No cambia tu Elo.',
+          'Todo se queda en este dispositivo y no cambia tu Elo.'] }
       ] },
       { title: 'Análisis y estadística', topics: [
         { t: 'Repaso de partidas', go: ['history', 'Ir a Mi registro'], items: [
@@ -13582,7 +15076,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           'Puedes borrar tus comentarios, borrar los que haya en tus publicaciones, reportar y bloquear.',
           'Toca el nombre en un comentario para ver su perfil en una ventana. Desde ahí puedes ir al perfil completo, <b>agregar a amigos</b> o <b>reportar</b> su comentario.',
           'Usa <b>Responder</b> para contestar un comentario; la respuesta queda debajo de esa conversación. Responder es para mayores de 18.',
-          'En <b>quién reaccionó</b> no aparecen los nombres de menores a quienes no son sus amigos. Las reacciones puestas antes de la v4.6.7, y las de menores, salen como «Persona de Sahe».',
+          'En <b>quién reaccionó</b> no aparecen los nombres de menores a quienes no son sus amigos. Las reacciones puestas antes de la v4.6.4, y las de menores, salen como «Persona de Sahe».',
           'Las reacciones y los comentarios necesitan cuenta en la nube. Los menores pueden reaccionar y leer en las noticias de Sahe.'] },
         { t: 'Partidas importadas', go: ['history', 'Ir a Mi registro'], items: [
           'Entra en <b>Mi registro</b> y abre la pestaña <b>Importadas</b>. Un <b>PGN</b> es el texto con las jugadas de una partida.',
@@ -13629,7 +15123,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           'Cada sección muestra una parte. Toca <b>Ver todo</b> para abrirla completa.',
           'Compra piezas, marcos, temas de chat, fondos y paquetes de sonido, o canjea un código.',
           'Los <b>paquetes de sonido</b> (Seco, Clásico, Metálico y Melódico) cambian cómo suenan las jugadas y los finales. Tócalos en <b>Escuchar</b> antes de comprar. Se cambian en Inventario. No se pueden regalar.',
-          'En <b>Colección de personajes</b> cada rival tiene su marco, su fondo y su chat.',
+          'En <b>Colección de personajes</b> cada rival tiene su marco, su fondo y su chat. Los de Kommi, Eunice, Lang y El Turco no se compran: se ganan al pasar sus niveles (marco, fondo de perfil y fondo de chat).',
           'Los artículos que obtienes aparecen en tu Inventario.'] },
         { t: 'Ayuda, reportes y términos', go: ['help', 'Ir a Ayuda'], items: [
           '<b>Ayuda:</b> preguntas frecuentes, contacto y licencias.',
@@ -13813,7 +15307,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (p.kind === 'story') {
         const m = /^([a-z]+)_([0-2])$/.exec(String(d.level)), ch = m && STORY_CHAPTERS.find(c => c.id === m[1]);
         if (!ch) return null;
-        const total = Number.isInteger(d.done) && d.done > 0 && d.done <= 24 ? ` · lleva ${d.done}/24 niveles` : '';
+        const total = Number.isInteger(d.done) && d.done > 0 && d.done <= 36 ? ` · lleva ${d.done}/36 niveles` : '';
         return { label: 'Avance en Historia', title: `Superó «${ch.levels[+m[2]]}»`, detail: `${ch.title}${total}` };
       }
       if (p.kind !== 'game' || !['win', 'loss', 'draw'].includes(d.result)) return null;
@@ -14182,7 +15676,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         a.comments.push({ ...data, id: cid, at: serverNow() }); a.draft = ''; a.replyTo = '';
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? data.reply ? 'No se envió. Las respuestas necesitan las reglas de la v4.6.7; también hay que esperar 20 segundos entre comentarios.' : 'No se envió. Espera 20 segundos entre comentarios; si sigue fallando, faltan las reglas de la v4.6.7.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? data.reply ? 'No se envió. Las respuestas necesitan las reglas de la v4.6.4; también hay que esperar 20 segundos entre comentarios.' : 'No se envió. Espera 20 segundos entre comentarios; si sigue fallando, faltan las reglas de la v4.6.4.' : cloudErrorText(e), 'error');
       }
       a.sending = false;
       if (article === a) renderArticle();
@@ -14229,7 +15723,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const data = reactionData(id);
       try { await cloud().put(path, data); return data; }
       catch (e) {
-        /* Con reglas anteriores a la 4.6.7 se guarda sin nombre */
+        /* Con reglas anteriores a la 4.6.4 se guarda sin nombre */
         if (!data.name || !e || e.code !== 'permission-denied') throw e;
         const plain = { r: id, at: TS };
         await cloud().put(path, plain); return plain;
@@ -14321,7 +15815,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         renderStreak();
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? 'Para compartir tu racha faltan las reglas de Firebase de la v4.6.7.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? 'Para compartir tu racha faltan las reglas de Firebase de la v4.6.4.' : cloudErrorText(e), 'error');
       } finally { sharingStreak = false; }
     }
 
@@ -14408,7 +15902,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         const sent = await putReport(u, data, illegal);
         if (sent.id) { closeSheet(); showToast('Reporte enviado. Gracias.', 'success'); }
-        else showToast(sent.error && sent.error.code === 'permission-denied' ? 'No se envió: llegaste al límite de hoy, el comentario ya no existe o faltan las reglas de la v4.6.7.' : cloudErrorText(sent.error), 'error');
+        else showToast(sent.error && sent.error.code === 'permission-denied' ? 'No se envió: llegaste al límite de hoy, el comentario ya no existe o faltan las reglas de la v4.6.4.' : cloudErrorText(sent.error), 'error');
       } finally { reportSending = false; }
     }
     async function putReport(u, data, illegal) {
@@ -14542,8 +16036,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     function newsGameGo(ply) {
       if (!newsGame) return;
+      const before = newsGame.ply;
       newsGame.ply = Math.max(0, Math.min(newsGame.moves.uci.length, ply));
       const n = newsGame.ply;
+      if (n > 0 && n !== before) playSanSound(newsGame.sans[n - 1]);
       drawBoard(document.getElementById('news-board'), replayTo(null, newsGame.moves, n), { flip: newsGame.flip,
         last: n ? { from: newsGame.moves.uci[n - 1].slice(0, 2), to: newsGame.moves.uci[n - 1].slice(2, 4) } : null });
       document.getElementById('news-game-move').textContent = n
