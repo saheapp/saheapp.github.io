@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.6.5</title>
+  <title>Sahe · Stefkoar Sahe v4.6.7</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -611,6 +611,17 @@
     html:not(.ui-solid):not(.fx-lite) #chat-info { background-image: radial-gradient(360px 260px at 50% 0%, rgb(124 58 237 / .11), transparent 70%); }
     .chat-info-back { position: absolute; left: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); }
     .chat-info-body { max-width: 32rem; margin: 0 auto; padding: 28px 14px 28px; display: flex; flex-direction: column; gap: 8px; }
+    .badge-tip { position: fixed; z-index: 400; padding: 6px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; background: #1f2230; color: #fff; border: 1px solid #3a3f55; box-shadow: 0 6px 20px rgb(0 0 0 / .4); pointer-events: none; max-width: 70vw; }
+    .badge-icon { -webkit-touch-callout: none; }
+    .data-card { display: flex; flex-direction: column; gap: 8px; min-width: 210px; }
+    .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .data-grid .home-stat { padding: 8px 2px; }
+    .data-grid .home-stat strong { font-size: 16px; }
+    .data-foot { font-size: 11px; opacity: .8; }
+    .chat-info-banner { position: relative; overflow: hidden; height: 118px; margin-top: 40px; border-radius: 22px; background-color: rgb(var(--ob-800)); }
+    .chat-info-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--ob-950)) 0%, rgb(var(--ob-950) / .45) 45%, transparent 100%); }
+    .chat-info-head.has-banner { margin-top: -42px; position: relative; }
+    .chat-info-head.has-banner .chat-info-face { border: 4px solid rgb(var(--ob-950)); }
     .chat-info-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
     .chat-info-face { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; background: rgb(var(--ob-800)); color: var(--ui-ac); }
     .chat-info-face svg, .chat-info-face img { width: 100%; height: 100%; object-fit: cover; }
@@ -698,7 +709,7 @@
     @keyframes fx-sheet { from { transform: translateY(55%); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
     @keyframes fx-pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* ===== v4.6.5 · Reacciones con iconos propios ===== */
+    /* ===== v4.6.7 · Reacciones con iconos propios ===== */
     .rx { width: 1em; height: 1em; display: block; overflow: visible; flex: none; }
     .react-tray { max-width: 330px; touch-action: none; }
     .react-option { position: relative; font-size: 38px; padding: 0; }
@@ -732,7 +743,7 @@
     @keyframes rx-spark { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.15); } }
     @media (prefers-reduced-motion: reduce) { .react-tray [class^="rx-"] { animation: none !important; } }
 
-    /* ===== v4.6.5 · «Tu color» ===== */
+    /* ===== v4.6.7 · «Tu color» ===== */
     .color-seg { --seg-at: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 18px; background: rgb(var(--ob-950)); border: 1px solid rgb(var(--ob-800)); touch-action: pan-y; }
     .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 14px; background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .14); transform: translateX(calc(var(--seg-at) * 100%)); transition: transform .42s cubic-bezier(.3, 1.25, .4, 1); pointer-events: none; }
     .seg-dragging .seg-thumb { transition: none; }
@@ -751,7 +762,7 @@
     .mode-knight svg { width: 100%; height: 100%; }
     [data-play-ico] { display: flex; align-items: center; justify-content: center; min-height: 36px; }
 
-    /* ===== v4.6.5 · Comunidad ===== */
+    /* ===== v4.6.7 · Comunidad ===== */
     .comment-row.comment-reply { margin-left: 22px; border-left: 2px solid rgb(167 139 250 / .45); }
     .comment-reply-to { font-size: 10px; font-weight: 700; color: rgb(156 163 175); }
     .reply-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 12px; background: rgb(139 92 246 / .14); font-size: 11px; }
@@ -767,7 +778,7 @@
     html.light .reactor-row { background: rgb(255 255 255 / .75); }
 
 
-    /* ===== v4.6.5 · Ventanas y listas propias ===== */
+    /* ===== v4.6.7 · Ventanas y listas propias ===== */
     .sx-layer { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
     #sahe-dialog { z-index: 92; align-items: center; }
     .sx-layer.hidden { display: none; }
@@ -796,7 +807,7 @@
     html.light .sx-option, html.light .sx-tick { color: #18181b; }
     html.light .sx-option-on { background: #ede9fe; color: #2e1065; }
 
-    /* ===== v4.6.5 · Botones, menús, barras y títulos sin selección de texto ===== */
+    /* ===== v4.6.7 · Botones, menús, barras y títulos sin selección de texto ===== */
     button, [role="button"], [onclick], summary, header, nav, #main-menu-drawer, h1, h2, h3, h4, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     input, textarea, [contenteditable="true"], .chat-text { -webkit-user-select: text; user-select: text; }
     button .chat-text { -webkit-user-select: none; user-select: none; }
@@ -804,7 +815,7 @@
     img, svg, canvas { -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     img { pointer-events: none; }
 
-    /* ===== v4.6.5 · El menú también se cierra con animación ===== */
+    /* ===== v4.6.7 · El menú también se cierra con animación ===== */
     #main-menu-drawer.menu-closing { pointer-events: none; }
     #main-menu-drawer.menu-closing .menu-panel { animation: fx-drawer-out .24s cubic-bezier(.5, 0, .75, .2) forwards; }
     #main-menu-drawer.menu-closing .menu-scrim { animation: fx-fade-out .24s ease forwards; }
@@ -971,7 +982,7 @@
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.6.5</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.6.7</p>
   </div>
 
   <!-- =====================================================================
@@ -1020,7 +1031,7 @@
           </button>
           <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-obsidian-800 shrink-0">
             <span class="text-base font-extrabold tracking-tight text-white">Sahe</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.6.5</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.6.7</span>
           </div>
         </div>
       </div>
@@ -1051,7 +1062,6 @@
       </section>
 
       <section id="view-article" class="hidden max-w-3xl mx-auto space-y-3">
-        <button type="button" onclick="closeArticle()" class="px-3.5 py-2 rounded-xl menu-glass text-xs font-bold text-white">‹ Volver</button>
         <div id="article-box" class="space-y-3"></div>
       </section>
 
@@ -1658,7 +1668,7 @@
               <div id="chat-banner-slot"></div>
             </div>
             <form onsubmit="sendChatMessage(event)" class="chat-bottom">
-              <button type="button" onclick="sendCurrentFenToChat()" class="chat-float chat-round font-mono text-xs font-bold" title="Enviar la posición del tablero">FEN</button>
+              <button type="button" onclick="openChatAttach()" class="chat-float chat-round" aria-label="Adjuntar" id="chat-attach"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.440 11.050l-9.190 9.190a6 6 0 0 1-8.490-8.490l9.190-9.190a4 4 0 0 1 5.660 5.660l-9.200 9.190a2 2 0 0 1-2.830-2.830l8.490-8.480"/></svg></button>
               <input id="chat-message-input" type="text" maxlength="500" placeholder="Escribe un mensaje" aria-label="Mensaje" autocomplete="off" class="chat-float chat-field" />
               <button type="submit" id="chat-send" class="chat-round chat-send" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
             </form>
@@ -1926,7 +1936,7 @@
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.6.5</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.6.7</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -1956,7 +1966,7 @@
               <span class="flex-1 min-w-0">Información personal</span><svg class="menu-chevron w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
             <div id="menu-sec-0" class="menu-sub hidden">
-              <button onclick="menuNavigate('profile')" data-view="profile" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Perfil y ficha</span></button>
+              <button onclick="menuNavigate('profile')" data-view="profile" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Perfil</span></button>
               <button onclick="menuNavigate('inventory')" data-view="inventory" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Inventario</span></button>
               <button onclick="menuNavigate('settings')" data-view="settings" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Configuración de cuenta</span></button>
               <button onclick="menuNavigate('achievements')" data-view="achievements" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Logros e hitos</span></button>
@@ -2442,7 +2452,7 @@
     <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 rounded-3xl bg-obsidian-900 border border-obsidian-700 space-y-3">
       <div class="flex items-center justify-between gap-3"><h3 class="text-base font-bold text-white">Licencias de software</h3><button onclick="closeLicenses()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Cerrar</button></div>
       <h4 class="text-sm font-bold text-white pt-1">Sahe</h4>
-      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.6.5, 1 de diciembre de 2026.</p>
+      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.6.7, 1 de diciembre de 2026.</p>
       <p class="text-xs text-gray-300"><b>Propósito:</b> Sahe nace para jugar y aprender ajedrez entre amigos. Es la intención de quien la hizo, no una condición de la licencia: la GPL permite usar el código para cualquier fin.</p>
       <h4 class="text-sm font-bold text-white pt-1">Cómo conseguir el código</h4>
       <p class="text-xs text-gray-300"><b>Sahe:</b> el propio archivo HTML es su código y se puede abrir con un editor de texto.</p>
@@ -4064,10 +4074,11 @@ const henckel=wrap(
 const all={anton,cosima,falishadine,erot,aeliana,gorhild,adelheyd,henckel};
 return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class="bot-avatar" data-bot="${key}" alt="" draggable="false" src="data:image/svg+xml,${encodeURIComponent(art.replace('viewBox="0 0 200 200"','viewBox="0 0 200 200" width="200" height="200"')).replace(/'/g,'%27')}">`]));
     })();
-    function setAvatar(id, botKey, fallback) {
+    function setAvatar(id, botKey, fallback, photo) {
       const el = document.getElementById(id);
       el.style.overflow = 'hidden';
       if (BOT_ART[botKey]) el.innerHTML = BOT_ART[botKey];
+      else if (photo && /^data:image\//.test(photo)) el.innerHTML = `<img src="${photo}" alt="" class="w-full h-full object-cover">`;
       else el.textContent = fallback;
     }
     const friendBotKey = f => f.id === 'SAHE-HNCK' ? 'henckel' : null;
@@ -4513,7 +4524,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       }
     }
 
-    /* ===== v4.6.5 · Avisos, preguntas y listas con el diseño de Sahe ===== */
+    /* ===== v4.6.7 · Avisos, preguntas y listas con el diseño de Sahe ===== */
     let sxDialog = null;
     function sxLayer(id, label) {
       let el = document.getElementById(id);
@@ -4664,7 +4675,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (f.type !== 'date') f.focus();
     }, true);
 
-    /* ===== v4.6.5 · Imágenes e iconos sin menú de descarga ===== */
+    /* ===== v4.6.7 · Imágenes e iconos sin menú de descarga ===== */
     const hasPicture = el => {
       for (let n = el, i = 0; n && n.nodeType === 1 && i < 4; n = n.parentElement, i++) if (/url\(/.test(getComputedStyle(n).backgroundImage)) return true;
       return false;
@@ -4731,7 +4742,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       }
     }
     /* Páginas que siempre tienen una anterior, aunque se llegue sin recorrido */
-    const NAV_PARENT = { book: 'achievements', edit: 'profile' };
+    const NAV_PARENT = { book: 'achievements', edit: 'profile', get article() { return articleFrom || 'news'; } };
     /* Directa: perfil, notificaciones y, solo en Inicio, la racha. Con página anterior: volver, perfil y notificaciones */
     function paintBackButton() {
       const sub = currentView !== 'home' && (navStack.length > 0 || Boolean(NAV_PARENT[currentView]));
@@ -4912,7 +4923,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       document.getElementById('my-friend-code-label').textContent = user.id;
     }
 
-    /* ===== v4.6.5 · Iconos propios de la app ===== */
+    /* ===== v4.6.7 · Iconos propios de la app ===== */
     const svgIcon = (cls, body, box = '0 0 48 48') => `<svg class="${cls}" viewBox="${box}" aria-hidden="true" focusable="false">${body}</svg>`;
     const rxDisc = id => `<circle cx="24" cy="24" r="23" fill="url(#sxg-${id})"/>`;
     const rxSpark = (x, y, s, extra = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path class="rx-spark ${extra}" d="M0-5 1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z" fill="#fff"/></g>`;
@@ -4957,7 +4968,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       last: lineIcon('<path d="M18 5v14"/><path d="M5 5.500 14.500 12 5 18.500Z" fill="currentColor"/>')
     };
 
-    /* ===== v4.6.5 · «Tu color»: el fondo se desliza y se puede arrastrar ===== */
+    /* ===== v4.6.7 · «Tu color»: el fondo se desliza y se puede arrastrar ===== */
     const COLOR_LABELS = { w: 'Blancas', b: 'Negras' };
     const colorSegHtml = (id, order, value, call, randomLabel) => `<div id="${id}" class="color-seg" data-call="${call}" role="group" aria-label="Tu color"><span class="seg-thumb" aria-hidden="true"></span>${order.map(v => `<button type="button" data-color="${v}" onclick="${call}('${v}')" aria-pressed="${v === value}" class="color-opt">${colorIcon(v)}<span>${COLOR_LABELS[v] || randomLabel}</span></button>`).join('')}</div>`;
     function paintColorSeg(box, value) {
@@ -5275,7 +5286,158 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ===== v4.6 · Compartir partidas dentro de Sahe (solo mirar) ===== */
     const SHARE_DELAY = 3;
     const SHARE_TOKEN = /\[sahe-partida:(s[a-z0-9]{6,30})\]/;
-    const chatPreviewText = text => SHARE_TOKEN.test(String(text)) ? 'Partida compartida' : String(text);
+    const chatPreviewText = text => SHARE_TOKEN.test(String(text)) ? 'Partida compartida' : /\[sahe-datos:[A-Za-z0-9_-]+\]/.test(String(text)) ? 'Datos compartidos' : String(text);
+
+    /* ===== v4.6.7 · Insignias, retroceso del celular, adjuntos del chat ===== */
+    (function () {
+      let timer = null, tip = null, hideT = null, shownAt = 0;
+      const hide = () => { if (tip) { tip.remove(); tip = null; } };
+      document.addEventListener('pointerdown', e => {
+        const el = e.target.closest && e.target.closest('.badge-icon[data-title]'); if (!el) return;
+        clearTimeout(hideT); clearTimeout(timer);
+        timer = setTimeout(() => {
+          hide(); timer = null;
+          tip = document.createElement('div'); tip.className = 'badge-tip'; tip.textContent = el.dataset.title.replace(/^Insignia /, '');
+          document.body.appendChild(tip);
+          const r = el.getBoundingClientRect(), w = tip.offsetWidth;
+          tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+          tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + 'px';
+          shownAt = Date.now();
+        }, 420);
+      }, true);
+      ['pointerup', 'pointercancel', 'scroll'].forEach(t => document.addEventListener(t, () => {
+        clearTimeout(timer); timer = null;
+        if (tip) { clearTimeout(hideT); hideT = setTimeout(hide, 1400); }
+      }, true));
+      /* Si se mostró la pestaña, el toque que sigue no abre nada */
+      document.addEventListener('click', e => { if (Date.now() - shownAt < 700 && e.target.closest && e.target.closest('.badge-icon[data-title]')) { e.preventDefault(); e.stopPropagation(); } }, true);
+    })();
+
+    /* Retroceso del celular: usa el mismo camino que la flecha de la app */
+    let backExitAt = 0, backExiting = false;
+    const BACK_BLOCK = ['gate-modal', 'conflict-modal', 'live-invite-modal'];
+    const BACK_CLOSE = ['notice-modal', 'terms-modal', 'gift-modal', 'news-game-modal', 'streak-modal', 'share-card-modal', 'forgot-password-modal', 'public-profile-modal', 'account-switcher-modal', 'backup-import-modal'];
+    function androidBack() {
+      const open = id => { const el = document.getElementById(id); return Boolean(el) && !el.classList.contains('hidden'); };
+      if (open('sahe-dialog') && sxDialog) { sxDialog.done(false); return true; }
+      if (open('sahe-picker')) { closePicker(); return true; }
+      if (open('home-sheet-modal')) { closeSheet(); return true; }
+      if (BACK_BLOCK.some(open)) return true;
+      const layer = BACK_CLOSE.find(open); if (layer) { closeModal(layer); return true; }
+      if (open('main-menu-drawer')) { closeMainMenu(); return true; }
+      if (!getActiveUser()) return false;
+      if (open('chat-info')) { closeChatInfo(); return true; }
+      if (open('chat-menu')) { closeChatMenu(); return true; }
+      if (currentView === 'messages' && document.getElementById('view-messages').classList.contains('chat-open') && window.innerWidth < 768) { closeChat(); return true; }
+      const bar = document.getElementById('nav-back');
+      if (bar && !bar.classList.contains('hidden')) { navBack(); return true; }
+      if (currentView !== 'home') { switchMainView('home'); return true; }
+      return false;
+    }
+    function installBackGuard() {
+      try {
+        history.replaceState({ sahe: 'base' }, '');
+        history.pushState({ sahe: 'guard' }, '');
+        window.addEventListener('popstate', () => {
+          if (backExiting) return;
+          let handled = false;
+          try { handled = androidBack(); } catch (e) { console.warn(e); }
+          if (handled) { history.pushState({ sahe: 'guard' }, ''); return; }
+          if (Date.now() - backExitAt < 2500) { backExiting = true; history.back(); return; }
+          backExitAt = Date.now();
+          showToast('Desliza otra vez para salir.', 'info');
+          history.pushState({ sahe: 'guard' }, '');
+        });
+      } catch (e) { console.warn(e); }
+    }
+    /* Si Android abre Sahe en el navegador, la sesión de la app instalada no está ahí */
+    function browserNotice() {
+      try {
+        if (location.protocol !== 'https:' || !/\.github\.io$/.test(location.hostname)) return;
+        if (!window.matchMedia('(display-mode: browser)').matches || String(document.referrer).startsWith('android-app://')) return;
+        setTimeout(() => showToast('Estás en el navegador, no en la app instalada. Tu sesión de siempre está en la app: ábrela desde su icono.', 'warning'), 2500);
+      } catch (e) {}
+    }
+
+    /* Adjuntos del chat: partida, datos y FEN */
+    const DATA_TOKEN = /\[sahe-datos:([A-Za-z0-9_-]{8,360})\]/;
+    function myStatsToken() {
+      const u = getActiveUser(), h = u.history || [], count = r => h.filter(g => g.result === r).length, idx = generalIndex(u).value;
+      const o = { e: u.elo, g: h.length, w: count('win'), d: count('draw'), l: count('loss'), s: (u.storyCompleted || []).length, i: idx == null ? null : Math.round(idx * 10) / 10 };
+      return `[sahe-datos:${toB64(new TextEncoder().encode(JSON.stringify(o)))}]`;
+    }
+    function readStatsToken(code) {
+      try {
+        const d = JSON.parse(new TextDecoder().decode(fromB64(code)));
+        const n = (v, max) => Number.isFinite(v) && v >= 0 && v <= max ? Math.round(v) : null;
+        const idx = Number.isFinite(d.i) && d.i >= 0 && d.i <= 10 ? Math.round(d.i * 10) / 10 : null;
+        const out = { e: n(d.e, 4000), g: n(d.g, 100000), w: n(d.w, 100000), d: n(d.d, 100000), l: n(d.l, 100000), s: n(d.s, 24), i: idx };
+        return out.e == null && out.g == null ? null : out;
+      } catch (e) { return null; }
+    }
+    function statsCardHtml(code) {
+      const d = readStatsToken(code);
+      if (!d) return '<span class="chat-text">Datos no disponibles.</span>';
+      const cell = (label, v) => `<span class="home-stat"><strong>${v == null ? '—' : v}</strong><span>${label}</span></span>`;
+      return `<span class="data-card"><span class="share-card-title">Datos compartidos</span><span class="data-grid">${cell('Elo', d.e)}${cell('Partidas', d.g)}${cell('Índice Sahe', d.i == null ? null : d.i.toFixed(1))}${cell('Ganadas', d.w)}${cell('Tablas', d.d)}${cell('Perdidas', d.l)}</span><span class="data-foot">Historia: ${d.s == null ? '—' : d.s}/24</span></span>`;
+    }
+    function chatCanAttach(f) {
+      const u = getActiveUser();
+      if (!u || !f) return false;
+      if (!isAdult(u)) { showToast(ADULT_ONLY_TEXT, 'warning'); return false; }
+      if (!f.linked) { showToast('Solo funciona con amigos vinculados a tu cuenta en la nube.', 'info'); return false; }
+      if (!myCloud() || !social.uid) { showToast('Inicia sesión en la nube para enviarlo.', 'warning'); return false; }
+      return true;
+    }
+    function openChatAttach() {
+      if (!activeChatFriend()) return;
+      openSheet('Adjuntar', `<div class="space-y-2">${sheetButton('Compartir partida', 'openChatShareGame()')}${sheetButton('Compartir datos', 'shareMyDataInChat()')}${sheetButton('FEN', 'chatPutFen()')}</div>`);
+    }
+    function chatPutFen() { closeSheet(); sendCurrentFenToChat(); const i = document.getElementById('chat-message-input'); if (i) i.focus(); }
+    const attachResult = r => ({ win: 'Ganada', loss: 'Perdida', draw: 'Tablas' })[r] || 'Terminada';
+    function openChatShareGame() {
+      const u = getActiveUser(), f = activeChatFriend();
+      if (!chatCanAttach(f)) return;
+      const src = shareSource(), items = [];
+      if (src && src.rival !== f.uid) items.push(sheetButton('Partida actual', 'shareCurrentToChat()', true));
+      (u.history || []).filter(g => Array.isArray(g.uci) && g.uci.length > 1 && g.uci.length <= 600).slice(0, 8).forEach(g => {
+        items.push(sheetButton(`vs ${escapeHtml(String(g.rival || '').slice(0, 20))} · ${attachResult(g.result)} · ${escapeHtml(String(g.date || ''))}`, 'shareHistoryToChat(this.dataset.g)', false, `data-g="${escapeHtml(String(g.id))}"`));
+      });
+      if (!items.length) { closeSheet(); showToast('Todavía no tienes partidas para compartir.', 'info'); return; }
+      openSheet('Compartir partida', `<div class="space-y-2">${items.join('')}</div>`);
+    }
+    function shareCurrentToChat() { const f = activeChatFriend(); if (f) shareMatchWith(f.uid); }
+    async function shareHistoryToChat(id) {
+      const u = getActiveUser(), f = activeChatFriend(), g = u && u.history.find(x => x.id === id);
+      if (!g || !chatCanAttach(f) || sharing) return;
+      sharing = true;
+      try {
+        const sid = randomId('s'), me = shareText(u.username), rival = shareText(g.rival), mine = g.myColor === 'b' ? 'b' : 'w';
+        let modeName = (GAME_MODES_DATA.find(m => m.id === g.mode) || {}).name || '';
+        if (!modeName) { try { modeName = tcOf(g.mode).name; } catch (e) {} }
+        const share = {
+          owner: social.uid, players: [social.uid], viewer: f.uid, gameId: '', rivalOk: true, status: 'done',
+          moves: g.uci.slice(0, 600), startFen: String(g.startFen || '').slice(0, 100),
+          result: g.result === 'draw' ? 'd' : g.result === 'win' ? mine : (mine === 'w' ? 'b' : 'w'),
+          reason: shareText(g.reason), mode: shareText(modeName || 'Partida'),
+          names: { w: mine === 'w' ? me : rival, b: mine === 'b' ? me : rival, owner: me, viewer: shareText(f.username) }
+        };
+        await cloud().put(`shares/${sid}`, Object.assign({}, share, { createdAt: TS, updatedAt: TS }));
+        if (!(social.shares || []).some(x => x.id === sid)) social.shares = [...(social.shares || []), Object.assign({ id: sid }, share)];
+        closeSheet();
+        await sendCloudMessage(f, `Te comparto una partida [sahe-partida:${sid}]`, { value: '' });
+        showToast(`Partida enviada a ${f.username}.`, 'success');
+        syncShares();
+      } catch (e) { console.warn(e); showToast('No se pudo compartir. Revisa tu conexión.', 'error'); }
+      finally { sharing = false; }
+    }
+    async function shareMyDataInChat() {
+      const f = activeChatFriend();
+      if (!chatCanAttach(f)) return;
+      closeSheet();
+      await sendCloudMessage(f, myStatsToken(), { value: '' });
+      showToast('Datos enviados.', 'success');
+    }
     const randomId = prefix => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 9)}`;
     /* Identifica la partida que está en este tablero (solo la conoce este dispositivo) */
     let matchKey = randomId('m');
@@ -5445,7 +5607,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         await sendCloudMessage(f, `Te comparto una partida [sahe-partida:${share.id}]`, { value: '' });
         showToast(share.rivalOk ? `Partida enviada a ${f.username}.` : `Enviada. ${f.username} podrá verla cuando tu rival lo permita.`, 'success');
         syncShares();
-      } catch (e) { console.warn(e); showToast('No se pudo compartir. Revisa tu conexión y que las reglas v4.6.5 estén publicadas.', 'error'); }
+      } catch (e) { console.warn(e); showToast('No se pudo compartir. Revisa tu conexión y que las reglas v4.6.7 estén publicadas.', 'error'); }
       finally { sharing = false; }
     }
     function shareCardHtml(id) {
@@ -6350,14 +6512,19 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (batchRunning) { batchStop = true; renderStats(); return; }
       const u = getActiveUser(); if (!u) return;
       batchRunning = true; batchStop = false; renderStats();
-      let failed = false;
+      const skipped = [];
       for (const g of pendingStats(u).slice(0, 100)) {
         if (batchStop || getActiveUser()?.id !== u.id) break;
-        if (!await ensureReview(g.id)) { failed = true; break; }
+        let ok = await ensureReview(g.id);
+        if (!ok && !batchStop) { sfStop(); await new Promise(r => setTimeout(r, 400)); ok = await ensureReview(g.id); }
+        if (!ok) { skipped.push(g); continue; }
         renderStatsIfVisible();
       }
       batchRunning = false; batchStop = false; renderStatsIfVisible();
-      if (failed) showToast(sfError || 'No se pudo analizar una partida.', 'error');
+      if (skipped.length) {
+        const names = skipped.slice(0, 3).map(g => `vs ${String(g.rival || '?').slice(0, 16)} (${g.date || 'sin fecha'})`).join(', ');
+        showToast(`${skipped.length === 1 ? 'No se pudo analizar 1 partida' : `No se pudieron analizar ${skipped.length} partidas`}: ${names}. Las demás sí se analizaron.${sfDetail ? ` Motivo: ${sfDetail}.` : ''}`, 'warning');
+      }
     }
     const renderStatsIfVisible = () => { if (!document.getElementById('view-analysis').classList.contains('hidden')) renderStats(); };
     const avgOf = list => list.length ? list.reduce((s, x) => s + x, 0) / list.length : null;
@@ -6750,7 +6917,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (!activeFriend) return;
       activeChatId = activeFriend.id;
       renderGifts();
-      setAvatar('active-chat-avatar', friendBotKey(activeFriend), activeFriend.username.charAt(0).toUpperCase());
+      setAvatar('active-chat-avatar', friendBotKey(activeFriend), activeFriend.username.charAt(0).toUpperCase(), profileOfFriend(activeFriend).pfp);
       document.getElementById('active-chat-name').textContent = activeFriend.username;
 
       const mode = user.chatPrivacyMode || 'both_on';
@@ -6931,12 +7098,16 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         + row('chart', 'Estadísticas', 'showChatStats()', '', 'id="chat-stats"')
         + (linked && linkedFriend(f.id) ? row('gift', 'Regalar', 'openChatGift()', '', 'id="chat-gift-btn"') : '');
       const safety = linked ? row('remove', 'Quitar amigo', 'removeConnectedFriend()', '', 'id="chat-remove"') + row('block', 'Bloquear', 'blockActiveFriend()', '', 'id="chat-block"', 'chat-danger') + row('flag', 'Reportar', 'reportActiveFriend()', '', 'id="chat-report"', 'chat-danger') : '';
+      const fp = henckel ? null : profileOfFriend(f);
+      const bannerBox = fp ? `<div class="chat-info-banner" data-k="${textHash(String(fp.banner || fp.bannerId || ''))}"></div>` : '';
       const html = `<button type="button" class="chat-float chat-round chat-info-back" onclick="closeChatInfo()" aria-label="Volver al chat">${chatIcon('back', 20)}</button>
         <div class="chat-info-body">
-          <div class="chat-info-head"><div class="chat-info-face">${document.getElementById('active-chat-avatar').innerHTML}</div><h2>${escapeHtml(f.username)}</h2><p class="chat-muted-text">${eloText(profileOfFriend(f).elo)}</p><p class="chat-status-line">${escapeHtml(document.getElementById('active-chat-status').textContent)}</p></div>
+          ${bannerBox}<div class="chat-info-head ${fp ? 'has-banner' : ''}"><div class="chat-info-face">${document.getElementById('active-chat-avatar').innerHTML}</div><h2>${escapeHtml(f.username)}</h2><p class="chat-muted-text">${eloText(profileOfFriend(f).elo)}</p><p class="chat-status-line">${escapeHtml(document.getElementById('active-chat-status').textContent)}</p></div>
           ${group('Jugar', play)}${group(henckel ? 'Personaje' : 'Amigo', friend)}${group('Seguridad', safety)}
         </div>`;
       if (box._html !== html) { box.innerHTML = html; box._html = html; }
+      const bn = box.querySelector('.chat-info-banner');
+      if (bn && fp) paintBanner(bn, fp.bannerId || (fp.banner ? 'obsidian_amber' : null), fp.banner);
     }
     function showChatStats() { showFriendStats(activeChatFriend()); }
     function reportActiveFriend() {
@@ -6977,7 +7148,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         if (m.at) { const label = chatDayLabel(m.at); if (label !== day) { day = label; sep = `<span class="chat-day">${label}</span>`; } }
         const time = m.at ? new Date(m.at).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : m.time;
         const read = m.sender === 'me' && (f.linked ? m.seen : f.id === 'SAHE-HNCK' && showRead);
-        return `${sep}<div class="chat-line ${m.sender === 'me' ? 'me' : 'them'}"><div class="chat-msg ${m.sender === 'me' ? 'me ' + theme.bubbleMe : 'them ' + theme.bubbleThem}">${SHARE_TOKEN.test(m.text) ? shareCardHtml(SHARE_TOKEN.exec(m.text)[1]) : `<span class="chat-text">${escapeHtml(m.text)}</span>`}<span class="chat-meta">${escapeHtml(String(time))}${read ? ' · ✓✓ Leído' : ''}</span></div></div>`;
+        return `${sep}<div class="chat-line ${m.sender === 'me' ? 'me' : 'them'}"><div class="chat-msg ${m.sender === 'me' ? 'me ' + theme.bubbleMe : 'them ' + theme.bubbleThem}">${SHARE_TOKEN.test(m.text) ? shareCardHtml(SHARE_TOKEN.exec(m.text)[1]) : DATA_TOKEN.test(m.text) ? statsCardHtml(DATA_TOKEN.exec(m.text)[1]) : `<span class="chat-text">${escapeHtml(m.text)}</span>`}<span class="chat-meta">${escapeHtml(String(time))}${read ? ' · ✓✓ Leído' : ''}</span></div></div>`;
       }).join('');
     }
 
@@ -7014,12 +7185,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.5', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.7', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.5', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.6.7', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -7794,7 +7965,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const inner = PIECE_UNICODE_SVG[b.piece].replace('<svg class="piece-svg piece-w"', '<svg x="7" y="7" width="31" height="31"');
       return `<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="${b.color}" stroke="#e5e7eb" stroke-width="1.500"/>${inner}</svg>`;
     }
-    const badgeIcon = (svg, title) => `<span class="badge-icon" title="${title}">${svg}</span>`;
+    const badgeIcon = (svg, title) => `<span class="badge-icon" data-title="${title}" role="img" aria-label="${title}">${svg}</span>`;
     function badgesHtml(p) {
       const list = p.verified ? [badgeIcon(VERIFIED_SVG, 'Perfil verificado')] : [];
       visibleBadges(p).slice(0, 3 - list.length).forEach(id => {
@@ -8565,7 +8736,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.6.5', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.6.7', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -8964,7 +9135,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
 
     /* ===== v3.16 · Análisis con Stockfish 19 Lite (GPLv3). Los rivales siguen usando el motor de Sahe ===== */
     const SF_NODES = 150000, SF_DEEP_NODES = 600000;
-    let sfIdleTimer = null, sfError = '';
+    let sfIdleTimer = null, sfError = '', sfDetail = '';
     function sfBytes(id) {
       const bin = atob(document.getElementById(id).textContent.trim()), out = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
@@ -9285,6 +9456,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       job.promise = reviewChain.then(run).catch(e => {
         console.error(e);
         sfError = 'No se pudo completar el análisis con Stockfish. Cierra otras apps y vuelve a intentarlo.';
+        sfDetail = String((e && e.message) || e).slice(0, 70);
         return null;
       }).finally(() => { reviewJobs.delete(gameId); onReviewDone(gameId); sfRest(); });
       reviewChain = job.promise;
@@ -12838,7 +13010,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         showToast(`Listo: la cuenta oficial ahora es ${OFFICIAL_ID}.`, 'success');
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? 'No se pudo cambiar el ID: publica primero las reglas v4.6.5 en Firebase.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? 'No se pudo cambiar el ID: publica primero las reglas v4.6.7 en Firebase.' : cloudErrorText(e), 'error');
       } finally { officialBusy = false; }
     }
 
@@ -13064,7 +13236,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         target.sentToday = (day && day.total) || 0;
       } catch (e) {
         console.warn(e);
-        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.6.5.' : cloudErrorText(e);
+        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.6.7.' : cloudErrorText(e);
       }
       if (giftTarget === target) renderGiftModal();
     }
@@ -13353,8 +13525,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           'Con pocas partidas las cifras son solo orientativas.'] }
       ] },
       { title: 'Información personal', topics: [
-        { t: 'Perfil y ficha', go: ['profile', 'Ir a mi perfil'], items: [
-          'Con el <b>lápiz</b> de tu tarjeta cambias tu foto de perfil, tu banner propio, tu frase, ubicación y canción. Las insignias están en <b>Inventario</b>.',
+        { t: 'Perfil', go: ['profile', 'Ir a mi perfil'], items: [
+          'Con el <b>lápiz</b> de tu tarjeta cambias tu foto de perfil, tu banner propio, tu frase, ubicación y canción. Las insignias están en <b>Inventario</b>. Si mantienes presionada una insignia, aparece su nombre.',
+          'El gesto o botón de <b>retroceso del celular</b> funciona como la flecha de la app: cierra lo abierto y vuelve a la pantalla anterior. En Inicio, hay que hacerlo dos veces seguidas para salir.',
           '<b>Ver como me ven</b> muestra tu perfil como lo verían otros.',
           '<b>Compartir Ficha</b> crea una imagen, un código QR o una invitación.'] },
         { t: 'Inventario', go: ['inventory', 'Ir al Inventario'], items: [
@@ -13388,7 +13561,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           'En los <b>tres puntos</b> están silenciar, confirmación de lectura, estado de actividad y fondo, para ese chat.',
           '<b>Silenciar</b> (8 horas, 1 semana o siempre): los mensajes llegan igual, sin aviso ni sonido. En la lista ves cuántos hay sin leer. La otra persona no se entera.',
           'El <b>Fondo</b> que eliges ahí es solo de ese chat, y puedes usarlo en todos. Los chats sin uno propio usan el que actives en la Tienda o el Inventario. Cada fondo tiene versión de día y de noche.',
-          'El botón <b>FEN</b> envía la posición actual de tu tablero.'] },
+          'El botón del <b>clip</b>, junto al mensaje, abre un menú: <b>Compartir partida</b> (la actual o una de tus últimas partidas), <b>Compartir datos</b> (tu Elo, partidas, victorias, tablas, derrotas, Historia e Índice; la racha no se envía) y <b>FEN</b> (pone en el mensaje la posición de tu tablero). Solo con amigos vinculados.'] },
         { t: 'Compartir partidas', go: ['play', 'Ir al Tablero'], items: [
           'Desde los tres puntos del tablero toca <b>Compartir partida</b> y elige un amigo. Le llega a su chat y solo sirve para mirar, dentro de Sahe.',
           'Mientras se juega, tu amigo la ve con <b>3 jugadas de retraso</b>. Al terminar la ve completa.',
@@ -13409,7 +13582,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           'Puedes borrar tus comentarios, borrar los que haya en tus publicaciones, reportar y bloquear.',
           'Toca el nombre en un comentario para ver su perfil en una ventana. Desde ahí puedes ir al perfil completo, <b>agregar a amigos</b> o <b>reportar</b> su comentario.',
           'Usa <b>Responder</b> para contestar un comentario; la respuesta queda debajo de esa conversación. Responder es para mayores de 18.',
-          'En <b>quién reaccionó</b> no aparecen los nombres de menores a quienes no son sus amigos. Las reacciones puestas antes de la v4.6.5, y las de menores, salen como «Persona de Sahe».',
+          'En <b>quién reaccionó</b> no aparecen los nombres de menores a quienes no son sus amigos. Las reacciones puestas antes de la v4.6.7, y las de menores, salen como «Persona de Sahe».',
           'Las reacciones y los comentarios necesitan cuenta en la nube. Los menores pueden reaccionar y leer en las noticias de Sahe.'] },
         { t: 'Partidas importadas', go: ['history', 'Ir a Mi registro'], items: [
           'Entra en <b>Mi registro</b> y abre la pestaña <b>Importadas</b>. Un <b>PGN</b> es el texto con las jugadas de una partida.',
@@ -14009,14 +14182,14 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         a.comments.push({ ...data, id: cid, at: serverNow() }); a.draft = ''; a.replyTo = '';
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? data.reply ? 'No se envió. Las respuestas necesitan las reglas de la v4.6.5; también hay que esperar 20 segundos entre comentarios.' : 'No se envió. Espera 20 segundos entre comentarios; si sigue fallando, faltan las reglas de la v4.6.5.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? data.reply ? 'No se envió. Las respuestas necesitan las reglas de la v4.6.7; también hay que esperar 20 segundos entre comentarios.' : 'No se envió. Espera 20 segundos entre comentarios; si sigue fallando, faltan las reglas de la v4.6.7.' : cloudErrorText(e), 'error');
       }
       a.sending = false;
       if (article === a) renderArticle();
     }
     const commentById = id => article && article.comments.find(c => c.id === id);
 
-    /* ===== v4.6.5 · Respuestas a comentarios ===== */
+    /* ===== v4.6.7 · Respuestas a comentarios ===== */
     /* Cada respuesta se muestra bajo el comentario principal de su conversación */
     function threadComments(shown) {
       const byId = new Map(shown.map(c => [c.id, c]));
@@ -14045,7 +14218,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       return target ? `<div id="reply-banner" class="reply-banner"><span class="min-w-0 truncate">Respondiendo a <b>${escapeHtml(target.name)}</b></span><button type="button" onclick="cancelReply()" class="comment-act">Cancelar</button></div>` : '';
     };
 
-    /* ===== v4.6.5 · Quién reaccionó ===== */
+    /* ===== v4.6.7 · Quién reaccionó ===== */
     /* El nombre solo viaja con la reacción si quien reacciona es mayor de 18 */
     function reactionData(id) {
       const u = myCloud(), me = getActiveUser(), data = { r: id, at: TS };
@@ -14056,7 +14229,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const data = reactionData(id);
       try { await cloud().put(path, data); return data; }
       catch (e) {
-        /* Con reglas anteriores a la 4.6.5 se guarda sin nombre */
+        /* Con reglas anteriores a la 4.6.7 se guarda sin nombre */
         if (!data.name || !e || e.code !== 'permission-denied') throw e;
         const plain = { r: id, at: TS };
         await cloud().put(path, plain); return plain;
@@ -14084,7 +14257,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       openSheet('Reacciones', `<div class="flex flex-wrap gap-1.5">${chips}</div><ul id="reactor-list" class="space-y-1.5">${rows}</ul>`);
     }
 
-    /* ===== v4.6.5 · Agregar y reportar desde el perfil de un comentario ===== */
+    /* ===== v4.6.7 · Agregar y reportar desde el perfil de un comentario ===== */
     function commentProfileActions(c) {
       const t = commentProfile, me = getActiveUser(), u = myCloud();
       if (!t || t.own || !u) return '';
@@ -14111,7 +14284,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     function reportFromProfile() { const t = commentProfile; if (t && commentById(t.commentId)) reportComment(t.commentId); }
 
-    /* ===== v4.6.5 · Compartir la racha en días especiales ===== */
+    /* ===== v4.6.7 · Compartir la racha en días especiales ===== */
     const STREAK_MOMENTS = {
       1: { button: 'Compartir que activaste tu racha', title: 'Activó su racha', detail: 'Racha de 1 día' },
       7: { button: 'Compartir tus 7 días de racha', title: '7 días de racha', detail: 'Racha de 7 días' },
@@ -14148,7 +14321,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         renderStreak();
       } catch (e) {
         console.warn(e);
-        showToast(e && e.code === 'permission-denied' ? 'Para compartir tu racha faltan las reglas de Firebase de la v4.6.5.' : cloudErrorText(e), 'error');
+        showToast(e && e.code === 'permission-denied' ? 'Para compartir tu racha faltan las reglas de Firebase de la v4.6.7.' : cloudErrorText(e), 'error');
       } finally { sharingStreak = false; }
     }
 
@@ -14235,7 +14408,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         const sent = await putReport(u, data, illegal);
         if (sent.id) { closeSheet(); showToast('Reporte enviado. Gracias.', 'success'); }
-        else showToast(sent.error && sent.error.code === 'permission-denied' ? 'No se envió: llegaste al límite de hoy, el comentario ya no existe o faltan las reglas de la v4.6.5.' : cloudErrorText(sent.error), 'error');
+        else showToast(sent.error && sent.error.code === 'permission-denied' ? 'No se envió: llegaste al límite de hoy, el comentario ya no existe o faltan las reglas de la v4.6.7.' : cloudErrorText(sent.error), 'error');
       } finally { reportSending = false; }
     }
     async function putReport(u, data, illegal) {
@@ -14398,6 +14571,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       mountIconDefs();
       mountDialogs();
       mountReactionTouch();
+      installBackGuard();
+      browserNotice();
       syncPreferenceButtons();
       await loadMasterDb();
       if (getActiveUser()) bootAuthenticatedApp();
