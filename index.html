@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.11.10</title>
+  <title>Sahe · Stefkoar Sahe v4.11.20</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -162,6 +162,36 @@
     .frame-rose { border: 3px solid #f472b6; box-shadow: 0 0 15px rgba(244,114,182,0.6); }
     .frame-sapphire { border: 3px solid #3b82f6; box-shadow: 0 0 16px rgba(59,130,246,0.65); }
     .frame-ivory { border: 4px double #e7dcc0; box-shadow: 0 0 0 1px #a8997a, 0 0 10px rgba(231,220,192,0.5); }
+    .frame-pm_aurora { border: 3px solid #5eead4; box-shadow: 0 0 14px rgba(94,234,212,.7), inset 0 0 8px rgba(167,139,250,.6); }
+    .frame-pm_flame { border: 3px solid #fb923c; box-shadow: 0 0 16px rgba(251,146,60,.75), 0 0 4px #ef4444; }
+    .frame-pm_prisma { border: 3px solid transparent; background: linear-gradient(#0b0b10,#0b0b10) padding-box, linear-gradient(135deg,#f472b6,#facc15,#4ade80,#38bdf8,#a78bfa) border-box; box-shadow: 0 0 14px rgba(167,139,250,.55); }
+    #bottom-nav { touch-action: none; user-select: none; -webkit-user-select: none; }
+    #bottom-nav button.nav-aim { background: rgb(139 92 246 / .32); transform: scale(1.12); border-radius: 14px; }
+    .song-player { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; padding: .5rem .6rem; border-radius: 1rem; background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.3); }
+    .song-player .sp-play { width: 2.6rem; height: 2.6rem; border-radius: 9999px; background: #7c3aed; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .song-player .sp-play svg { width: 1.2rem; height: 1.2rem; }
+    .song-player .sp-ico-pause, .song-player.playing .sp-ico-play { display: none; }
+    .song-player.playing .sp-ico-pause { display: block; }
+    .song-player .sp-mid { flex: 1; min-width: 0; }
+    .song-player .sp-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: 11px; font-weight: 700; color: #ddd6fe; }
+    .song-player .sp-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .song-player .sp-bars i { width: 3px; height: 4px; border-radius: 2px; background: #a78bfa; }
+    .song-player.playing .sp-bars i { animation: spbar .9s ease-in-out infinite; }
+    .song-player.playing .sp-bars i:nth-child(2) { animation-delay: .15s; } .song-player.playing .sp-bars i:nth-child(3) { animation-delay: .3s; } .song-player.playing .sp-bars i:nth-child(4) { animation-delay: .45s; } .song-player.playing .sp-bars i:nth-child(5) { animation-delay: .6s; }
+    @keyframes spbar { 0%, 100% { height: 3px; } 50% { height: 14px; } }
+    .song-player .sp-seek { width: 100%; accent-color: #8b5cf6; height: 1.1rem; }
+    .song-player .sp-time { display: flex; justify-content: space-between; font-size: 10px; color: #9ca3af; font-family: ui-monospace, monospace; }
+    .song-player .sp-loop { width: 2rem; height: 2rem; border-radius: 9999px; color: #9ca3af; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .song-player .sp-loop.on { color: #c4b5fd; background: rgba(124,58,237,.25); }
+    .song-player .sp-loop svg { width: 1.1rem; height: 1.1rem; }
+    .hdr-circle { padding: 3px !important; border-radius: 9999px !important; }
+    .hdr-circle > div:last-child, .hdr-circle .badge-row { display: none !important; }
+    body.has-ui-bg { background: transparent; }
+    body.has-ui-bg .bg-obsidian-900 { background-color: rgba(15,15,22,.78); }
+    #sahe-ui-bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center; pointer-events: none; }
+    #sahe-ui-bg::after { content: ''; position: absolute; inset: 0; background: rgba(5,5,10,.6); }
+    #sahe-ui-bg.blur { filter: blur(10px); transform: scale(1.06); }
+    #sahe-ui-bg.fade::after { background: linear-gradient(to bottom, rgba(5,5,10,.35), rgba(5,5,10,.95)); }
     .frame-neon { border: 2px dashed #a3e635; box-shadow: 0 0 16px rgba(163,230,53,0.65); }
     .frame-aurora, .frame-inferno { border: 3px solid transparent; }
     .frame-aurora { background: linear-gradient(#0d0f14, #0d0f14) padding-box, linear-gradient(135deg, #34d399, #22d3ee, #a78bfa) border-box; box-shadow: 0 0 18px rgba(34,211,238,0.5); }
@@ -298,6 +328,8 @@
     @media (min-width: 640px) { .home-friend { flex-basis: 96px; } }
     .home-face { width: 56px; height: 56px; border-radius: 9999px; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: rgb(167 139 250); background-color: rgb(var(--ob-800)); box-shadow: 0 0 0 2px rgb(167 139 250 / .45); }
     .home-face svg, .home-face img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-face { width: 30px; height: 30px; border-radius: 9999px; overflow: hidden; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: rgb(167 139 250); background-color: #1b1b25; }
+    .mini-face svg, .mini-face img { width: 100%; height: 100%; object-fit: cover; }
     .home-face-sm { width: 40px; height: 40px; font-size: 14px; }
     .home-face-add { border: 2px dashed rgb(167 139 250 / .55); background: rgb(139 92 246 / .10); box-shadow: none; font-size: 24px; font-weight: 500; }
     .home-friend:active .home-face { transform: scale(.95); }
@@ -1021,7 +1053,7 @@ html.fx-lite #sahe-loader .k{display:none}
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.10</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.20</p>
   </div>
 
   <!-- =====================================================================
@@ -1070,7 +1102,7 @@ html.fx-lite #sahe-loader .k{display:none}
           </button>
           <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-obsidian-800 shrink-0">
             <span class="text-base font-extrabold tracking-tight text-white">Sahe</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.11.10</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.11.20</span>
           </div>
         </div>
       </div>
@@ -1405,16 +1437,53 @@ html.fx-lite #sahe-loader .k{display:none}
 
       <section id="view-store" class="hidden max-w-5xl mx-auto space-y-5">
         <div class="bg-obsidian-900 border border-obsidian-800 rounded-3xl p-5 sm:p-6 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-obsidian-800">
+          <div class="flex flex-row items-center justify-between gap-3 pb-4 border-b border-obsidian-800">
             <div>
-              <h2 class="text-xl font-extrabold text-white">Tienda Sahe y Canje de Códigos</h2>
-              <p class="text-xs text-gray-400">Consigue monedas completando Logros e hitos o canjeando códigos promocionales.</p>
+              <h2 class="text-xl font-extrabold text-white">Tienda</h2>
             </div>
-            <div class="px-4 py-2 rounded-2xl bg-violet-500/15 border border-violet-500/30 text-violet-300 font-bold text-sm">
-              Saldo: <span class="coin"></span> <span id="store-coins-display">0</span>
+            <div class="px-3 py-1.5 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 font-bold text-sm shrink-0">
+              <span class="coin"></span> <span id="store-coins-display">0</span>
             </div>
           </div>
+          <div id="store-money"></div>
 
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Diseños de Piezas</h3>
+            <p class="text-xs text-gray-400 mb-3">Cambia el estilo visual de las piezas en el tablero.</p>
+            <div id="store-pieces-grid-slot"><div id="store-pieces-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 store-preview sp4"></div></div>
+              <button type="button" onclick="openStoreSection('pieces')" class="store-all-btn mt-2.5">Ver más</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-obsidian-800">
+            <div>
+              <h3 class="text-sm font-bold text-white mb-3">Marcos de Foto de Perfil</h3>
+              <div id="store-frames-grid-slot"><div id="store-frames-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-1 gap-2.5 store-preview sp3"></div></div>
+              <button type="button" onclick="openStoreSection('frames')" class="store-all-btn mt-2.5">Ver más</button>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white mb-3">Temas y Burbujas de Chat</h3>
+              <div id="store-chat-themes-grid-slot"><div id="store-chat-themes-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-1 gap-2.5 store-preview sp3"></div></div>
+              <button type="button" onclick="openStoreSection('chats')" class="store-all-btn mt-2.5">Ver más</button>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-obsidian-800">
+            <h3 class="text-sm font-bold text-white mb-1">Colección de personajes</h3>
+            <p class="text-xs text-gray-400 mb-3">Un marco, un fondo y un chat para cada rival. También puedes regalarlos.</p>
+            <div id="store-collection-grid-slot"><div id="store-collection-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 store-preview sp2"></div></div>
+              <button type="button" onclick="openStoreSection('collection')" class="store-all-btn mt-2.5">Ver más</button>
+          </div>
+          <div class="pt-3 border-t border-obsidian-800">
+            <h3 class="text-sm font-bold text-white mb-1">Fondos de Perfil</h3>
+            <p class="text-xs text-gray-400 mb-3">Fondos especiales para el banner de tu perfil.</p>
+            <div id="store-banners-grid-slot"><div id="store-banners-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 store-preview sp4"></div></div>
+              <button type="button" onclick="openStoreSection('banners')" class="store-all-btn mt-2.5">Ver más</button>
+          </div>
+          <div class="pt-3 border-t border-obsidian-800">
+            <h3 class="text-sm font-bold text-white mb-1">Paquetes de sonido</h3>
+            <p class="text-xs text-gray-400 mb-3">Cambian cómo suenan las jugadas y los finales. Puedes escucharlos antes de comprar.</p>
+            <div id="store-sounds-grid-slot"><div id="store-sounds-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-3 store-preview sp3"></div></div>
+              <button type="button" onclick="openStoreSection('sounds')" class="store-all-btn mt-2.5">Ver más</button>
+          </div>
           <div class="bg-obsidian-950 border border-obsidian-800 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-sm font-bold text-white">Canjear Código Promocional</h3>
@@ -1424,44 +1493,6 @@ html.fx-lite #sahe-loader .k{display:none}
               <input id="redeem-code-input" type="text" placeholder="SAHE2026" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-obsidian-900 border border-obsidian-700 text-xs font-mono uppercase text-white focus:outline-none focus:border-violet-500" />
               <button onclick="redeemPromoCode()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs transition">Canjear</button>
             </div>
-          </div>
-
-          <div>
-            <h3 class="text-base font-bold text-white mb-1">Diseños de Piezas</h3>
-            <p class="text-xs text-gray-400 mb-3">Cambia el estilo visual de las piezas en el tablero.</p>
-            <div id="store-pieces-grid-slot"><div id="store-pieces-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 store-preview sp4"></div></div>
-              <button type="button" onclick="openStoreSection('pieces')" class="store-all-btn mt-2.5">Ver todo</button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-obsidian-800">
-            <div>
-              <h3 class="text-sm font-bold text-white mb-3">Marcos de Foto de Perfil</h3>
-              <div id="store-frames-grid-slot"><div id="store-frames-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-1 gap-2.5 store-preview sp3"></div></div>
-              <button type="button" onclick="openStoreSection('frames')" class="store-all-btn mt-2.5">Ver todo</button>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-white mb-3">Temas y Burbujas de Chat</h3>
-              <div id="store-chat-themes-grid-slot"><div id="store-chat-themes-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-1 gap-2.5 store-preview sp3"></div></div>
-              <button type="button" onclick="openStoreSection('chats')" class="store-all-btn mt-2.5">Ver todo</button>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-obsidian-800">
-            <h3 class="text-sm font-bold text-white mb-1">Colección de personajes</h3>
-            <p class="text-xs text-gray-400 mb-3">Un marco, un fondo y un chat para cada rival. También puedes regalarlos.</p>
-            <div id="store-collection-grid-slot"><div id="store-collection-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 store-preview sp2"></div></div>
-              <button type="button" onclick="openStoreSection('collection')" class="store-all-btn mt-2.5">Ver todo</button>
-          </div>
-          <div class="pt-3 border-t border-obsidian-800">
-            <h3 class="text-sm font-bold text-white mb-1">Fondos de Perfil</h3>
-            <p class="text-xs text-gray-400 mb-3">Fondos especiales para el banner de tu perfil.</p>
-            <div id="store-banners-grid-slot"><div id="store-banners-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 store-preview sp4"></div></div>
-              <button type="button" onclick="openStoreSection('banners')" class="store-all-btn mt-2.5">Ver todo</button>
-          </div>
-          <div class="pt-3 border-t border-obsidian-800">
-            <h3 class="text-sm font-bold text-white mb-1">Paquetes de sonido</h3>
-            <p class="text-xs text-gray-400 mb-3">Cambian cómo suenan las jugadas y los finales. Puedes escucharlos antes de comprar.</p>
-            <div id="store-sounds-grid-slot"><div id="store-sounds-grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-3 store-preview sp3"></div></div>
-              <button type="button" onclick="openStoreSection('sounds')" class="store-all-btn mt-2.5">Ver todo</button>
           </div>
         </div>
       </section>
@@ -1551,6 +1582,8 @@ html.fx-lite #sahe-loader .k{display:none}
             </div>
             <p class="text-[11px] text-gray-500">Máximo 10 MB. Se guarda solo en este dispositivo: no va en el respaldo ni en el código de perfil.</p>
           </div>
+          <div id="edit-shape" class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800 space-y-2.5"></div>
+          <div id="edit-premium" class="p-4 rounded-2xl bg-obsidian-950 border border-violet-500/30 space-y-3"></div>
         </div>
       </section>
 
@@ -2008,7 +2041,7 @@ html.fx-lite #sahe-loader .k{display:none}
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.10</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.20</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -2518,7 +2551,7 @@ html.fx-lite #sahe-loader .k{display:none}
     <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 rounded-3xl bg-obsidian-900 border border-obsidian-700 space-y-3">
       <div class="flex items-center justify-between gap-3"><h3 class="text-base font-bold text-white">Licencias de software</h3><button onclick="closeLicenses()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Cerrar</button></div>
       <h4 class="text-sm font-bold text-white pt-1">Sahe</h4>
-      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.11.10, 2 de diciembre de 2026.</p>
+      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.11.20, 2 de diciembre de 2026.</p>
       <p class="text-xs text-gray-300"><b>Propósito:</b> Sahe nace para jugar y aprender ajedrez entre amigos. Es la intención de quien la hizo, no una condición de la licencia: la GPL permite usar el código para cualquier fin.</p>
       <h4 class="text-sm font-bold text-white pt-1">Cómo conseguir el código</h4>
       <p class="text-xs text-gray-300"><b>Sahe:</b> el propio archivo HTML es su código y se puede abrir con un editor de texto.</p>
@@ -3643,6 +3676,9 @@ Public License instead of this License.  But first, please read
 
     const PFP_FRAMES_CATALOG = [
       { id: 'none', name: 'Estándar', price: 0, cssClass: 'frame-none' },
+      { id: 'pm_aurora', name: 'Aurora (Premium)', price: 0, premium: true, cssClass: 'frame-pm_aurora' },
+      { id: 'pm_flame', name: 'Llama (Premium)', price: 0, premium: true, cssClass: 'frame-pm_flame' },
+      { id: 'pm_prisma', name: 'Prisma (Premium)', price: 0, premium: true, cssClass: 'frame-pm_prisma' },
       { id: 'gold', name: 'Oro Soberano', price: 150, cssClass: 'frame-gold' },
       { id: 'emerald', name: 'Jade Táctico', price: 200, cssClass: 'frame-emerald' },
       { id: 'crimson', name: 'Fuego Carmesí', price: 250, cssClass: 'frame-crimson' },
@@ -6993,7 +7029,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     function menuNavigate(viewName) { closeMainMenu(); navFromBar = true; switchMainView(viewName); }
-    /* v4.11.10 · Recorrido para el gesto de retroceso: siempre vuelve a la pantalla anterior */
+    /* v4.11.20 · Recorrido para el gesto de retroceso: siempre vuelve a la pantalla anterior */
     const gestureStack = []; let gestureGoing = false;
     function gestureBack() {
       let prev = null;
@@ -7079,7 +7115,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (!user) return;
       checkAllAchievements(user);
 
-      const frameObj = PFP_FRAMES_CATALOG.find(f => f.id === user.equippedFrame) || PFP_FRAMES_CATALOG[0];
+      const frameObj = PFP_FRAMES_CATALOG.find(f => f.id === effectiveFrame(user)) || PFP_FRAMES_CATALOG[0];
       const initial = user.username.charAt(0).toUpperCase();
 
       const applyAvatar = (elId) => {
@@ -7095,7 +7131,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
 
       ['header-pfp', 'drawer-pfp', 'player-board-pfp', 'profile-pfp-large', 'share-card-pfp'].forEach(applyAvatar);
 
-      const myBadges = badgesHtml(withVerified({ id: user.id, verifyCode: user.verifyCode, firstCode: user.firstCode, badges: (user.equippedBadges || []).filter(id => ownsBadge(user, id)) }));
+      const myBadges = badgesHtml(Object.assign(withVerified({ id: user.id, verifyCode: user.verifyCode, firstCode: user.firstCode, premiumCode: user.hidePremium || officialMode(user) ? null : user.premiumCode, badges: officialMode(user) ? [] : (user.equippedBadges || []).filter(id => ownsBadge(user, id)) }), officialMode(user) ? { verified: true } : {}));
       ['header-badges', 'drawer-badges', 'profile-badges'].forEach(id => document.getElementById(id).innerHTML = myBadges);
 
       document.getElementById('header-username').textContent = user.username;
@@ -7110,6 +7146,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       document.getElementById('player-board-name').textContent = user.username;
       document.getElementById('player-board-elo').textContent = `${user.elo} Elo`;
       document.getElementById('my-friend-code-label').textContent = user.id;
+      applyHeaderShape(); applyUiBg();
+      const hn = document.getElementById('header-username'); hn.style.color = premiumInfo(user) && NAME_COLORS.includes(user.nameColor) ? user.nameColor : '';
     }
 
     /* ===== v4.6.7 · Iconos propios de la app ===== */
@@ -7882,8 +7920,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const mineColor = d.owner === social.uid ? (d.names.w === d.names.owner ? 'w' : 'b') : '';
       const flip = mineColor === 'b';
       document.getElementById('watch-info').textContent = `${d.status === 'live' ? `En vivo · con ${SHARE_DELAY} jugadas de retraso` : 'Partida terminada'}${d.mode ? ` · ${d.mode}` : ''}`;
-      document.getElementById('watch-top').textContent = `${flip ? d.names.w : d.names.b} · ${flip ? 'Blancas' : 'Negras'}`;
-      document.getElementById('watch-bottom').textContent = `${flip ? d.names.b : d.names.w} · ${flip ? 'Negras' : 'Blancas'}`;
+      const watchSide = (name, label) => `<span class="flex items-center gap-2 min-w-0">${faceByUid(name === d.names.owner ? d.owner : '', name)}<span class="truncate">${escapeHtml(`${name} · ${label}`)}</span></span>`;
+      document.getElementById('watch-top').innerHTML = watchSide(flip ? d.names.w : d.names.b, flip ? 'Blancas' : 'Negras');
+      document.getElementById('watch-bottom').innerHTML = watchSide(flip ? d.names.b : d.names.w, flip ? 'Negras' : 'Blancas');
       const boardEl = document.getElementById('watch-board');
       drawBoard(boardEl, { board: () => built.board }, { flip, last: built.last });
       animateBoard(boardEl, watching.id, ply, built.last, squareById(boardEl));
@@ -8793,6 +8832,28 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const grid = [10, 5, 0].map(v => `<line x1="${left}" x2="${w - 4}" y1="${y(v)}" y2="${y(v)}" stroke="#8b8fa3" stroke-opacity=".25"/><text x="0" y="${y(v) + 3}" font-size="9" fill="#8b8fa3">${v}</text>`).join('');
       return `<svg viewBox="0 0 ${w} ${h}" class="w-full" role="img" aria-label="Índice Sahe por partida, de la más antigua a la más reciente">${grid}<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" points="${values.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>${values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#7dd3fc"/>`).join('')}</svg>`;
     }
+    let ltState = { by: 'month', a: '', b: '' };
+    function setLt(k, v) { ltState[k] = v; if (k === 'by') { ltState.a = ''; ltState.b = ''; } renderStats(); }
+    const LT_MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    function longTermCard(u, games, card, line) {
+      if (!premiumInfo(u)) return card('Estadísticas a largo plazo', '<p class="text-[11px] text-gray-400">Con Premium puedes ver tus partidas por meses y años, y comparar dos periodos.</p><button type="button" onclick="switchMainView(\'store\')" class="w-full py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">Ver Premium en la Tienda</button>');
+      const keyOf = g => { const d = new Date(g.ts); return ltState.by === 'year' ? String(d.getFullYear()) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+      const label = k => ltState.by === 'year' ? k : `${LT_MONTHS[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}`;
+      const groups = new Map();
+      games.filter(g => g.ts).forEach(g => { const k = keyOf(g); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); });
+      const keys = [...groups.keys()].sort().reverse();
+      const sum = k => { const l = groups.get(k) || [], an = l.filter(g => g.an && g.an.acc != null), w = l.filter(g => g.result === 'win').length;
+        return { n: l.length, win: l.length ? Math.round(w / l.length * 100) : null, acc: an.length ? avgOf(an.map(g => g.an.acc)) : null }; };
+      const chip = (v, t) => `<button type="button" onclick="setLt('by','${v}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${ltState.by === v ? 'bg-violet-600 text-white' : 'bg-obsidian-900 border border-obsidian-700 text-gray-300'}">${t}</button>`;
+      const sel = (which) => `<select onchange="setLt('${which}', this.value)" class="flex-1 min-w-0 px-2 py-2 rounded-xl bg-obsidian-900 border border-obsidian-700 text-xs text-white"><option value="">Elegir</option>${keys.map(k => `<option value="${k}" ${ltState[which] === k ? 'selected' : ''}>${label(k)}</option>`).join('')}</select>`;
+      const rows = keys.slice(0, 24).map(k => { const s = sum(k); return line(label(k), `${s.n} p. · ${s.win}% vic.${s.acc != null ? ` · ${pct1(s.acc)}` : ''}`); }).join('') || '<p class="text-[11px] text-gray-400">Aún no hay partidas con fecha.</p>';
+      let cmp = '';
+      if (ltState.a && ltState.b && groups.has(ltState.a) && groups.has(ltState.b)) {
+        const A = sum(ltState.a), B = sum(ltState.b), d = (x, y, unit) => x == null || y == null ? '—' : `${x - y >= 0 ? '+' : ''}${(x - y).toFixed(unit === 'pt' ? 1 : 0)}${unit === 'pt' ? ' puntos' : unit === '%' ? ' %' : ''}`;
+        cmp = `<div class="p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-800 space-y-1"><p class="text-[11px] font-bold text-violet-300">${label(ltState.a)} frente a ${label(ltState.b)}</p>${line('Partidas', d(A.n, B.n, ''))}${line('Victorias', d(A.win, B.win, '%'))}${line('Precisión', d(A.acc, B.acc, 'pt'))}</div>`;
+      }
+      return card('Estadísticas a largo plazo', `<div class="flex gap-2">${chip('month', 'Por meses')}${chip('year', 'Por años')}</div><div class="space-y-1.5">${rows}</div><p class="text-[11px] text-gray-400">Comparar periodos</p><div class="flex gap-2">${sel('a')}${sel('b')}</div>${cmp}`);
+    }
     function renderStats() {
       const u = getActiveUser(); if (!u) return;
       const card = (title, body) => `<div class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800 space-y-2.5"><h3 class="text-sm font-bold text-white">${title}</h3>${body}</div>`;
@@ -8847,7 +8908,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const conclusion = card('Conclusión', `<p class="text-xs text-gray-200 leading-relaxed">${sentences.join(' ')}</p>`);
       const plan = planOf(u), focus = topTag && topTag[1] > 0 ? `Esta semana, enfócate en: ${TAG_INFO[topTag[0]][0].toLowerCase()}.` : 'Esta semana: mantén el ritmo.';
       const planCard = card('Plan de la semana de Henckel', `<p class="text-[11px] text-violet-300">${focus}</p>` + PLAN_GOALS.map(([k, name, goal]) => { const n = Math.min(plan.n[k] || 0, goal); return `<div>${line(name, `${n}/${goal}`)}<div class="w-full h-1.5 mt-1 bg-obsidian-800 rounded-full overflow-hidden"><div class="h-full ${n >= goal ? 'bg-emerald-500' : 'bg-violet-500'}" style="width:${Math.round(n / goal * 100)}%"></div></div></div>`; }).join('') + '<p class="text-[10px] text-gray-500">Se reinicia cada lunes. No da monedas.</p>');
-      box.innerHTML = `${basics}${small}${tiles}${conclusion}<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${planCard}${tips}${trend}${indexTrend}${phases}${sides}${errors}${time}${moments}</div><p class="text-[11px] text-gray-500">Análisis con Stockfish 19 Lite. Precisión, signos y consejos son estimaciones de Sahe; no coinciden necesariamente con otras plataformas.</p>`;
+      box.innerHTML = `${basics}${small}${tiles}${conclusion}<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${planCard}${tips}${trend}${indexTrend}${phases}${sides}${errors}${time}${moments}</div>${longTermCard(u, filtered, card, line)}<p class="text-[11px] text-gray-500">Análisis con Stockfish 19 Lite. Precisión, signos y consejos son estimaciones de Sahe; no coinciden necesariamente con otras plataformas.</p>`;
     }
     function runDeepPlayerAnalysis() {
       const user = getActiveUser(); if (!user) return;
@@ -8861,7 +8922,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     function weekKey() { const d = new Date(); const day = (d.getDay() + 6) % 7; const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - day); return `${m.getFullYear()}-${m.getMonth() + 1}-${m.getDate()}`; }
     function planOf(u) { if (!u.plan || u.plan.week !== weekKey()) u.plan = { week: weekKey(), n: {} }; return u.plan; }
     function planBump(u, k) { if (!u) return; const p = planOf(u); p.n[k] = (p.n[k] || 0) + 1; weeklyPlan(u, k); saveMasterDb(); }
-    /* ===== v4.11.10 · Retos de la semana (locales, sin premio) ===== */
+    /* ===== v4.11.20 · Retos de la semana (locales, sin premio) ===== */
     const WEEKLY_POOL = [
       { id: 'w_black', text: 'Gana una partida con negras', goal: 1, game: g => g.result === 'win' && g.myColor === 'b' },
       { id: 'w_white', text: 'Gana una partida con blancas', goal: 1, game: g => g.result === 'win' && (g.myColor || 'w') === 'w' },
@@ -9024,8 +9085,48 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       saveMasterDb(); syncUserHeaderAndAvatars(); populateMatchSelectors(); renderGameModesView();
     }
 
+    /* ===== v4.11.20 · Premium y monedas (precios en un solo sitio) ===== */
+    const STORE_PRICES = {
+      premium: [{ label: '1 mes', usd: 5 }, { label: '3 meses', usd: 13 }, { label: '12 meses', usd: 48 }],
+      coins: [{ amount: 500, usd: 2 }, { amount: 1200, usd: 4 }, { amount: 3000, usd: 8 }],
+      premiumLink: 'https://ko-fi.com/s/bbfc1d194f', coinsLink: 'https://ko-fi.com/s/658e8f0cbd'
+    };
+    function openBuyLink(kind, forId) {
+      const link = kind === 'premium' ? STORE_PRICES.premiumLink : STORE_PRICES.coinsLink, u = getActiveUser();
+      const id = forId || (u && u.id);
+      if (id) copyTextToClipboard(id, 'Tu SAHE ID está copiado: pégalo en la nota de la compra.');
+      window.open(link, '_blank', 'noopener');
+    }
+    function buyForFriend(kind) {
+      openSheet('Comprar para un amigo', `<p class="text-xs text-gray-300">Escribe el SAHE ID de tu amigo. Se copiará y lo pegas en la nota de la compra; así sabemos a quién entregarlo.</p>
+        <input id="gift-buy-id" maxlength="9" placeholder="SAHE-AB12" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm font-mono uppercase text-white">
+        ${sheetButton('Copiar ID e ir a pagar', `buyForFriendGo('${kind}')`, true)}`);
+    }
+    function buyForFriendGo(kind) {
+      const id = (document.getElementById('gift-buy-id').value || '').trim().toUpperCase();
+      if (!/^SAHE-[A-Z0-9]{4}$/.test(id)) { showToast('Escribe un SAHE ID completo, como SAHE-AB12.', 'warning'); return; }
+      closeSheet(); openBuyLink(kind, id);
+    }
+    function renderStoreMoney(user) {
+      const box = document.getElementById('store-money'); if (!box) return;
+      const adult = isAdult(user), pm = premiumInfo(user);
+      const buy = (kind) => adult ? `<div class="flex gap-2 mt-3"><button type="button" onclick="openBuyLink('${kind}')" class="flex-1 px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">Comprar</button><button type="button" onclick="buyForFriend('${kind}')" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-700 text-gray-200 text-xs font-bold">Comprar para un amigo</button></div>` : '';
+      box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-obsidian-950 border border-violet-500/30 p-4">
+          <h3 class="text-sm font-extrabold text-white">Premium</h3>
+          <p class="text-[11px] text-gray-400">${pm ? `Activo ${pm.exp ? 'hasta el ' + formatSpanishDate(new Date(pm.exp)) : 'sin vencimiento'}.` : 'Insignia, más regalos, fondos y estadísticas.'}</p>
+          <ul class="mt-2 space-y-1">${STORE_PRICES.premium.map(p => `<li class="flex justify-between text-xs text-gray-200"><span>${p.label}</span><b>${p.usd} USD</b></li>`).join('')}</ul>
+          ${buy('premium')}</div>
+        <div class="rounded-2xl bg-obsidian-950 border border-obsidian-800 p-4">
+          <h3 class="text-sm font-extrabold text-white">Monedas</h3>
+          <ul class="mt-2 space-y-1">${STORE_PRICES.coins.map(p => `<li class="flex justify-between text-xs text-gray-200"><span><span class="coin"></span> ${p.amount}</span><b>${p.usd} USD</b></li>`).join('')}</ul>
+          ${buy('coins')}</div>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-2">Precios en USD. La entrega es manual y puede tardar.</p>`;
+    }
     function renderStoreView() {
       const user = getActiveUser(); if (!user) return;
+      renderStoreMoney(user);
       document.getElementById('store-coins-display').textContent = user.coins;
       document.getElementById('storeall-coins').textContent = user.coins;
       renderStoreCollection(user);
@@ -9451,9 +9552,18 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* Fondo: se elige para cada chat, o el mismo para todos */
+    function friendWall(u, f) {
+      if (!f || !f.linked) return null;
+      const p = profileOfFriend(f); if (!p || !p.premiumCode || !p.wallFor) return null;
+      const id = p.wallFor[u.id] || p.wallFor['*']; if (!id) return null;
+      if (!proofOf('SAHEPM1', p.id, p.premiumCode)) { loadProof('SAHEPM1', p.id, p.premiumCode).then(fresh => { if (fresh && activeChatFriend() === f) renderMessagesView(); }); return null; }
+      return id;
+    }
     function chatThemeFor(u, f) {
       const own = u.chatWall && f && u.chatWall[f.id];
-      const id = own && u.ownedChatThemes.includes(own) ? own : u.equippedChatTheme;
+      const mineSet = own && u.ownedChatThemes.includes(own);
+      const shared = premiumInfo(u) && mineSet ? null : friendWall(u, f);
+      const id = shared || (mineSet ? own : u.equippedChatTheme);
       return CHAT_THEMES_CATALOG.find(t => t.id === id) || CHAT_THEMES_CATALOG[0];
     }
     function openChatWallSheet() {
@@ -9462,7 +9572,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const current = chatThemeFor(u, f).id;
       const owned = CHAT_THEMES_CATALOG.filter(t => u.ownedChatThemes.includes(t.id));
       openSheet('Fondo del chat', `<div class="wall-grid">${owned.map(t => `<button type="button" class="wall-pick" data-wall="${t.id}" aria-pressed="${t.id === current}" onclick="setChatWall('${t.id}')"><span class="wall-swatch chat-wall-box chat-theme-${t.id}"><span class="chat-wall ${t.bg}"></span><i class="wall-bubble chat-msg them ${t.bubbleThem}"></i><i class="wall-bubble chat-msg me ${t.bubbleMe}"></i></span><span>${escapeHtml(t.name)}</span></button>`).join('')}</div>
-        <p class="text-[11px] text-gray-400">Lo que elijas aquí es el fondo de este chat.</p>
+        <p class="text-[11px] text-gray-400">Lo que elijas aquí es el fondo de este chat. Si tu amigo tiene Premium y eligió un fondo para este chat, verás el suyo.</p>
         ${sheetButton('Usar este fondo en todos mis chats', 'applyChatWallToAll()', true)}
         ${sheetButton('Ver más fondos en la Tienda', "closeSheet(); switchMainView('store')")}`);
     }
@@ -9587,12 +9697,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.10', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.20', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.10', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.20', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -9691,10 +9801,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     function pendingNotices() {
       if (!social.uid) return [];
       const list = [];
-      openInvites().forEach(g => list.push({ kind: 'inv', key: `inv:${g.id}`, id: g.id, title: 'Invitación a jugar', text: `${g.names[liveOpp(g)] || 'Tu amigo'} te invita: ${tcOf(g.tc).name} · ${g.rated ? 'con Elo' : 'amistosa'}` }));
+      openInvites().forEach(g => list.push({ kind: 'inv', key: `inv:${g.id}`, id: g.id, uid: liveOpp(g), name: g.names[liveOpp(g)], title: 'Invitación a jugar', text: `${g.names[liveOpp(g)] || 'Tu amigo'} te invita: ${tcOf(g.tc).name} · ${g.rated ? 'con Elo' : 'amistosa'}` }));
       social.links.filter(l => l.status === 'pending' && l.from !== social.uid && !isBlocked(otherOf(l))).forEach(l => {
         const uid = otherOf(l);
-        list.push({ kind: 'req', key: `req:${uid}`, id: l.id, title: 'Solicitud de amistad', text: `${giftName(uid, (l.names || {})[uid])} quiere ser tu amigo.` });
+        list.push({ kind: 'req', key: `req:${uid}`, id: l.id, uid, name: (l.names || {})[uid], title: 'Solicitud de amistad', text: `${giftName(uid, (l.names || {})[uid])} quiere ser tu amigo.` });
       });
       incomingGifts().forEach(g => list.push({ kind: 'gift', key: `gift:${g.id}`, id: g.id, title: 'Regalo por recibir', text: `${giftName(g.from, g.fromName)} te envió un regalo.` }));
       return list;
@@ -9754,7 +9864,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       pending.forEach(p => {
         const el = document.createElement('div');
         el.className = 'notice-row p-3 rounded-2xl bg-violet-500/10 border border-violet-500/30 space-y-2';
-        el.innerHTML = `<p class="text-xs font-bold text-white">${escapeHtml(p.title)}</p><p class="text-xs text-gray-300">${escapeHtml(p.text)}</p><div class="flex gap-2 flex-wrap"></div>`;
+        el.innerHTML = `<div class="flex items-center gap-2.5">${p.uid ? faceByUid(p.uid, p.name) : ''}<div class="min-w-0"><p class="text-xs font-bold text-white">${escapeHtml(p.title)}</p><p class="text-xs text-gray-300">${escapeHtml(p.text)}</p></div></div><div class="flex gap-2 flex-wrap"></div>`;
         pendingButtons(p).forEach(([label, fn, main]) => el.lastElementChild.appendChild(noticeButton(label, main, async () => { if (p.kind !== 'req') closeModal('notice-modal'); await fn(); if (noticesOpen()) renderNotices(); renderNoticeDot(); })));
         top.appendChild(el);
       });
@@ -10272,6 +10382,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       let fresh = false;
       if (p.verifyCode && !verifyCache[`${p.id}|${p.verifyCode}`]) { verifyCache[`${p.id}|${p.verifyCode}`] = await checkVerificationCode(p.verifyCode, p.id); fresh = true; }
       if (await loadProof('SAHEF1', p.id, p.firstCode)) fresh = true;
+      if (p.premiumCode && await loadProof('SAHEPM1', p.id, p.premiumCode)) fresh = true;
       if ((p.badges || []).includes('fairplay') && await loadFair(p.id, uid)) fresh = true;
       return fresh;
     }
@@ -10408,13 +10519,21 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const inner = PIECE_UNICODE_SVG[b.piece].replace('<svg class="piece-svg piece-w"', '<svg x="7" y="7" width="31" height="31"');
       return `<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="${b.color}" stroke="#e5e7eb" stroke-width="1.500"/>${inner}</svg>`;
     }
+    const PREMIUM_SVG = '<svg viewBox="0 0 45 45" width="45" height="45" xmlns="http://www.w3.org/2000/svg"><circle cx="22.500" cy="22.500" r="21.500" fill="#2e1065" stroke="#c4b5fd" stroke-width="2"/><path d="M11 30l-2-12 7 5 6.500-9 6.500 9 7-5-2 12z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.200" stroke-linejoin="round"/><rect x="11" y="31.500" width="23" height="3.500" rx="1.200" fill="#fbbf24"/></svg>';
+    const NAME_COLORS = ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a78bfa', '#f87171', '#2dd4bf'];
+    const PREMIUM_FRAME_IDS = ['pm_aurora', 'pm_flame', 'pm_prisma'];
+    const effectiveFrame = a => PREMIUM_FRAME_IDS.includes(a.equippedFrame) && !premiumInfo(a) ? 'none' : (a.equippedFrame || 'none');
+    const nameStyle = p => p && p.nameColor && NAME_COLORS.includes(p.nameColor) ? ` style="color:${p.nameColor}"` : '';
     const badgeIcon = (svg, title) => `<span class="badge-icon" data-title="${title}" role="img" aria-label="${title}">${svg}</span>`;
     function badgesHtml(p) {
       const list = p.verified ? [badgeIcon(VERIFIED_SVG, 'Perfil verificado')] : [];
+      if (isOfficialId(p.id)) return list.join('');
+      const prem = p.premium ? badgeIcon(PREMIUM_SVG, 'Premium') : '';
       visibleBadges(p).slice(0, 3 - list.length).forEach(id => {
         const b = BADGES_CATALOG.find(x => x.id === id);
         if (b) list.push(badgeIcon(badgeSvg(id), `Insignia ${b.name}`));
       });
+      if (prem) list.splice(p.verified ? 1 : 0, 0, prem);
       return list.join('');
     }
 
@@ -10462,16 +10581,25 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ---------- Datos públicos y privacidad ---------- */
+    function wallMap(a) {
+      const out = {};
+      Object.entries(a.chatWall || {}).slice(0, 40).forEach(([id, t]) => { if (/^SAHE-[A-Z0-9]{4}$/.test(id) && CHAT_THEMES_CATALOG.some(c => c.id === t)) out[id] = t; });
+      if (a.equippedChatTheme && a.equippedChatTheme !== 'default') out['*'] = a.equippedChatTheme;
+      return Object.keys(out).length ? out : null;
+    }
     function buildPublic(a) {
       const p = {
-        id: a.id, username: a.username, bio: a.bio, joinedAt: a.joinedAt, frame: a.equippedFrame || 'none',
+        id: a.id, username: a.username, bio: a.bio, joinedAt: a.joinedAt, frame: effectiveFrame(a),
         bannerId: a.bannerId, pfp: a.pfpData || null, banner: a.customBanner || null,
         isPrivate: Boolean(a.isPrivate), hideStats: Boolean(a.hideStats), verifyCode: a.verifyCode || null,
+        premiumCode: a.premiumCode && !a.hidePremium && !officialMode(a) ? a.premiumCode : null,
+        wallFor: premiumInfo(a) ? wallMap(a) : null,
+        nameColor: premiumInfo(a) && NAME_COLORS.includes(a.nameColor) ? a.nameColor : null,
         location: null, badges: [], songName: null, index: null, elo: null, games: null, story: null, lastGame: null
       };
       if (!p.isPrivate) {
         p.location = a.location || null;
-        p.badges = (a.equippedBadges || []).filter(id => ownsBadge(a, id));
+        p.badges = officialMode(a) ? [] : (a.equippedBadges || []).filter(id => ownsBadge(a, id));
         if (p.badges.includes('first100')) p.firstCode = a.firstCode;
         p.songName = a.songName || null;
       }
@@ -10483,7 +10611,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       }
       return p;
     }
-    const withVerified = p => ({ ...p, verified: isVerified(p.id, p.verifyCode) });
+    const withVerified = p => ({ ...p, verified: isOfficialId(p.id) || isVerified(p.id, p.verifyCode), premium: Boolean(!isOfficialId(p.id) && p.premiumCode && proofOf('SAHEPM1', p.id, p.premiumCode)) });
 
     const ICON_LOCK = closed => `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${closed ? 'M8 11V7a4 4 0 018 0v4' : 'M8 11V7a4 4 0 017.500-2'}"/></svg>`;
     const ICON_EYE = hidden => `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${hidden ? '<path d="M3 3l18 18"/>' : ''}</svg>`;
@@ -10539,6 +10667,29 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         box.innerHTML = ''; box.classList.add('hidden');
       });
     }
+    const fmtTime = s => { s = Math.max(0, Math.floor(Number(s) || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    function buildSongPlayer(audio) {
+      const w = document.createElement('div'); w.className = 'song-player';
+      w.innerHTML = `<button type="button" class="sp-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" class="sp-ico-play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" class="sp-ico-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <div class="sp-mid"><div class="sp-top"><span class="sp-state">Canción</span><span class="sp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <input type="range" class="sp-seek" min="0" max="1000" value="0" aria-label="Posición de la canción"><div class="sp-time"><span class="sp-cur">0:00</span><span class="sp-dur">0:00</span></div></div>
+        <button type="button" class="sp-loop on" aria-label="Repetir" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 7h10l-2-2m2 2-2 2M17 17H7l2 2m-2-2 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+      const play = w.querySelector('.sp-play'), seek = w.querySelector('.sp-seek'), loop = w.querySelector('.sp-loop');
+      const cur = w.querySelector('.sp-cur'), dur = w.querySelector('.sp-dur');
+      let dragging = false;
+      play.onclick = () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); };
+      audio.addEventListener('play', () => { w.classList.add('playing'); play.setAttribute('aria-label', 'Pausar'); });
+      audio.addEventListener('pause', () => { w.classList.remove('playing'); play.setAttribute('aria-label', 'Reproducir'); });
+      audio.addEventListener('loadedmetadata', () => { dur.textContent = fmtTime(audio.duration); });
+      audio.addEventListener('timeupdate', () => {
+        cur.textContent = fmtTime(audio.currentTime);
+        if (!dragging && audio.duration) seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+      });
+      seek.addEventListener('input', () => { dragging = true; if (audio.duration) { audio.currentTime = seek.value / 1000 * audio.duration; cur.textContent = fmtTime(audio.currentTime); } });
+      seek.addEventListener('change', () => { dragging = false; });
+      loop.onclick = () => { audio.loop = !audio.loop; loop.classList.toggle('on', audio.loop); loop.setAttribute('aria-pressed', audio.loop); };
+      return w;
+    }
     async function showSong(boxId, ownerId, name, autoplay = true) {
       stopSong();
       if (!name) return;
@@ -10549,8 +10700,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       box.innerHTML = `<p class="text-xs font-semibold text-white truncate">Canción: ${escapeHtml(name)}</p>`;
       if (!file) { box.innerHTML += '<p class="text-[11px] text-gray-400">El audio no está guardado en este dispositivo.</p>'; return; }
       const audio = document.createElement('audio');
-      audio.controls = true; audio.loop = true; audio.className = 'w-full mt-1.5'; audio.src = URL.createObjectURL(file);
+      audio.loop = true; audio.className = 'hidden'; audio.src = URL.createObjectURL(file);
       box.appendChild(audio);
+      box.appendChild(buildSongPlayer(audio));
       if (autoplay && (soundOn || notifySoundOn)) audio.play().catch(() => {});
     }
 
@@ -10634,6 +10786,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           bannerId: PRESET_BANNERS.some(b => b.id === d.bannerId) ? d.bannerId : 'obsidian_amber',
           pfp: img(d.pfp), banner: img(d.banner), isPrivate: d.isPrivate === true, hideStats: d.hideStats === true,
           verifyCode: typeof d.verifyCode === 'string' && /^SAHEV1\.[A-Za-z0-9_.-]{20,400}$/.test(d.verifyCode) ? d.verifyCode : null,
+          premiumCode: typeof d.premiumCode === 'string' && /^SAHEPM1\.[A-Za-z0-9_.-]{20,400}$/.test(d.premiumCode) ? d.premiumCode : null,
+          nameColor: NAME_COLORS.includes(d.nameColor) ? d.nameColor : null,
+          wallFor: d.wallFor && typeof d.wallFor === 'object' ? Object.fromEntries(Object.entries(d.wallFor).slice(0, 41).filter(([k, v]) => (k === '*' || /^SAHE-[A-Z0-9]{4}$/.test(k)) && CHAT_THEMES_CATALOG.some(c => c.id === v))) : null,
           firstCode: typeof d.firstCode === 'string' && /^SAHEF1\.[A-Za-z0-9_.-]{20,400}$/.test(d.firstCode) ? d.firstCode : null,
           location: str(d.location, 40), songName: str(d.songName, 80), socials: validSocials(d.socials),
           badges: Array.isArray(d.badges) ? d.badges.filter(id => BADGES_CATALOG.some(b => b.id === id)).slice(0, 3) : [],
@@ -10792,11 +10947,79 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       u.equippedBadges = list; saveMasterDb(); syncUserHeaderAndAvatars();
       renderInventoryView();
     }
+    /* ===== v4.11.20 · Cápsula, Premium y fondo de la app ===== */
+    function applyHeaderShape() {
+      const u = getActiveUser(), b = document.querySelector('.hdr-id > button');
+      if (b) b.classList.toggle('hdr-circle', Boolean(u && u.headerShape === 'circle'));
+    }
+    function setHeaderShape(v) { const u = getActiveUser(); u.headerShape = v === 'circle' ? 'circle' : 'oval'; saveMasterDb(); applyHeaderShape(); renderEditShape(u); }
+    function renderEditShape(u) {
+      const box = document.getElementById('edit-shape'); if (!box) return;
+      const on = u.headerShape === 'circle' ? 'circle' : 'oval', b = (v, t) => `<button type="button" onclick="setHeaderShape('${v}')" aria-pressed="${on === v}" class="flex-1 py-2 rounded-xl text-xs font-bold ${on === v ? 'bg-violet-600 text-white' : 'bg-obsidian-900 border border-obsidian-700 text-gray-300'}">${t}</button>`;
+      box.innerHTML = `<h3 class="text-sm font-bold text-white">Cápsula de la cabecera</h3><p class="text-[11px] text-gray-400">Óvalo con tu nombre y Elo, o un círculo solo con tu foto.</p><div class="flex gap-2">${b('oval', 'Óvalo')}${b('circle', 'Círculo')}</div>`;
+    }
+    const uiBgKey = u => `sahe_ui_bg_${u.id}`;
+    function loadUiBg(u) { try { return JSON.parse(localStorage.getItem(uiBgKey(u)) || 'null'); } catch (e) { return null; } }
+    function applyUiBg() {
+      const u = getActiveUser(); let el = document.getElementById('sahe-ui-bg');
+      const cfg = u && premiumInfo(u) ? loadUiBg(u) : null;
+      if (!cfg) { if (el) el.remove(); document.body.classList.remove('has-ui-bg'); return; }
+      if (!el) { el = document.createElement('div'); el.id = 'sahe-ui-bg'; document.body.prepend(el); }
+      el.className = cfg.mode === 'blur' ? 'blur' : cfg.mode === 'fade' ? 'fade' : '';
+      el.style.backgroundImage = cfg.img ? `url("${cfg.img}")` : 'none'; el.style.backgroundColor = cfg.color || '#0b0b10';
+      document.body.classList.add('has-ui-bg');
+    }
+    function saveUiBg(cfg) {
+      const u = getActiveUser();
+      try { if (cfg) localStorage.setItem(uiBgKey(u), JSON.stringify(cfg)); else localStorage.removeItem(uiBgKey(u)); } catch (e) { showToast('No hay espacio en este dispositivo para ese fondo.', 'error'); return; }
+      applyUiBg(); renderEditPremium(u);
+    }
+    function setUiBgMode(m) { const u = getActiveUser(), c = loadUiBg(u); if (c) { c.mode = m; saveUiBg(c); } }
+    function setUiBgColor(color) { const u = getActiveUser(), c = loadUiBg(u) || { mode: 'normal' }; delete c.img; c.color = color; saveUiBg(c); }
+    function handleUiBgUpload(ev) {
+      const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => {
+        const k = Math.min(1, 900 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        const old = loadUiBg(getActiveUser()) || {};
+        saveUiBg({ img: cv.toDataURL('image/jpeg', 0.7), mode: old.mode || 'normal' });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); showToast('No se pudo leer esa imagen.', 'error'); };
+      img.src = url;
+    }
+    function togglePremiumBadge() { const u = getActiveUser(); u.hidePremium = !u.hidePremium; saveMasterDb(); syncUserHeaderAndAvatars(); renderEditPremium(u); checkSoon(); }
+    function setNameColor(c) { const u = getActiveUser(); if (!premiumInfo(u)) return; u.nameColor = c || null; saveMasterDb(); syncUserHeaderAndAvatars(); renderEditPremium(u); checkSoon(); }
+    function equipPremiumFrame(id) { const u = getActiveUser(); if (!premiumInfo(u)) return; u.equippedFrame = id; saveMasterDb(); syncUserHeaderAndAvatars(); renderEditPremium(u); checkSoon(); }
+    function renderEditPremium(u) {
+      const box = document.getElementById('edit-premium'); if (!box) return;
+      const pm = premiumInfo(u);
+      if (officialMode(u)) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      if (!pm) { box.innerHTML = `<h3 class="text-sm font-bold text-white">Premium</h3><p class="text-[11px] text-gray-400">Insignia ocultable, colores de nombre, marcos exclusivos y fondo propio para la app. Tus ajustes se guardan aunque venza.</p><button type="button" onclick="switchMainView('store')" class="w-full py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">Ver Premium en la Tienda</button>`; return; }
+      const cfg = loadUiBg(u), cur = u.nameColor, mode = (cfg && cfg.mode) || 'normal';
+      const chip = (t, on, call) => `<button type="button" onclick="${call}" aria-pressed="${on}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${on ? 'bg-violet-600 text-white' : 'bg-obsidian-900 border border-obsidian-700 text-gray-300'}">${t}</button>`;
+      box.innerHTML = `<h3 class="text-sm font-bold text-white">Premium</h3>
+        <p class="text-[11px] text-violet-300">Activo ${pm.exp ? 'hasta el ' + formatSpanishDate(new Date(pm.exp)) : 'sin vencimiento'}.</p>
+        <label class="flex items-center justify-between gap-3 text-xs text-gray-200"><span>Ocultar mi insignia Premium</span><input type="checkbox" ${u.hidePremium ? 'checked' : ''} onchange="togglePremiumBadge()" class="w-4 h-4 accent-violet-600"></label>
+        <div><p class="text-xs font-bold text-white mb-1.5">Color del nombre</p><div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setNameColor(null)" aria-label="Sin color" class="w-7 h-7 rounded-full border-2 ${!cur ? 'border-white' : 'border-obsidian-700'} bg-obsidian-800 text-[10px] text-gray-300">Aa</button>
+          ${NAME_COLORS.map(c => `<button type="button" onclick="setNameColor('${c}')" aria-label="Color ${c}" class="w-7 h-7 rounded-full border-2 ${cur === c ? 'border-white' : 'border-transparent'}" style="background:${c}"></button>`).join('')}</div></div>
+        <div><p class="text-xs font-bold text-white mb-1.5">Marcos exclusivos</p><div class="flex flex-wrap gap-3">
+          ${PREMIUM_FRAME_IDS.map(id => { const f = PFP_FRAMES_CATALOG.find(x => x.id === id); return `<button type="button" onclick="equipPremiumFrame('${id}')" aria-pressed="${u.equippedFrame === id}" class="flex flex-col items-center gap-1 text-[10px] ${u.equippedFrame === id ? 'text-violet-300' : 'text-gray-400'}"><span class="w-10 h-10 rounded-full bg-obsidian-800 ${f.cssClass}"></span>${f.name.replace(' (Premium)', '')}</button>`; }).join('')}</div></div>
+        <div><p class="text-xs font-bold text-white mb-1.5">Fondo de la app</p><p class="text-[11px] text-gray-400 mb-2">Solo en este dispositivo. Se comprime y se oscurece para que se lea todo.</p>
+          <div class="flex flex-wrap gap-2"><label class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold cursor-pointer">Elegir foto<input type="file" accept="image/*" onchange="handleUiBgUpload(event)" class="hidden"></label>
+          <label class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-gray-200 text-[11px] font-bold cursor-pointer">Elegir color<input type="color" value="${(cfg && cfg.color) || '#1e1b4b'}" onchange="setUiBgColor(this.value)" class="hidden"></label>
+          ${cfg ? '<button type="button" onclick="saveUiBg(null)" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-bold">Quitar</button>' : ''}</div>
+          ${cfg && cfg.img ? `<div class="flex gap-2 mt-2">${chip('Normal', mode === 'normal', "setUiBgMode('normal')")}${chip('Desenfocada', mode === 'blur', "setUiBgMode('blur')")}${chip('Degradada', mode === 'fade', "setUiBgMode('fade')")}</div>` : ''}</div>`;
+    }
     function renderEditView() {
       const owner = getActiveUser(); if (owner) document.getElementById('clear-banner-btn').classList.toggle('hidden', !owner.customBanner);
       const u = getActiveUser(); if (!u) return;
       document.getElementById('bio-input').value = u.bio;
       document.getElementById('location-input').value = u.location || '';
+      renderEditShape(u); renderEditPremium(u);
       document.getElementById('song-current').textContent = u.songName ? u.songName : 'Sin canción en tu perfil.';
       document.getElementById('song-remove-btn').classList.toggle('hidden', !u.songName);
       // Si el reproductor ya está puesto, no se recrea (así no se reinicia al cambiar insignias u otros datos)
@@ -11183,7 +11406,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.10', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.20', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -13591,6 +13814,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const frame = PFP_FRAMES_CATALOG.find(x => x.id === (p && p.frame));
       return `<span class="${cls || 'home-face'} ${frame ? frame.cssClass : ''}">${inner}</span>`;
     }
+    const myFace = (cls = 'mini-face') => { const u = getActiveUser(), fr = PFP_FRAMES_CATALOG.find(x => x.id === effectiveFrame(u)); return `<span class="${cls} ${fr ? fr.cssClass : ''}">${u.pfpData ? `<img src="${u.pfpData}" alt="" class="w-full h-full object-cover">` : `<span>${escapeHtml(u.username.charAt(0).toUpperCase())}</span>`}</span>`; };
+    function faceByUid(uid, name, cls = 'mini-face') {
+      if (social.uid && uid === social.uid) return myFace(cls);
+      const f = friendByUid(uid) || (getActiveUser() && getActiveUser().friends.find(x => x.username === name));
+      if (f) return friendFace(f, cls);
+      return `<span class="${cls}"><span>${escapeHtml(String(name || '?').charAt(0).toUpperCase())}</span></span>`;
+    }
     const homeFriendName = f => f.id === 'SAHE-HNCK' ? 'Henckel' : f.username;
     function homeFriends(u) {
       const henckel = u.friends.find(f => f.id === 'SAHE-HNCK') || { id: 'SAHE-HNCK', username: 'Henckel' };
@@ -14372,8 +14602,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const me = liveColor(g), opp = liveOpp(g), hist = live.chess ? live.chess.history({ verbose: true }) : [];
       const myTurn = liveIsPlaying() && turnOf(g) === me;
       const friend = friendByUid(opp), shownElo = friend && friend.snapshot ? friend.snapshot.elo : g.elos[opp];
-      document.getElementById('live-opp-name').textContent = `${g.names[opp] || 'Amigo'}${shownElo != null ? ` · ${shownElo}` : ''}`;
-      document.getElementById('live-my-name').textContent = `Tú · ${me === 'w' ? 'Blancas' : 'Negras'}`;
+      document.getElementById('live-opp-name').innerHTML = `<span class="flex items-center gap-2 min-w-0">${faceByUid(opp, g.names[opp])}<span class="truncate">${escapeHtml(`${g.names[opp] || 'Amigo'}${shownElo != null ? ` · ${shownElo}` : ''}`)}</span></span>`;
+      document.getElementById('live-my-name').innerHTML = `<span class="flex items-center gap-2 min-w-0">${myFace()}<span class="truncate">Tú · ${me === 'w' ? 'Blancas' : 'Negras'}</span></span>`;
       document.getElementById('live-info').textContent = `${tcOf(g.tc).name} · ${g.rated ? 'Cuenta para el Elo' : 'Amistosa · sin Elo'}`;
       const view = moveViewState('live', hist, g.id), viewing = view.ply !== null;
       if (live.chess && !viewing) drawBoard(document.getElementById('live-board'), live.chess, {
@@ -15150,7 +15380,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v3.15 · Racha diaria ===== */
-    const STREAK_MIN_MOVES = 10, STREAK_COST = 100, STREAK_MONTHLY = 5, STREAK_WINDOW = 7;
+    const STREAK_MIN_MOVES = 10, STREAK_COST = 100, STREAK_MONTHLY = 5, STREAK_MONTHLY_PREMIUM = 8, STREAK_WINDOW = 7;
+    const streakMonthly = u => premiumInfo(u) ? STREAK_MONTHLY_PREMIUM : STREAK_MONTHLY;
     function localDay(ts) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
     function dayNumber(day) { const [y, m, d] = day.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; }
     const dayFromNumber = n => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -15158,14 +15389,14 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* Estado calculado, sin modificar la cuenta: none, done, pending, frozen o ended */
     function streakStatus(u, today = todayKey()) {
       const s = Object.assign({ count: 0, last: null, best: 0, month: '', used: 0 }, u.streak);
-      const used = s.month === today.slice(0, 7) ? s.used : 0, left = Math.max(0, STREAK_MONTHLY - used);
+      const used = s.month === today.slice(0, 7) ? s.used : 0, left = Math.max(0, streakMonthly(u) - used);
       const base = { count: s.count, best: s.best, left, missed: 0, deadline: null };
       if (!s.count || !s.last) return { ...base, state: 'none', count: 0 };
       const diff = dayNumber(today) - dayNumber(s.last);
       if (diff <= 0) return { ...base, state: 'done' };
       if (diff === 1) return { ...base, state: 'pending' };
       const missed = diff - 1, first = dayNumber(s.last) + 1;
-      const firstMonthShort = dayFromNumber(first).slice(0, 7) === s.month && STREAK_MONTHLY - s.used < missed;
+      const firstMonthShort = dayFromNumber(first).slice(0, 7) === s.month && streakMonthly(u) - s.used < missed;
       if (missed > STREAK_WINDOW || missed > left || firstMonthShort) return { ...base, state: 'ended', count: 0, lost: s.count };
       return { ...base, state: 'frozen', missed, deadline: dayFromNumber(first + Math.min(left, STREAK_WINDOW)) };
     }
@@ -15238,7 +15469,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-800"><span class="block text-[10px] text-gray-400">Mejor racha</span><b class="font-mono text-white">${st.best} días</b></div>
-          <div class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-800"><span class="block text-[10px] text-gray-400">Recuperaciones del mes</span><b class="font-mono text-white">${st.left} de ${STREAK_MONTHLY}</b></div>
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-800"><span class="block text-[10px] text-gray-400">Recuperaciones del mes</span><b class="font-mono text-white">${st.left} de ${streakMonthly(u)}</b></div>
         </div>
         ${streakShareHtml(u, st)}
         ${st.state === 'frozen' ? `<button onclick="recoverStreak()" class="w-full py-2.5 rounded-xl text-xs font-bold ${u.coins >= cost ? 'bg-sky-500 text-obsidian-950' : 'bg-obsidian-800 text-gray-400'}">Recuperar por ${cost} monedas</button>${u.coins < cost ? `<p class="text-[11px] text-center text-gray-400">Tienes ${u.coins}; te faltan ${cost - u.coins}.</p>` : ''}<button onclick="restartStreak()" class="w-full py-2 rounded-xl bg-obsidian-800 text-xs font-bold text-gray-200">Empezar una nueva</button>` : ''}
@@ -15247,7 +15478,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         <div class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-800 space-y-1 text-[11px] text-gray-300">
           <p class="text-xs font-bold text-white">Reglas de la racha</p>
           <p>Basta una tarea al día. En «Jugar» valen bots (incluido Retar), Historia y partidas en vivo, también amistosas y variantes; Henckel no cuenta. El día cambia a medianoche según tu dispositivo.</p>
-          <p>Cada día perdido cuesta ${STREAK_COST} monedas y usa una recuperación. Hay ${STREAK_MONTHLY} al mes y debes recuperar todos los días perdidos.</p>
+          <p>Cada día perdido cuesta ${STREAK_COST} monedas y usa una recuperación. Hay ${streakMonthly(u)} al mes (${STREAK_MONTHLY_PREMIUM} con Premium) y debes recuperar todos los días perdidos.</p>
         </div>`;
       updateFlame();
     }
@@ -15561,7 +15792,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v4.10.0 · Reportar fallos del juego ===== */
-    const BUG_APP_VERSION = '4.11.10';
+    const BUG_APP_VERSION = '4.11.20';
     const recentErrors = [];
     window.addEventListener('error', e => { recentErrors.push(`${String(e.message || '').slice(0, 110)}${e.lineno ? ` (línea ${e.lineno})` : ''}`); if (recentErrors.length > 5) recentErrors.shift(); });
     window.addEventListener('unhandledrejection', e => { recentErrors.push(`Promesa: ${String((e.reason && e.reason.message) || e.reason || '').slice(0, 110)}`); if (recentErrors.length > 5) recentErrors.shift(); });
@@ -15603,7 +15834,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         adminBugs = (await cloud().list('bugs', 40)).sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || (b.at || 0) - (a.at || 0));
         renderAdminBugs();
-      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.11.10 en Firebase.' : cloudErrorText(e))}</p>`; }
+      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.11.20 en Firebase.' : cloudErrorText(e))}</p>`; }
     }
     function renderAdminBugs() {
       const safe = v => escapeHtml(String(v == null ? '' : v));
@@ -15699,6 +15930,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v3.17.4 · Regalos entre amigos ===== */
+    function giftDailyLimit() { return premiumInfo(getActiveUser()) ? GIFT_DAILY_COINS * 2 : GIFT_DAILY_COINS; }
     const GIFT_DAILY_COINS = 100, GIFT_COIN_AMOUNTS = [25, 50, 100], GIFT_DAYS = 7;
     const GIFT_LIFE = GIFT_DAYS * 86400000, GIFT_GRACE = 120000;
     const GIFT_KINDS = {
@@ -15913,7 +16145,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         target.sentToday = giftSentToday();
       } catch (e) {
         console.warn(e);
-        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.11.10.' : cloudErrorText(e);
+        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.11.20.' : cloudErrorText(e);
       }
       if (giftTarget === target) renderGiftModal();
     }
@@ -15933,9 +16165,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       document.getElementById('gift-tabs').innerHTML = Object.entries(GIFT_KINDS).map(([id, k]) =>
         `<button onclick="setGiftTab('${id}')" aria-pressed="${id === giftTab}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${id === giftTab ? 'bg-violet-600 text-white' : 'bg-obsidian-800 text-gray-200'}">${k.tab}</button>`).join('');
       const note = document.getElementById('gift-note'), list = document.getElementById('gift-list');
-      const ready = t.owned && !t.error;
-      note.textContent = t.error || (!ready ? 'Cargando…' : giftTab === 'coins'
-        ? `Hoy enviaste ${t.sentToday} de ${GIFT_DAILY_COINS} monedas. El día cambia a medianoche UTC; cancelar o rechazar no libera el cupo.`
+      const ready = t.owned && !t.error && !(giftTab === 'coins' && !premiumInfo(u));
+      note.textContent = t.error || (giftTab === 'coins' && !premiumInfo(u) ? 'Regalar monedas es una ventaja de Premium. Puedes regalar marcos, chats, piezas y fondos.' : !t.owned ? 'Cargando…' : giftTab === 'coins'
+        ? `Hoy enviaste ${t.sentToday} de ${giftDailyLimit()} monedas. El día cambia a medianoche UTC; cancelar o rechazar no libera el cupo.`
         : '');
       note.className = `text-[11px] ${t.error ? 'text-rose-400' : 'text-gray-400'}`;
       note.classList.toggle('hidden', !note.textContent);
@@ -15945,7 +16177,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         const info = giftInfo(giftTab, item);
         const has = t.owned.includes(`${giftTab}:${item}`);
         const waiting = giftWaiting(u, t.uid, giftTab, item);
-        const limit = giftTab === 'coins' && t.sentToday + info.price > GIFT_DAILY_COINS;
+        const limit = giftTab === 'coins' && t.sentToday + info.price > giftDailyLimit();
         const why = has ? 'Ya lo tiene' : waiting ? 'Ya enviado' : limit ? 'Límite de hoy' : u.coins < info.price ? 'No te alcanza' : '';
         return `<div class="gift-item flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-obsidian-950 border border-obsidian-800">
           <div class="flex items-center gap-2.5 min-w-0">${giftPreview(giftTab, info)}<span class="min-w-0"><span class="block text-xs font-semibold text-white truncate">${giftTab === 'coins' ? info.label : info.it.name}</span><span class="block text-[11px] text-gray-400"><span class="coin"></span> ${info.price}</span></span></div>
@@ -15966,7 +16198,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (!u || !isAdult(u) || !linkedFriend(target.id)) { showToast('Ahora no puedes enviar este regalo.', 'warning'); return; }
       if (navigator.onLine === false) { showToast('Necesitas conexión.', 'warning'); return; }
       if (u.coins < info.price) { showToast('Monedas insuficientes.', 'error'); return; }
-      if (kind === 'coins' && giftSentToday() + info.price > GIFT_DAILY_COINS) { showToast(`Pasarías el límite de ${GIFT_DAILY_COINS} monedas de hoy.`, 'warning'); return; }
+      if (kind === 'coins' && !premiumInfo(u)) { showToast('Regalar monedas es una ventaja de Premium.', 'warning'); return; }
+      if (kind === 'coins' && giftSentToday() + info.price > giftDailyLimit()) { showToast(`Pasarías el límite de ${giftDailyLimit()} monedas de hoy.`, 'warning'); return; }
       if (giftWaiting(u, target.uid, kind, item)) { showToast('Ya le enviaste eso y sigue pendiente.', 'info'); return; }
       const uid = social.uid, name = giftName(target.uid);
       if (!(await saheConfirm(`¿Regalar ${info.label} a ${name}? Cuesta ${info.price} de tus monedas.`, { ok: 'Regalar' }))) return;
@@ -16002,8 +16235,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           a.coins += a.giftsOut[id].cost; delete a.giftsOut[id];
           saveMasterDb(); syncUserHeaderAndAvatars();
         }
-        showToast(e && e.code === 'gift/limit' ? `Pasarías el límite de ${GIFT_DAILY_COINS} monedas de hoy.`
-          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.11.10 estén publicadas.`
+        showToast(e && e.code === 'gift/limit' ? `Pasarías el límite de ${giftDailyLimit()} monedas de hoy.`
+          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.11.20 estén publicadas.`
           : id ? 'No se confirmó el envío. Si no llegó, tus monedas volverán solas con conexión.'
           : cloudErrorText(e), 'error');
       } finally {
@@ -16368,7 +16601,15 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ===== v3.18.2 · Noticias ===== */
     /* Solo actualizaciones grandes: los parches no se anuncian */
     const NEWS_UPDATES = [{
-      id: 'v41110', at: new Date(2026, 11, 3, 20, 0).getTime(),
+      id: 'v41120', undated: true, at: new Date(2026, 11, 4, 12, 0).getTime(),
+      title: () => 'Premium y monedas ya disponibles',
+      paragraphs: [
+        'Ahora puedes hacerte <b>Premium</b> desde la <b>Tienda</b>: insignia propia, regalo de monedas duplicado, fondo de chat compartido, más recuperaciones de racha, estadísticas a largo plazo, fondo personalizado y marcos y colores de nombre exclusivos.',
+        'También hay <b>paquetes de monedas</b>. La entrega es manual y puede tardar un poco.'
+      ],
+      button: ['Ir a la Tienda', 'store']
+    }, {
+      id: 'v41110', archived: true, at: 0,
       title: () => 'Sahe 4.11.10: analiza, juega y concéntrate',
       paragraphs: [
         'En <b>Mi registro</b> puedes <b>filtrar</b> tus partidas y <b>exportar PGN</b>. En el repaso hay <b>Probar variante</b>, <b>Explicar jugada</b>, <b>Siguiente error</b> y <b>Momentos clave</b>.',
@@ -16433,6 +16674,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       return { result: g.result, rival: String(rival).slice(0, 40), mode: g.mode || 'rapid', reason: reason.slice(0, 80),
         color: myColorOf(g), fen: g.startFen || '', played: g.ts || 0, moves: moves.uci.slice(0, NEWS_MAX_PLIES).join(' ') };
     }
+    /* Comentario opcional al compartir (hasta 140 letras) */
+    async function askShareNote(what) {
+      const r = await openDialog(`¿Compartir ${what} en Noticias? Lo verán tus amigos, con tu nombre, hasta que lo borres.
+
+Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compartir', input: '' });
+      return r === null || r === false || r === undefined ? null : String(r).trim().slice(0, 140);
+    }
     const NEWS_CONFIRM = { game: 'esta partida', achievement: 'este logro', story: 'este avance de Historia' };
     const newsSending = new Set();
     async function shareNews(kind, ref) {
@@ -16441,7 +16689,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const payload = newsPayload(u, kind, ref); if (!payload) return;
       const id = newsPostId(kind, ref);
       if (newsSending.has(id)) return;
-      if (!(await saheConfirm(`¿Compartir ${NEWS_CONFIRM[kind]} en Noticias? Lo verán tus amigos hasta que lo borres.`, { ok: 'Compartir' }))) return;
+      const note = await askShareNote(NEWS_CONFIRM[kind]);
+      if (note === null) return;
+      if (note) payload.note = note;
       if (getActiveUser() !== u || social.uid !== uid || newsSending.has(id)) return;
       newsSending.add(id);
       try {
@@ -16458,22 +16708,23 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       catch (e) { console.warn(e); showToast(newsError(e), 'error'); }
     }
     /* Lo que llega de otras personas se comprueba antes de mostrarlo */
+    const shareNote = d => typeof d.note === 'string' ? d.note.trim().slice(0, 140) : '';
     function readNews(p) {
       let d; try { d = JSON.parse(p.data); } catch (e) { return null; }
       if (!d || typeof d !== 'object') return null;
       if (p.kind === 'achievement') {
         const a = ACHIEVEMENTS_LIST.find(x => x.id === d.id);
-        return a ? { label: 'Logro obtenido', title: a.title, detail: a.desc } : null;
+        return a ? { label: 'Logro obtenido', title: a.title, detail: a.desc, note: shareNote(d) } : null;
       }
       if (p.kind === 'streak') {
         const m = Object.prototype.hasOwnProperty.call(STREAK_MOMENTS, d.days) ? STREAK_MOMENTS[d.days] : null;
-        return m ? { label: 'Racha', title: m.title, detail: m.detail } : null;
+        return m ? { label: 'Racha', title: m.title, detail: m.detail, note: shareNote(d) } : null;
       }
       if (p.kind === 'story') {
         const m = /^([a-z]+)_([0-2])$/.exec(String(d.level)), ch = m && STORY_CHAPTERS.find(c => c.id === m[1]);
         if (!ch) return null;
         const total = Number.isInteger(d.done) && d.done > 0 && d.done <= 36 ? ` · lleva ${d.done}/36 niveles` : '';
-        return { label: 'Avance en Historia', title: `Superó «${ch.levels[+m[2]]}»`, detail: `${ch.title}${total}` };
+        return { label: 'Avance en Historia', title: `Superó «${ch.levels[+m[2]]}»`, detail: `${ch.title}${total}`, note: shareNote(d) };
       }
       if (p.kind !== 'game' || !['win', 'loss', 'draw'].includes(d.result)) return null;
       if (typeof d.moves !== 'string' || !/^([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*$/.test(d.moves)) return null;
@@ -16483,7 +16734,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const parts = [mode ? mode.name : 'Partida', String(d.reason || '').slice(0, 80), `${Math.ceil(uci.length / 2)} ${uci.length <= 2 ? 'turno' : 'turnos'}`];
       if (Number.isFinite(d.played) && d.played > 0) parts.push(`jugada el ${formatSpanishDate(new Date(d.played))}`);
       return { label: 'Partida', title: `${result} contra ${String(d.rival || 'su rival').slice(0, 40)}`, detail: parts.filter(Boolean).join(' · '),
-        game: { uci, fen, flip: d.color === 'b' } };
+        game: { uci, fen, flip: d.color === 'b' }, note: shareNote(d) };
     }
     function newsAuthor(owner) {
       if (owner === social.uid) return 'Tú';
@@ -16503,6 +16754,19 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const reactionOf = id => REACTIONS.find(r => r.id === id) || null;
     const engageError = e => e && e.code === 'permission-denied' ? ENGAGE_RULES_TEXT : cloudErrorText(e);
     const engagePath = (owner, post) => `engage/${owner}/posts/${post}`;
+    /* v4.11.20 · Comentarios cerrados (las reacciones siguen abiertas) */
+    const closedPath = (owner, post) => `engage/${owner}/closed/${post}`;
+    const commentsAutoClosed = e => e.owner === OFFICIAL_OWNER && !e.undated && (e.archived || (e.at && Date.now() - e.at > 7 * 864e5) || (e.at && e.at > Date.now() + 60000));
+    const commentsClosed = () => Boolean(article && (article.closed || commentsAutoClosed(article.entry)));
+    async function toggleCommentsClosed() {
+      const a = article, u = myCloud(); if (!a || !u || a.entry.owner !== u.cloudUid) return;
+      try {
+        if (a.closed) await cloud().del(closedPath(a.entry.owner, a.entry.id)); else await cloud().put(closedPath(a.entry.owner, a.entry.id), { at: TS });
+        a.closed = !a.closed;
+        showToast(a.closed ? 'Comentarios cerrados. Las reacciones siguen abiertas.' : 'Comentarios abiertos.', 'success');
+      } catch (e) { console.warn(e); showToast(e && e.code === 'permission-denied' ? 'Para cerrar comentarios faltan las reglas de la v4.11.20.' : cloudErrorText(e), 'error'); }
+      if (article === a) renderArticle();
+    }
 
     let announcements = [], announcementState = { uid: null, error: '', at: 0 }, newsAdmin = null, newsLoadedAt = 0;
     const canPublishOfficial = () => { const u = myCloud(); return Boolean(u && u.id === OFFICIAL_ID && newsAdmin === u.cloudUid); };
@@ -16525,7 +16789,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* Todo lo que puede aparecer como noticia, con la misma forma */
     function newsEntries() {
       const u = getActiveUser(); if (!u) return [];
-      const list = NEWS_UPDATES.map(n => ({ key: `${OFFICIAL_OWNER}|${n.id}`, owner: OFFICIAL_OWNER, id: n.id, kind: 'updates', at: n.at, archived: Boolean(n.archived), label: 'Actualización',
+      const list = NEWS_UPDATES.map(n => ({ key: `${OFFICIAL_OWNER}|${n.id}`, owner: OFFICIAL_OWNER, id: n.id, kind: 'updates', at: n.at, archived: Boolean(n.archived), undated: Boolean(n.undated), label: 'Actualización',
         title: n.title(escapeHtml(u.username)), paragraphs: n.paragraphs, button: n.button }));
       announcements.forEach(a => list.push({ key: `${OFFICIAL_OWNER}|${a.id}`, owner: OFFICIAL_OWNER, id: a.id, kind: 'updates', at: Number(a.at) || 0, label: 'Noticia de Sahe',
         title: escapeHtml(a.title), paragraphs: paragraphsOf(a.body), remote: true }));
@@ -16534,13 +16798,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         newsPosts.filter(p => p.owner === social.uid || friends.includes(p.owner)).forEach(p => {
           const info = readNews(p); if (!info) return;
           list.push({ key: `${p.owner}|${p.id}`, owner: p.owner, id: p.id, kind: 'friends', at: Number(p.at) || 0, label: info.label,
-            title: escapeHtml(info.title), paragraphs: [escapeHtml(info.detail)], game: Boolean(info.game), author: newsAuthor(p.owner) });
+            title: escapeHtml(info.title), paragraphs: [escapeHtml(info.detail)].concat(info.note ? [escapeHtml(info.note)] : []), game: Boolean(info.game), author: newsAuthor(p.owner) });
         });
       }
       return list.sort((a, b) => b.at - a.at);
     }
     const entryAuthor = (e, full) => e.owner === OFFICIAL_OWNER ? `Sahe <span class="official-chip">Oficial${full ? ` · ${OFFICIAL_ID}` : ''}</span>` : escapeHtml(e.author);
-    const entryDate = e => e.at ? formatSpanishDate(new Date(e.at)) : '';
+    const entryDate = e => e.at && !e.undated ? formatSpanishDate(new Date(e.at)) : '';
     const plainText = html => String(html).replace(/<[^>]+>/g, '');
     /* Para avisos, que vuelven a escapar el texto */
     const rawText = html => plainText(html).replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
@@ -16576,7 +16840,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (announcementState.error && newsFilter !== 'friends') note += message(announcementState.error);
       const shown = entries.filter(e => newsFilter === 'all' || e.kind === newsFilter);
       /* Las noticias oficiales de más de una semana pasan al Archivo (no se borran) */
-      const isOld = e => e.owner === OFFICIAL_OWNER && (e.archived || (e.at && Date.now() - e.at > 7 * 864e5));
+      const isOld = e => e.owner === OFFICIAL_OWNER && (e.archived || (e.at && !e.undated && Date.now() - e.at > 7 * 864e5));
       const wasOpen = Boolean(box.querySelector('details.news-archive[open]'));
       const old = shown.filter(isOld);
       box.innerHTML = publishButton() + note + shown.filter(e => !isOld(e)).map(e => newsCard(e)).join('')
@@ -16665,9 +16929,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         await loadBlockedAuthors(u);
         const base = engagePath(a.entry.owner, a.entry.id);
-        const [reactions, comments] = await Promise.all([cloud().list(`${base}/reactions`, REACTION_LIMIT), cloud().list(`${base}/comments`, COMMENT_LIMIT)]);
+        const [reactions, comments, closedDoc] = await Promise.all([cloud().list(`${base}/reactions`, REACTION_LIMIT), cloud().list(`${base}/comments`, COMMENT_LIMIT),
+          a.entry.owner === OFFICIAL_OWNER ? null : (async () => { try { return await cloud().get(closedPath(a.entry.owner, a.entry.id)); } catch (e) { return null; } })()]);
         if (article !== a) return;
-        Object.assign(a, { reactions: reactions.filter(r => reactionOf(r.r)), comments: comments.filter(validComment).sort((x, y) => x.at - y.at), loading: false, error: '' });
+        Object.assign(a, { closed: Boolean(closedDoc), reactions: reactions.filter(r => reactionOf(r.r)), comments: comments.filter(validComment).sort((x, y) => x.at - y.at), loading: false, error: '' });
       } catch (e) {
         console.warn(e);
         if (article !== a) return;
@@ -16790,10 +17055,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const u = myCloud(), own = Boolean(u && c.from === u.cloudUid);
       const canDelete = own || Boolean(u && article.entry.owner === u.cloudUid) || canPublishOfficial();
       const act = (label, call) => `<button type="button" data-id="${escapeHtml(c.id)}" onclick="${call}(this.dataset.id)" class="comment-act">${label}</button>`;
-      const canReply = Boolean(u && isAdult(getActiveUser()));
+      const canReply = Boolean(u && isAdult(getActiveUser()) && !commentsClosed());
       return `<li class="comment-row${nested ? ' comment-reply' : ''}" data-comment="${escapeHtml(c.id)}">${replyNote(c, shown)}<div class="flex items-center justify-between gap-2"><button type="button" data-id="${escapeHtml(c.id)}" onclick="openCommentProfile(this.dataset.id)" aria-label="Ver el perfil de ${escapeHtml(c.name)}" class="comment-name text-xs font-bold text-white min-w-0 truncate text-left">${escapeHtml(c.name)}${c.saheId === OFFICIAL_ID ? ' <span class="official-chip">Oficial</span>' : ''} <span class="font-mono font-normal text-[10px] text-gray-500">${escapeHtml(String(c.saheId || ''))}</span></button><span class="text-[10px] text-gray-500 shrink-0">${c.at ? escapeHtml(chatTime(c.at)) : ''}</span></div>
         <p class="text-xs text-gray-200 whitespace-pre-wrap break-words">${escapeHtml(c.text)}</p>
-        <div class="flex flex-wrap gap-3">${canReply ? act('Responder', 'startReply') : ''}${canDelete ? act('Borrar', 'deleteComment') : ''}${u && !own ? act('Reportar', 'reportComment') : ''}${social.uid && !own ? act('Bloquear', 'blockCommenter') : ''}</div></li>`;
+        <div class="flex flex-wrap gap-3">${canReply ? act('Responder', 'startReply') : ''}${canDelete ? act('Borrar', 'deleteComment') : ''}${social.uid && !own ? act('Bloquear', 'blockCommenter') : ''}</div></li>`;
     }
     function commentSection() {
       const u = getActiveUser();
@@ -16801,7 +17066,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (article.loading) return '<p class="text-xs text-gray-400">Cargando comentarios…</p>';
       if (article.error) return `<p class="text-xs text-rose-400">${escapeHtml(article.error)}</p><button type="button" onclick="loadEngagement()" class="sheet-btn menu-glass">Reintentar</button>`;
       const shown = article.comments.filter(c => !hiddenAuthors.has(c.from));
-      const form = isAdult(u) ? `<div class="space-y-1.5">${replyBanner()}
+      const form = commentsClosed() ? '<p class="comment-notice">Los comentarios están cerrados. Puedes seguir reaccionando.</p>' : isAdult(u) ? `<div class="space-y-1.5">${replyBanner()}
           <div class="flex gap-2 items-end"><textarea id="comment-input" rows="2" maxlength="${COMMENT_MAX}" placeholder="Escribe un comentario" aria-label="Escribe un comentario" oninput="article.draft = this.value" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs text-white focus:outline-none focus:border-violet-500">${escapeHtml(article.draft)}</textarea>
           <button type="button" id="comment-send" onclick="sendComment()" ${article.sending ? 'disabled' : ''} class="px-3.5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold disabled:opacity-50">Enviar</button></div></div>`
         : '<p class="comment-notice">Comentar es solo para mayores de 18 años. Puedes reaccionar y leer.</p>';
@@ -16814,6 +17079,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const buttons = [
         e.game ? `<button type="button" data-key="${key}" onclick="openNewsGame(this.dataset.key)" class="sheet-btn sheet-btn-main">Ver jugadas</button>` : '',
         e.button ? sheetButton(e.button[0], `switchMainView('${e.button[1]}')`, true) : '',
+        social.uid && e.owner === social.uid ? `<button type="button" onclick="toggleCommentsClosed()" class="sheet-btn menu-glass">${article.closed ? 'Abrir comentarios' : 'Cerrar comentarios'}</button>` : '',
         social.uid && e.owner === social.uid ? `<button type="button" data-id="${escapeHtml(e.id)}" onclick="deleteNews(this.dataset.id)" class="sheet-btn menu-glass menu-glass-rose">Borrar publicación</button>` : '',
         e.remote && canPublishOfficial() ? `<button type="button" data-id="${escapeHtml(e.id)}" onclick="deleteAnnouncement(this.dataset.id)" class="sheet-btn menu-glass menu-glass-rose">Borrar noticia</button>` : ''
       ].join('');
@@ -16832,6 +17098,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const a = article, u = myCloud(), me = getActiveUser();
       if (!a || !u || a.sending) return;
       if (!isAdult(me) || needsGate(me)) { showToast('Comentar es solo para mayores de 18 años.', 'warning'); return; }
+      if (commentsClosed()) { showToast('Los comentarios están cerrados.', 'info'); return; }
       const text = a.draft.trim().slice(0, COMMENT_MAX);
       if (!text) { showToast('Escribe tu comentario.', 'warning'); return; }
       const wait = Math.ceil((COMMENT_WAIT - (Date.now() - lastCommentAt)) / 1000);
@@ -17397,7 +17664,33 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     };
     function hideBoot() { const el = document.getElementById('sahe-boot'); if (!el || el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 1000); }
     setTimeout(hideBoot, 9000);
-  </script>
+  
+    /* ===== v4.11.20 · Barra inferior: mantén presionado, desliza y suelta ===== */
+    (function () {
+      const nav = document.getElementById('bottom-nav'); if (!nav) return;
+      let timer = null, sliding = false, over = null, suppress = false;
+      const btns = () => [...nav.querySelectorAll('button[data-view]')];
+      const pick = x => btns().find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x < r.right; }) || null;
+      const mark = b => { btns().forEach(x => x.classList.toggle('nav-aim', x === b)); over = b; };
+      nav.addEventListener('pointerdown', e => {
+        const b = e.target.closest('button[data-view]'); if (!b) return;
+        clearTimeout(timer); sliding = false;
+        timer = setTimeout(() => { sliding = true; mark(b); if (navigator.vibrate) { try { navigator.vibrate(10); } catch (x) { } } }, 350);
+      });
+      nav.addEventListener('pointermove', e => { if (sliding) mark(pick(e.clientX)); });
+      const end = cancel => {
+        clearTimeout(timer);
+        if (!sliding) return;
+        const target = cancel ? null : over; sliding = false; mark(null);
+        if (target) target.click();
+        suppress = true; setTimeout(() => { suppress = false; }, 400);
+      };
+      nav.addEventListener('pointerup', () => end(false));
+      nav.addEventListener('pointercancel', () => end(true));
+      nav.addEventListener('contextmenu', e => e.preventDefault());
+      nav.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
+    })();
+</script>
 <div id="sahe-loader" aria-hidden="true"><span class="q">&#9819;</span><span class="k">&#9818;</span></div>
 </body>
 </html>
