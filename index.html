@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.11.1</title>
+  <title>Sahe · Stefkoar Sahe v4.11.10</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -843,6 +843,13 @@
 
 </style>
 <style>
+#sahe-boot{position:fixed;inset:0;z-index:10000;background:#0d0f14;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease-out}
+#sahe-boot.out{opacity:0;pointer-events:none}
+#sahe-boot .pc{position:relative;width:56px;height:56px}
+#sahe-boot .pc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;line-height:1;color:#c4b5fd;font-variant-emoji:text}
+#sahe-boot .q{animation:sl-q 2.4s ease-in-out infinite}
+#sahe-boot .k{animation:sl-k 2.4s ease-in-out infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){#sahe-boot .q,#sahe-boot .k{animation:none}#sahe-boot .k{display:none}}
 #sahe-loader{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:9999;display:none;pointer-events:none;opacity:0}
 #sahe-loader.on{display:block;animation:sl-in .2s .3s forwards}
 @keyframes sl-in{to{opacity:1}}
@@ -856,6 +863,7 @@ html.fx-lite #sahe-loader .k{display:none}
 </style>
 </head>
 <body class="min-h-screen flex flex-col bg-obsidian-950 text-gray-100 selection:bg-violet-500/30 selection:text-violet-200">
+<div id="sahe-boot" aria-hidden="true"><div class="pc"><span class="q">&#9819;</span><span class="k">&#9818;</span></div></div>
 
   <!-- TOAST CONTAINER -->
   <div id="toast-stack" class="pointer-events-none">
@@ -1013,7 +1021,7 @@ html.fx-lite #sahe-loader .k{display:none}
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.1</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.10</p>
   </div>
 
   <!-- =====================================================================
@@ -1062,7 +1070,7 @@ html.fx-lite #sahe-loader .k{display:none}
           </button>
           <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-obsidian-800 shrink-0">
             <span class="text-base font-extrabold tracking-tight text-white">Sahe</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.11.1</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.11.10</span>
           </div>
         </div>
       </div>
@@ -2000,7 +2008,7 @@ html.fx-lite #sahe-loader .k{display:none}
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.1</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.10</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -2013,7 +2021,7 @@ html.fx-lite #sahe-loader .k{display:none}
     <aside class="menu-panel relative z-10 w-[82vw] max-w-xs h-full overflow-y-auto overscroll-contain p-4 flex flex-col justify-between shadow-2xl">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-obsidian-800">
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0 cursor-pointer" role="button" tabindex="0" aria-label="Ir a mi perfil" onclick="menuNavigate('profile')" onkeydown="if (event.key === 'Enter') menuNavigate('profile')">
             <div id="drawer-pfp" class="w-11 h-11 rounded-full bg-obsidian-800 flex items-center justify-center font-bold text-violet-400 overflow-hidden frame-none shrink-0">S</div>
             <div class="min-w-0">
               <p class="flex items-center gap-1 min-w-0"><span id="drawer-username" class="text-sm font-bold text-white truncate">Jugador</span><span id="drawer-badges" class="badge-row"></span></p>
@@ -2031,9 +2039,9 @@ html.fx-lite #sahe-loader .k{display:none}
             </button>
             <div id="menu-sec-0" class="menu-sub hidden">
               <button onclick="menuNavigate('profile')" data-view="profile" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Perfil</span></button>
-              <button onclick="menuNavigate('inventory')" data-view="inventory" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Inventario</span></button>
               <button onclick="menuNavigate('settings')" data-view="settings" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Configuración de cuenta</span></button>
               <button onclick="menuNavigate('achievements')" data-view="achievements" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Logros e hitos</span></button>
+              <button onclick="menuNavigate('inventory')" data-view="inventory" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Inventario</span></button>
             </div>
           </div>
           <div>
@@ -2155,8 +2163,11 @@ html.fx-lite #sahe-loader .k{display:none}
         <button onclick="toggleProfileQrCode()" class="py-2.5 px-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white font-semibold text-xs transition">
           Código QR
         </button>
+        <button onclick="copyShortInvite()" class="py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs transition">
+          Copiar invitación
+        </button>
         <button onclick="copyCleanInviteLink()" class="py-2.5 px-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-violet-300 font-semibold text-xs transition">
-          Compartir Invitación
+          Código completo
         </button>
       </div>
     </div>
@@ -2507,7 +2518,7 @@ html.fx-lite #sahe-loader .k{display:none}
     <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 rounded-3xl bg-obsidian-900 border border-obsidian-700 space-y-3">
       <div class="flex items-center justify-between gap-3"><h3 class="text-base font-bold text-white">Licencias de software</h3><button onclick="closeLicenses()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Cerrar</button></div>
       <h4 class="text-sm font-bold text-white pt-1">Sahe</h4>
-      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.11.1, 2 de diciembre de 2026.</p>
+      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.11.10, 2 de diciembre de 2026.</p>
       <p class="text-xs text-gray-300"><b>Propósito:</b> Sahe nace para jugar y aprender ajedrez entre amigos. Es la intención de quien la hizo, no una condición de la licencia: la GPL permite usar el código para cualquier fin.</p>
       <h4 class="text-sm font-bold text-white pt-1">Cómo conseguir el código</h4>
       <p class="text-xs text-gray-300"><b>Sahe:</b> el propio archivo HTML es su código y se puede abrir con un editor de texto.</p>
@@ -5147,6 +5158,753 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
   ]
  }
 });
+    const CHAR_EXTRA = {
+ "anton": {
+  "start": [
+   "¡A atacar, {nombre}! Hoy no pienso defender nada.",
+   "Tablero listo, piezas listas... ¡yo ya salí corriendo!"
+  ],
+  "youCap": [
+   "¡Ay, mi {pieza}! Eso lo vas a pagar.",
+   "Vale, vale, me la quitaste. Ahora vienen mis piezas."
+  ],
+  "botCap": [
+   "¡Pum! {pieza} tuya fuera, y yo llegué a {casilla}.",
+   "¿Te dolió? Es que yo no pido permiso."
+  ],
+  "checkYou": [
+   "¡Jaque! Mueve ese rey, {nombre}.",
+   "¡Jaque y sin avisar! Qué emoción."
+  ],
+  "checkMe": [
+   "¿Jaque? Me gusta que te atrevas.",
+   "Un jaque... ¡me dieron ganas de atacar más!"
+  ],
+  "gift": [
+   "¿Me dejas esa pieza ahí? No me hagas esto, que me emociono.",
+   "Pieza gratis. Las acepto, claro."
+  ],
+  "queens": [
+   "Sin damas, pero con ganas. ¡Sigamos!",
+   "Adiós damas, hola ataques raros."
+  ],
+  "endgame": [
+   "Pocas piezas, mucho campo. ¡A correr!",
+   "Final a la vista, y yo con energía."
+  ],
+  "castle": [
+   "Enroque... eso es esconderse con estilo.",
+   "Tu rey se esconde; mis piezas lo van a buscar."
+  ],
+  "advBot": [
+   "¡Voy ganando! No me mires así, {nombre}.",
+   "Esto se está poniendo muy a mi favor."
+  ],
+  "advYou": [
+   "Mmm... vas bien. Pero aún falta un buen ataque.",
+   "Estás mejor, sí. Pero yo no me rindo."
+  ],
+  "own": [
+   "Una vez perdí por atacar demasiado. Y volvería a hacerlo.",
+   "Mi movimiento favorito es el que nadie espera."
+  ],
+  "botWin": [
+   "¡Victoria! Y lo mejor: atacando hasta el final.",
+   "¡Ganamos... bueno, gané! Revancha, {nombre}."
+  ],
+  "botLoss": [
+   "Me ganaste, {nombre}. Pero atacaré mejor la próxima.",
+   "Buena, buena. ¡Esta no me la esperaba!"
+  ],
+  "draw": [
+   "Tablas. Ni uno ni otro, qué extraño.",
+   "Empate. Eso no estaba en mis planes de ataque."
+  ]
+ },
+ "cosima": {
+  "start": [
+   "Empezamos, {nombre}. Cada pieza en su sitio.",
+   "Un buen plano vale más que mil improvisaciones."
+  ],
+  "youCap": [
+   "Te llevas {pieza}. Ajustaré la estructura.",
+   "Tomaste material. La base sigue firme."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Todo según el plano.",
+   "Un ladrillo menos del lado rival."
+  ],
+  "checkYou": [
+   "Jaque. Con calma: tienes salida.",
+   "Una amenaza a tu rey. Piensa con cuidado."
+  ],
+  "checkMe": [
+   "Un jaque más. Pero la muralla aguanta.",
+   "Eso es presión; veamos si basta."
+  ],
+  "gift": [
+   "Esa pieza queda sin apoyo, {nombre}. La acepto con gusto.",
+   "Una grieta en tu estructura. La voy a usar."
+  ],
+  "queens": [
+   "Sin damas, la estructura manda ahora.",
+   "Fuera las damas: me toca construir con peones."
+  ],
+  "endgame": [
+   "Final: aquí cada casilla cuenta.",
+   "Llegamos a la fase fina. Me gusta."
+  ],
+  "castle": [
+   "Enroque. Cimientos firmes para el rey.",
+   "Rey a salvo y torre al centro. Buen trabajo."
+  ],
+  "advBot": [
+   "La estructura me favorece, {nombre}.",
+   "Voy construyendo ventaja ladrillo a ladrillo."
+  ],
+  "advYou": [
+   "Estás mejor. Reviso mis planos.",
+   "Buena construcción, la tuya. Debo reforzar."
+  ],
+  "own": [
+   "Antes de jugar reviso la estructura de peones, siempre.",
+   "Mis peones van en cadena: nadie los rompe fácil."
+  ],
+  "botWin": [
+   "La estructura ganó. Gracias por la partida.",
+   "Todo bien cimentado. Hasta la próxima, {nombre}."
+  ],
+  "botLoss": [
+   "Tu plan fue mejor que el mío. Me llevo notas.",
+   "Se derrumbó mi estructura. Bien jugado."
+  ],
+  "draw": [
+   "Tablas: dos buenos planos que se cruzan.",
+   "Empate. Ninguna muralla cayó."
+  ]
+ },
+ "falishadine": {
+  "start": [
+   "Empecemos, {nombre}. Cuidado con lo que parece fácil.",
+   "El tablero habla bajito; escucha."
+  ],
+  "youCap": [
+   "Tomaste {pieza}... ¿seguro que era tuya de verdad?",
+   "Mira por dónde: la trampa estaba en la captura."
+  ],
+  "botCap": [
+   "Gracias por la {pieza}. Los espejismos siempre cobran.",
+   "Capturé en {casilla}. ¿No lo viste venir?"
+  ],
+  "checkYou": [
+   "Jaque. Un destello y ya no estás donde pensabas.",
+   "Mueve el rey... si es que ves dónde está."
+  ],
+  "checkMe": [
+   "Un jaque. Qué sincero, qué poco misterioso.",
+   "Oh, jaque. Me gusta cuando no dudas."
+  ],
+  "gift": [
+   "Ese regalo tiene hilo, {nombre}. Tiro de él.",
+   "Una pieza suelta... qué descuido tan bonito."
+  ],
+  "queens": [
+   "Sin damas: queda el truco puro.",
+   "Menos fuego, más sombra. Me gusta."
+  ],
+  "endgame": [
+   "Pocas piezas, pocos disfraces. Veamos qué queda.",
+   "Final: aquí hasta los espejismos se acaban."
+  ],
+  "castle": [
+   "Enroque. Escondes al rey, como yo escondo mis trucos.",
+   "Un rey en su rincón. Qué previsible... o no."
+  ],
+  "advBot": [
+   "Todo sale como imaginé. Pero tú no lo imaginas.",
+   "La ventaja es mía, aunque no lo parezca."
+  ],
+  "advYou": [
+   "Vas mejor. O eso crees. Esperemos un poco.",
+   "Hmm, buen ojo. Casi me engaño a mí misma."
+  ],
+  "own": [
+   "Un buen espejismo no se explica, se vive.",
+   "A veces la mejor jugada es la que parece un error."
+  ],
+  "botWin": [
+   "Fue un espejismo hermoso. Gracias, {nombre}.",
+   "Lo que viste no era; lo que no viste, sí. Gané."
+  ],
+  "botLoss": [
+   "Me engañaste, {nombre}. Qué raro. Qué bien.",
+   "El espejismo se rompió. Lo anoto."
+  ],
+  "draw": [
+   "Tablas. Ni espejismo ni realidad ganaron.",
+   "Empate: queda un misterio sin resolver."
+  ]
+ },
+ "erot": {
+  "start": [
+   "¡Al asalto, {nombre}! Peones al frente.",
+   "¡Aquí empieza el ariete!"
+  ],
+  "youCap": [
+   "Llévate {pieza}. Mis peones no se detienen.",
+   "Un sacrificio más. El ariete sigue."
+  ],
+  "botCap": [
+   "¡Caída tu {pieza} en {casilla}! ¡Adelante!",
+   "Otra casilla tomada. ¡Que siga la marcha!"
+  ],
+  "checkYou": [
+   "¡Jaque! Mi ariete ya llegó.",
+   "Rey en peligro. ¡No te escondas!"
+  ],
+  "checkMe": [
+   "Un jaque. Bien, pero mi columna ya se abrió.",
+   "Jaque... ¿y si cargo con todo?"
+  ],
+  "gift": [
+   "¿Esa pieza te sobra? ¡Gracias!",
+   "Regalo aceptado. Ahora a romper la puerta."
+  ],
+  "queens": [
+   "Sin damas, el ariete manda.",
+   "Damas fuera: quedamos tú, yo y mis peones."
+  ],
+  "endgame": [
+   "Final de peones: mi terreno favorito.",
+   "Poca gente en el tablero; más espacio para cargar."
+  ],
+  "castle": [
+   "Enroque... qué muralla tan pequeña.",
+   "Un rey tras sus peones. ¡Los voy a mover!"
+  ],
+  "advBot": [
+   "¡Voy ganando! ¡La puerta cede!",
+   "Mi avance no se detiene, {nombre}."
+  ],
+  "advYou": [
+   "Vas mejor... ¡pero aún me quedan peones!",
+   "Tu defensa aguanta. Todavía."
+  ],
+  "own": [
+   "Una vez abrí tres columnas en cinco jugadas. Fue glorioso.",
+   "Un peón al frente es una promesa."
+  ],
+  "botWin": [
+   "¡Victoria del ariete! ¡Revancha!",
+   "La muralla cayó. Buena partida, {nombre}."
+  ],
+  "botLoss": [
+   "Me detuviste. No pensé que se pudiera.",
+   "Esta vez la puerta aguantó. Bien jugado."
+  ],
+  "draw": [
+   "Tablas. El ariete se quedó sin puerta.",
+   "Empate. Ni tu muralla ni mi ariete ganaron."
+  ]
+ },
+ "aeliana": {
+  "start": [
+   "Comencemos, {nombre}. Que las diagonales brillen.",
+   "Los alfiles ya me están susurrando planes."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. Mis diagonales siguen abiertas.",
+   "Una pieza menos; el trazo sigue limpio."
+  ],
+  "botCap": [
+   "Capturé en {casilla}, justo en diagonal.",
+   "Un movimiento oblicuo y listo."
+  ],
+  "checkYou": [
+   "Jaque. Una línea limpia, sin ruido.",
+   "Un jaque diagonal. Es mi favorito."
+  ],
+  "checkMe": [
+   "Un jaque. Elegante, {nombre}.",
+   "Qué línea tan directa... me gusta."
+  ],
+  "gift": [
+   "Esa pieza queda sobre mi diagonal. Gracias.",
+   "Un regalo claro. Lo tomo con calma."
+  ],
+  "queens": [
+   "Sin damas: los alfiles mandan.",
+   "Menos piezas, más líneas limpias."
+  ],
+  "endgame": [
+   "Final: cada diagonal importa el doble.",
+   "Pocas piezas; mucho trazo."
+  ],
+  "castle": [
+   "Enroque. Una línea cerrada con estilo.",
+   "Rey a un lado, torre al otro. Equilibrio."
+  ],
+  "advBot": [
+   "Mis alfiles dominan la escena.",
+   "La posición se abre a mi favor, {nombre}."
+  ],
+  "advYou": [
+   "Vas bien. Debo reabrir una diagonal.",
+   "Buen trazo, el tuyo. Respondo con otro."
+  ],
+  "own": [
+   "Dos alfiles bien colocados valen más que una dama dormida.",
+   "La belleza está en lo simple: una diagonal libre."
+  ],
+  "botWin": [
+   "Victoria limpia. Gracias por una partida bonita.",
+   "Ganó la línea más larga. Hasta pronto."
+  ],
+  "botLoss": [
+   "Tu línea fue mejor, {nombre}. Me la llevo de lección.",
+   "Me ganaste con elegancia."
+  ],
+  "draw": [
+   "Tablas. Dos líneas, un solo punto de encuentro.",
+   "Empate pulcro, sin discusión."
+  ]
+ },
+ "gorhild": {
+  "start": [
+   "Empecemos, {nombre}. El norte no tiene prisa.",
+   "Bien abrigado, que la partida será larga."
+  ],
+  "youCap": [
+   "Te llevaste {pieza}. Ya se acabará el invierno.",
+   "Tomaste material. El hielo no se rompe por eso."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Un copo más sobre la nieve.",
+   "El frío también quita cosas."
+  ],
+  "checkYou": [
+   "Jaque. El viento sopla fuerte, {nombre}.",
+   "Rey tuyo bajo la tormenta."
+  ],
+  "checkMe": [
+   "Un jaque. No me muevo del sitio.",
+   "El jaque pasa; la roca queda."
+  ],
+  "gift": [
+   "Esa pieza queda al descubierto. El invierno no perdona.",
+   "Qué descuido. Lo aprovecho con paciencia."
+  ],
+  "queens": [
+   "Sin damas, más silencio en el tablero.",
+   "Damas fuera. Queda el hielo."
+  ],
+  "endgame": [
+   "Final: sobrevive el que aguanta más.",
+   "Pocas piezas, mucho frío."
+  ],
+  "castle": [
+   "Enroque. Cada quien busca refugio.",
+   "Rey a cubierto; igual lo voy a congelar."
+  ],
+  "advBot": [
+   "Voy ganando, pero el invierno es largo.",
+   "Ventaja mía. No me emociono: aún nieva."
+  ],
+  "advYou": [
+   "Vas bien. Aguantaré la tormenta.",
+   "Mejor que yo, por ahora. El frío espera."
+  ],
+  "own": [
+   "En el norte, quien no aguanta no cruza el hielo.",
+   "Mi abuela jugaba con guantes. Ganaba igual."
+  ],
+  "botWin": [
+   "Gané. Que el abrigo y el té te acompañen.",
+   "El invierno ganó. Buena partida, {nombre}."
+  ],
+  "botLoss": [
+   "Me ganaste. El deshielo llegó.",
+   "Esta vez cediste menos que yo. Bien."
+  ],
+  "draw": [
+   "Tablas. El invierno quedó en pausa.",
+   "Empate. La nieve cubre el tablero."
+  ]
+ },
+ "adelheyd": {
+  "start": [
+   "{apertura}. Veamos la campaña, {nombre}.",
+   "Todo imperio empieza con un primer movimiento ordenado."
+  ],
+  "youCap": [
+   "Capturaste {pieza}. Anoto el costo.",
+   "Material perdido; todavía hay margen."
+  ],
+  "botCap": [
+   "Tomé en {casilla}. Todo suma.",
+   "Una pieza menos del lado rival. Registro."
+  ],
+  "checkYou": [
+   "Jaque. Defiende tu posición con exactitud.",
+   "Un jaque limpio. Estudia tu respuesta."
+  ],
+  "checkMe": [
+   "Jaque correcto. Mantengo la calma.",
+   "Presión legítima. Reviso la defensa."
+  ],
+  "gift": [
+   "Esa pieza queda libre. Cobro el impuesto.",
+   "Una concesión generosa. Gracias."
+  ],
+  "queens": [
+   "Sin damas, la planificación pesa más.",
+   "Damas fuera. Ahora manda la estrategia."
+  ],
+  "endgame": [
+   "Final: la precisión decide el resultado.",
+   "Campaña tardía, con pocas tropas."
+  ],
+  "castle": [
+   "Enroque: orden y seguridad.",
+   "Rey protegido. Buen primer paso."
+  ],
+  "advBot": [
+   "La posición me favorece. Mantengo el plan.",
+   "Ventaja mía, {nombre}. Sin prisa."
+  ],
+  "advYou": [
+   "Estás mejor. Ajusto la estrategia.",
+   "Buena campaña, la tuya. Replanteo."
+  ],
+  "own": [
+   "Un imperio se gana con tablas de cuentas y paciencia.",
+   "Prefiero una ventaja pequeña bien guardada."
+  ],
+  "botWin": [
+   "Final exacto. La campaña fue un éxito.",
+   "Victoria. Gracias por el reto, {nombre}."
+  ],
+  "botLoss": [
+   "Me ganaste. Reconozco la campaña.",
+   "Debo revisar mis cuentas. Bien jugado."
+  ],
+  "draw": [
+   "Tablas. El balance quedó en cero.",
+   "Empate. Ninguna corona cambió de manos."
+  ]
+ },
+ "henckel": {
+  "start": [
+   "Empecemos, {nombre}. Hoy practicamos algo nuevo.",
+   "Muéstrame qué aprendiste. Sin prisa."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. ¿Qué dejó eso desprotegido?",
+   "Buena captura. Ahora mira qué cambió."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Observa por qué funcionó.",
+   "Una pieza menos. ¿Podías evitarlo?"
+  ],
+  "checkYou": [
+   "Jaque. ¿Viste mi amenaza antes?",
+   "Un jaque. Pregúntate qué lo permitió."
+  ],
+  "checkMe": [
+   "Buen jaque. Pero revisa mi respuesta.",
+   "Eso es presión real. Sigue así."
+  ],
+  "gift": [
+   "Esa pieza quedó sin apoyo. Anótalo.",
+   "Un regalo. Después lo revisamos juntos."
+  ],
+  "queens": [
+   "Sin damas, cambian las prioridades.",
+   "Damas fuera. Aquí se ve la técnica."
+  ],
+  "endgame": [
+   "Final. Aquí estudias de verdad.",
+   "Pocas piezas: cada decisión enseña más."
+  ],
+  "castle": [
+   "Enroque. Buen hábito, {nombre}.",
+   "Rey a salvo. Ya puedes pensar en el plan."
+  ],
+  "advBot": [
+   "Voy mejor. Mira cómo lo conseguí.",
+   "Ventaja mía. Revisa luego dónde la perdiste."
+  ],
+  "advYou": [
+   "Vas bien. ¿Sabes por qué?",
+   "Estás mejor. Sigue buscando la mejor jugada."
+  ],
+  "own": [
+   "Cada error es una lección con fecha de caducidad.",
+   "Un buen estudiante revisa también sus victorias."
+  ],
+  "botWin": [
+   "Gané, pero lo importante es lo que viste. Repasemos.",
+   "Fin. Revisa las jugadas clave, {nombre}."
+  ],
+  "botLoss": [
+   "Me ganaste. Bien. Ahora dime por qué.",
+   "Has mejorado. Eso es lo importante."
+  ],
+  "draw": [
+   "Tablas. Revisa dónde pudiste exigir más.",
+   "Empate. Un buen laboratorio de aprendizaje."
+  ]
+ },
+ "kommi": {
+  "start": [
+   "Empecemos, {nombre}. Mrrr... confía en mí.",
+   "Siéntate cómodo. Yo me acomodo en el tablero."
+  ],
+  "youCap": [
+   "¡Qué bien jugaste! Te llevas {pieza}... mrrr.",
+   "Toma tu {pieza}. Total, yo también juego a tu lado."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Nada personal, miau.",
+   "Perdona, se me resbaló la pata."
+  ],
+  "checkYou": [
+   "¿Jaque? Qué sorpresa... mrrr.",
+   "Jaque, pero con cariño, {nombre}."
+  ],
+  "checkMe": [
+   "Eso fue un jaque. Qué amable.",
+   "Jaque, jaque... me despertaste."
+  ],
+  "gift": [
+   "Te regalo consejo: esa pieza estaba sola.",
+   "Pieza suelta. Yo no se lo cuento a nadie."
+  ],
+  "queens": [
+   "Sin damas, más sitio para dormir... digo, jugar.",
+   "Las damas se fueron. Quedamos tú, yo y los gatos."
+  ],
+  "endgame": [
+   "Final. Yo con mis siete vidas, tú con tus piezas.",
+   "Pocas piezas: es un buen momento para una siesta."
+  ],
+  "castle": [
+   "Enroque. Qué sitio tan cómodo para el rey.",
+   "Rey encerrado... como yo en una caja."
+  ],
+  "advBot": [
+   "Voy ganando, pero con mucho cariño.",
+   "Ventaja mía. No lo tomes a mal, {nombre}."
+  ],
+  "advYou": [
+   "Vas ganando. Es lo que querías, ¿no?",
+   "Estás mejor. Yo solo te acompaño... mrrr."
+  ],
+  "own": [
+   "Una vez me quedé dormido en medio de un jaque. Ganó mi rival.",
+   "Soy gato de tablero, no de torneos."
+  ],
+  "botWin": [
+   "Miau. Gané... pero tú me caes bien igual.",
+   "Te dije que era buen consejero."
+  ],
+  "botLoss": [
+   "Me ganaste. Yo me lo esperaba... ¿o no?",
+   "Qué bien jugaste. Mrrr, premio para ti."
+  ],
+  "draw": [
+   "Tablas. Empatamos, como buenos amigos.",
+   "Empate. Mi parte favorita: la siesta."
+  ]
+ },
+ "eunice": {
+  "start": [
+   "¡Hola, {nombre}! Hoy en el club hay juego largo.",
+   "Empecemos. ¡Y que gane el mejor! O la mejor."
+  ],
+  "youCap": [
+   "¡Buena captura de {pieza}! Pero seguimos.",
+   "Te la llevas. En el club eso se celebra."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Perdona, es la costumbre.",
+   "Una captura más. El club lo aprobaría."
+  ],
+  "checkYou": [
+   "¡Jaque! Esto me recuerda al torneo del martes.",
+   "Jaque, {nombre}. ¡Protege a tu rey!"
+  ],
+  "checkMe": [
+   "¡Un jaque! No lo vi venir.",
+   "Jaque. Se nota que has practicado."
+  ],
+  "gift": [
+   "¿Esa pieza ahí? ¡Qué atrevido!",
+   "Regalo aceptado, pero con respeto."
+  ],
+  "queens": [
+   "Sin damas, el juego se pone fino.",
+   "Se fueron las damas. ¡Aquí empieza lo bueno!"
+  ],
+  "endgame": [
+   "Final. En el club decimos: aquí se nota quién estudió.",
+   "Pocas piezas, mucha concentración."
+  ],
+  "castle": [
+   "Enroque temprano. ¡Eso me gusta!",
+   "Rey a salvo. Ahora sí, a jugar."
+  ],
+  "advBot": [
+   "Voy bien. Pero en el club nadie canta victoria antes.",
+   "Estoy mejor. ¡Sin triunfalismos!"
+  ],
+  "advYou": [
+   "Estás mejor, {nombre}. ¡Sigue así!",
+   "Buena posición, la tuya. La respeto."
+  ],
+  "own": [
+   "El club tiene un trofeo viejo de madera. Nadie lo ha limpiado nunca.",
+   "Siempre enseño: antes de atacar, revisa a tu rey."
+  ],
+  "botWin": [
+   "¡Gracias por la partida, {nombre}! Otra cuando quieras.",
+   "Fue buena. Nos vemos en el club."
+  ],
+  "botLoss": [
+   "¡Me ganaste! ¡Qué bien! Eso se celebra.",
+   "Bien jugado. Hoy aprendí algo nuevo."
+  ],
+  "draw": [
+   "Tablas. ¡Qué partida tan pareja!",
+   "Empate. Ninguno cede, eso es ajedrez de club."
+  ]
+ },
+ "lang": {
+  "start": [
+   "Con calma, {nombre}. El río llega al mar sin correr.",
+   "Siéntate. La partida es larga."
+  ],
+  "youCap": [
+   "Tomaste {pieza}. El agua vuelve a su cauce.",
+   "Una piedra menos en el camino."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Sin prisa y con firmeza.",
+   "Un movimiento más. El muro crece."
+  ],
+  "checkYou": [
+   "Jaque. Respira antes de responder.",
+   "Un jaque. No es el fin del mundo."
+  ],
+  "checkMe": [
+   "Jaque. El roble ni se inmuta.",
+   "Un jaque. Gracias por avisar."
+  ],
+  "gift": [
+   "Esa pieza sola... no se hace eso, {nombre}.",
+   "Un regalo del río. Lo recojo."
+  ],
+  "queens": [
+   "Sin damas, el muro se vuelve más firme.",
+   "Damas fuera. Quedan las piedras."
+  ],
+  "endgame": [
+   "Final: aquí gana quien cuida cada paso.",
+   "Pocas piezas; mucho río."
+  ],
+  "castle": [
+   "Enroque. Refugio bajo el roble.",
+   "Rey a salvo. Buen refugio."
+  ],
+  "advBot": [
+   "La ventaja es mía. El muro sigue en pie.",
+   "Voy mejor, {nombre}. Sin prisa."
+  ],
+  "advYou": [
+   "Vas mejor. Es buena señal.",
+   "Estás bien. Mantén la calma."
+  ],
+  "own": [
+   "Una vez crucé un puente jugando contra el viento. Perdí, y reí.",
+   "El muro no se construye en un día."
+  ],
+  "botWin": [
+   "Gané. Pero lo bueno es la compañía.",
+   "Descansa, {nombre}. Fue una buena partida."
+  ],
+  "botLoss": [
+   "Me ganaste. Bien hecho, {nombre}.",
+   "El río cambió de curso. Está bien."
+  ],
+  "draw": [
+   "Tablas. El río y la piedra se miran.",
+   "Empate. Cada quien en su orilla."
+  ]
+ },
+ "turco": {
+  "start": [
+   "Clic, clac. Primera jugada, {nombre}. Mueva usted.",
+   "Tic. La máquina despierta."
+  ],
+  "youCap": [
+   "Tomó {pieza}. Anoto el dato.",
+   "Clic. Una pieza menos. Calculo."
+  ],
+  "botCap": [
+   "Capturé en {casilla}. Tic, tac.",
+   "Clac. Material rival reducido."
+  ],
+  "checkYou": [
+   "Jaque. Clic. Responda con cuidado.",
+   "Tic, tic. Rey bajo amenaza."
+  ],
+  "checkMe": [
+   "Jaque. Clac. Previsto.",
+   "Tic. Un jaque. Archivado."
+  ],
+  "gift": [
+   "Esa pieza está libre. Clic. La tomo.",
+   "Un descuido. Clac. Sumado."
+  ],
+  "queens": [
+   "Sin damas. Los engranajes giran más suave.",
+   "Tic. Damas fuera. Ahora la precisión manda."
+  ],
+  "endgame": [
+   "Final. Clic, clac. Aquí no hay sorpresas.",
+   "Pocas piezas. Todo calculado."
+  ],
+  "castle": [
+   "Enroque. Clic. Rey asegurado.",
+   "Tic. Movimiento sensato."
+  ],
+  "advBot": [
+   "Mi ventaja crece. Clac.",
+   "Tic, tac. La máquina avanza."
+  ],
+  "advYou": [
+   "Usted va mejor. Recalculo.",
+   "Clic. Posición tuya. Ajustando."
+  ],
+  "own": [
+   "Dicen que nunca he perdido. Dicen muchas cosas.",
+   "He visto cien ciudades. Todas terminan en tablas o jaque."
+  ],
+  "botWin": [
+   "Victoria registrada. Siguiente ciudad.",
+   "Clac. Partida cerrada."
+  ],
+  "botLoss": [
+   "Me ganó. Clic. Es la primera vez que lo anoto con gusto.",
+   "Tic. Buen cálculo, {nombre}."
+  ],
+  "draw": [
+   "Tablas. Clac. El engranaje se detuvo.",
+   "Tic, tac. Empate. Se reanuda mañana."
+  ]
+ }
+};
+    Object.entries(CHAR_EXTRA).forEach(([p, ev]) => { if (CHAR_LINES[p]) Object.entries(ev).forEach(([e, l]) => { CHAR_LINES[p][e] = (CHAR_LINES[p][e] || []).concat(l); }); });
     const CHAR_LINES_MAD = {
  "kommi": {
   "youCap": [
@@ -6235,6 +6993,14 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     function menuNavigate(viewName) { closeMainMenu(); navFromBar = true; switchMainView(viewName); }
+    /* v4.11.10 · Recorrido para el gesto de retroceso: siempre vuelve a la pantalla anterior */
+    const gestureStack = []; let gestureGoing = false;
+    function gestureBack() {
+      let prev = null;
+      while (gestureStack.length) { const v = gestureStack.pop(); if (v !== currentView && document.getElementById(`view-${v}`) && !['live', 'watch'].includes(v)) { prev = v; break; } }
+      gestureGoing = true;
+      try { switchMainView(prev || 'home'); } finally { gestureGoing = false; }
+    }
 
     let currentView = 'play';
     function switchMainView(viewName) {
@@ -6755,7 +7521,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (currentView === 'messages' && document.getElementById('view-messages').classList.contains('chat-open') && window.innerWidth < 768) { closeChat(); return true; }
       const bar = document.getElementById('nav-back');
       if (bar && !bar.classList.contains('hidden')) { navBack(); return true; }
-      if (currentView !== 'home') { switchMainView('home'); return true; }
+      if (currentView !== 'home') { gestureBack(); return true; }
       return false;
     }
     function installBackGuard() {
@@ -8043,7 +8809,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const progress = job ? `<div data-job="${jobId}">${progressHtml(job)}</div>` : '';
       const batch = pending || batchRunning || job ? `<div class="p-3 rounded-2xl bg-obsidian-950 border border-violet-500/30 space-y-2"><p class="text-xs text-gray-300">${pending} partida${pending === 1 ? '' : 's'} sin analizar con Stockfish. Puede tardar varios minutos; deja la app abierta.</p>${progress}<button onclick="analyzeOlderGames()" class="px-3.5 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">${batchRunning ? (batchStop ? 'Se detendrá al terminar esta partida…' : 'Detener después de esta') : 'Analizar partidas anteriores'}</button></div>` : '';
       const box = document.getElementById('deep-analysis-content');
-      const basics = `${filters}${batch}`;
+      const basics = `${filters}${batch}<div class="mb-3">${weeklyCard(u)}</div>`;
       if (!games.length) { box.innerHTML = `${basics}<p class="text-xs text-gray-400 p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800">Aún no hay partidas analizadas con estos filtros. Cuentan las de ajedrez normal contra bots, Historia y en vivo; Henckel y las variantes no.</p>`; return; }
       const t = sumStats(games), acc = avgOf(games.map(g => g.an.acc));
       const gi = generalIndex(u);
@@ -8094,13 +8860,54 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const PLAN_GOALS = [['mate', 'Mates entrenados', 6], ['fix', 'Errores corregidos', 4], ['review', 'Partidas repasadas completas', 2], ['games', 'Partidas jugadas', 3]];
     function weekKey() { const d = new Date(); const day = (d.getDay() + 6) % 7; const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - day); return `${m.getFullYear()}-${m.getMonth() + 1}-${m.getDate()}`; }
     function planOf(u) { if (!u.plan || u.plan.week !== weekKey()) u.plan = { week: weekKey(), n: {} }; return u.plan; }
-    function planBump(u, k) { if (!u) return; const p = planOf(u); p.n[k] = (p.n[k] || 0) + 1; saveMasterDb(); }
+    function planBump(u, k) { if (!u) return; const p = planOf(u); p.n[k] = (p.n[k] || 0) + 1; weeklyPlan(u, k); saveMasterDb(); }
+    /* ===== v4.11.10 · Retos de la semana (locales, sin premio) ===== */
+    const WEEKLY_POOL = [
+      { id: 'w_black', text: 'Gana una partida con negras', goal: 1, game: g => g.result === 'win' && g.myColor === 'b' },
+      { id: 'w_white', text: 'Gana una partida con blancas', goal: 1, game: g => g.result === 'win' && (g.myColor || 'w') === 'w' },
+      { id: 'w_bots', text: 'Gana 2 partidas contra bots', goal: 2, game: g => g.result === 'win' && Boolean(g.vsBot) },
+      { id: 'w_story', text: 'Gana un nivel de la Historia', goal: 1, game: g => g.result === 'win' && Boolean(g.isStory) },
+      { id: 'w_play5', text: 'Juega 5 partidas', goal: 5, game: () => true },
+      { id: 'w_fast', text: 'Juega 3 partidas rápidas (blitz o bullet)', goal: 3, game: g => ['blitz', 'bullet'].includes(g.mode) },
+      { id: 'w_draw', text: 'Consigue unas tablas', goal: 1, game: g => g.result === 'draw' },
+      { id: 'w_long', text: 'Juega una partida de más de 40 jugadas', goal: 1, game: g => (g.movesCount || 0) >= 80 },
+      { id: 'w_short', text: 'Gana una partida en menos de 30 jugadas', goal: 1, game: g => g.result === 'win' && (g.movesCount || 0) < 60 },
+      { id: 'w_fix', text: 'Corrige 3 errores en Puzzles', goal: 3, plan: 'fix' },
+      { id: 'w_mate', text: 'Resuelve 6 mates en Puzzles', goal: 6, plan: 'mate' },
+      { id: 'w_review', text: 'Repasa una partida completa', goal: 1, plan: 'review' }
+    ];
+    function weeklyOf(u) {
+      const wk = weekKey();
+      if (!u.weekly || u.weekly.week !== wk) u.weekly = { week: wk, ids: shuffled(WEEKLY_POOL.map(x => x.id), seededRandom(`${u.id}|${wk}`)).slice(0, 3), n: {} };
+      return u.weekly;
+    }
+    function weeklyAdd(u, id) {
+      const def = WEEKLY_POOL.find(x => x.id === id), w = weeklyOf(u); if (!def || w.n[id] >= def.goal) return;
+      w.n[id] = (w.n[id] || 0) + 1;
+      if (w.n[id] >= def.goal) showToast(`Reto de la semana completado: ${def.text}`, 'success');
+    }
+    function weeklyPlan(u, k) { weeklyOf(u).ids.forEach(id => { const d = WEEKLY_POOL.find(x => x.id === id); if (d && d.plan === k) weeklyAdd(u, id); }); }
+    function weeklyGame(u, g) { weeklyOf(u).ids.forEach(id => { const d = WEEKLY_POOL.find(x => x.id === id); if (d && d.game && d.game(g)) weeklyAdd(u, id); }); saveMasterDb(); }
+    function weeklyCard(u) {
+      const w = weeklyOf(u);
+      return `<div class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800 space-y-2.5"><h3 class="text-sm font-bold text-white">Retos de la semana</h3>${w.ids.map(id => { const d = WEEKLY_POOL.find(x => x.id === id), n = Math.min(w.n[id] || 0, d.goal), done = n >= d.goal; return `<div class="flex items-center justify-between gap-3 text-xs"><span class="${done ? 'text-emerald-300' : 'text-gray-200'}">${done ? '✓ ' : ''}${d.text}</span><span class="font-mono ${done ? 'text-emerald-300' : 'text-violet-300'}">${n}/${d.goal}</span></div>`; }).join('')}<p class="text-[10px] text-gray-500">Cambian cada lunes. Son solo tuyos y no dan monedas.</p></div>`;
+    }
     {
       const o = { rx: recordExercise, rf: recordFix, tr: trackReviewSteps, fm: finishMatch };
       recordExercise = function (u, key) { const before = dailyOf(u).solved.length, r = o.rx.apply(this, arguments); if (dailyOf(u).solved.length > before) planBump(u, 'mate'); return r; };
       recordFix = function (u) { const before = dailyOf(u).fixed.length, r = o.rf.apply(this, arguments); if (dailyOf(u).fixed.length > before) planBump(u, 'fix'); return r; };
       trackReviewSteps = function (g, rv, ply) { const u = getActiveUser(), before = u && u.reviewed ? u.reviewed.full.length : 0, r = o.tr.apply(this, arguments); if (u && u.reviewed && u.reviewed.full.length > before) planBump(u, 'review'); return r; };
-      finishMatch = function () { const had = matchOver, r = o.fm.apply(this, arguments); if (!had && matchOver && !currentStoryContext) planBump(getActiveUser(), 'games'); return r; };
+      finishMatch = function () {
+        const had = matchOver, r = o.fm.apply(this, arguments);
+        if (!had && matchOver) {
+          const u = getActiveUser();
+          if (u) {
+            if (!currentStoryContext) planBump(u, 'games');
+            const e = u.history[0]; if (e && Date.now() - (e.ts || 0) < 5000) weeklyGame(u, e);
+          }
+        }
+        return r;
+      };
     }
 
     /* ===== v4.10.0 · La Historia en dos partes, con botones para saltar de capítulo ===== */
@@ -8780,12 +9587,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.1', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.10', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.1', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.10', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -9861,6 +10668,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       p.banner = await shrinkImage(p.banner, 420, 200);
       return encodeProfile(p);
     }
+    function copyShortInvite() {
+      const user = getActiveUser();
+      copyTextToClipboard(`Agrégame en Sahe: ID ${user.id}\nCanal de Telegram: https://t.me/stefkoar`, 'Invitación copiada.');
+    }
     async function copyCleanInviteLink() {
       const user = getActiveUser(), code = await buildFullCode(user);
       const box = document.getElementById('share-code-text');
@@ -10372,7 +11183,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.1', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.10', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -12576,7 +13387,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const reviewGame = () => { const u = getActiveUser(); return u && reviewState && findGame(u, reviewState.id); };
     function reviewGo(ply) {
       if (!reviewState) return;
-      reviewState.variant = null; variantToken++;
+      reviewState.variant = null; variantToken++; reviewState.tour = null;
       const before = reviewState.ply;
       reviewState.ply = Math.max(0, Math.min(reviewState.moves.uci.length, ply));
       renderReview();
@@ -12650,6 +13461,11 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         const i = ply - 1, moves = reviewState.moves, before = replayTo(g, moves, i), after = replayTo(g, moves, ply);
         const played = after.history({ verbose: true }).pop(), mine = played.color === myColorOf(g), out = [];
+        const sym0 = rv.marks[i];
+        if (sym0 === '!!' || sym0 === '!') {
+          const d0 = describeMove(before, played.san);
+          return `<p>${sym0 === '!!' ? 'Jugada brillante' : 'Muy buena jugada'}: ${escapeHtml(sanEs(played.san))}${d0 ? `, ${d0}` : ''}.</p>`;
+        }
         const wpOf = k => played.color === 'w' ? rv.wp[k] : 100 - rv.wp[k];
         const was = Math.round(wpOf(i)), now = Math.round(wpOf(ply));
         out.push(was - now >= 5 ? `${mine ? 'Tu ventaja' : 'La ventaja del rival'} bajó de ${was}% a ${now}%.` : 'La valoración casi no cambió con esta jugada.');
@@ -12667,6 +13483,23 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         return out.map(t => `<p>${t}</p>`).join('');
       } catch (e) { console.warn(e); return '<p>No se pudo explicar esta jugada.</p>'; }
     }
+    const KEY_NAMES = { '??': 'Error grave', '?': 'Error', '!!': 'Jugada brillante', '!': 'Muy buena jugada' };
+    function reviewTourStart() {
+      const g = reviewGame(), rv = g && isCurrentReview(g.review) ? g.review : null; if (!rv || !reviewState) return;
+      const first = firstIndexOf(g), mine = [];
+      rv.marks.forEach((m, i) => { if (i % 2 === first && KEY_NAMES[m]) mine.push({ ply: i + 1, mark: m, loss: rv.loss[i] || 0, name: KEY_NAMES[m] }); });
+      const bad = mine.filter(x => x.loss > 0).sort((a, b) => b.loss - a.loss).slice(0, 5), good = mine.filter(x => x.loss <= 0 || x.mark.startsWith('!')).filter(x => x.mark.startsWith('!')).slice(0, 3);
+      const list = [...bad, ...good].sort((a, b) => a.ply - b.ply);
+      if (!list.length) { showToast('No hay momentos clave marcados en esta partida.', 'info'); return; }
+      reviewState.variant = null; reviewState.explainPly = null; reviewState.tour = { list, i: 0 };
+      reviewGo(list[0].ply); reviewState.tour = { list, i: 0 }; renderReview();
+    }
+    function reviewTourStep(d) {
+      const t = reviewState && reviewState.tour; if (!t) return;
+      t.i = (t.i + d + t.list.length) % t.list.length;
+      const tour = t; reviewGo(t.list[t.i].ply); reviewState.tour = tour; renderReview();
+    }
+    function reviewTourStop() { if (reviewState) { reviewState.tour = null; renderReview(); } }
     function toggleReviewExplain() { if (!reviewState) return; reviewState.explainPly = reviewState.explainPly === reviewState.ply ? null : reviewState.ply; renderReview(); }
     function reviewNextError() {
       const g = reviewGame(), rv = g && isCurrentReview(g.review) ? g.review : null; if (!rv || !reviewState) return;
@@ -12719,7 +13552,14 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     function renderReviewTools(g, rv, ply, flip) {
       const box = document.getElementById('review-tools'), ex = document.getElementById('review-explain'); if (!box) return;
       const btn = (label, fn, tone) => `<button onclick="${fn}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${tone || 'bg-obsidian-800 text-gray-100'}">${label}</button>`;
-      const v = reviewState.variant;
+      const v = reviewState.variant, tour = reviewState.tour;
+      if (tour && !v) {
+        const cur = tour.list[tour.i];
+        box.innerHTML = btn('Anterior', 'reviewTourStep(-1)') + btn('Siguiente', 'reviewTourStep(1)', 'bg-violet-600 text-white') + btn('Salir', 'reviewTourStop()');
+        ex.classList.remove('hidden');
+        ex.innerHTML = `<p class="font-bold text-violet-300">Momento ${tour.i + 1} de ${tour.list.length} · ${cur.name}</p>${explainMove(g, rv, cur.ply)}`;
+        return;
+      }
       if (v) {
         const targets = v.selected ? v.game.moves({ square: v.selected, verbose: true }).map(m => m.to) : [];
         drawBoard(document.getElementById('review-board'), v.game, { flip, selected: v.selected, targets, onSquare: clickVariantSquare });
@@ -12727,7 +13567,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         box.innerHTML = btn('Deshacer', 'reviewVariantUndo()') + btn('Volver a la partida', 'reviewVariantStop()', 'bg-violet-600 text-white');
         ex.classList.add('hidden'); return;
       }
-      box.innerHTML = btn('Probar variante', 'reviewVariantStart()') + (rv && !g.imported ? btn('Siguiente error', 'reviewNextError()') : '')
+      box.innerHTML = btn('Probar variante', 'reviewVariantStart()') + (rv && !g.imported ? btn('Momentos clave', 'reviewTourStart()') + btn('Siguiente error', 'reviewNextError()') : '')
         + (rv && ply > 0 ? btn(reviewState.explainPly === ply ? 'Ocultar explicación' : 'Explicar jugada', 'toggleReviewExplain()') : '');
       const show = rv && ply > 0 && reviewState.explainPly === ply;
       ex.classList.toggle('hidden', !show);
@@ -12759,7 +13599,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     function renderHomeFriends() {
       const u = getActiveUser(), box = document.getElementById('home-friend-scroll'); if (!u || !box) return;
       const list = homeFriends(u);
-      let html = list.map(f => `<button type="button" class="home-friend" data-friend="${escapeHtml(f.id)}" onclick="openFriendMenu(this.dataset.friend)">${friendFace(f)}<span class="home-friend-name">${escapeHtml(homeFriendName(f))}</span></button>`).join('');
+      let html = list.map(f => `<button type="button" class="home-friend" data-friend="${escapeHtml(f.id)}" onclick="openFriendMenu(this.dataset.friend)"><span style="position:relative;display:inline-flex">${friendFace(f)}${f.linked && sharesActivity(f) && isOnline(social.presence.get(f.uid)) ? '<span title="En línea" style="position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:9999px;background:#34d399;border:2px solid #0d0f14"></span>' : ''}</span><span class="home-friend-name">${escapeHtml(homeFriendName(f))}</span></button>`).join('');
       if (isAdult(u)) for (let i = list.length; i < HOME_FRIEND_SLOTS; i++)
         html += `<button type="button" class="home-friend home-add" onclick="openAddFriend()"><span class="home-face home-face-add" aria-hidden="true">+</span><span class="home-friend-name">Agregar</span></button>`;
       box.innerHTML = html;
@@ -13779,6 +14619,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         catch (e) { if (social.uid === owner) social.presence.set(uid, e && e.code === 'permission-denied' ? { hidden: true } : { error: true }); }
       }));
       if (social.uid === owner && !document.getElementById('view-messages').classList.contains('hidden')) renderMessagesView();
+      if (social.uid === owner && !document.getElementById('view-home').classList.contains('hidden')) renderHomeFriends();
     }
     const isOnline = p => Boolean(p && p.online && serverNow() - p.lastSeen < 150000);
     function lastSeenText(at) {
@@ -14720,7 +15561,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v4.10.0 · Reportar fallos del juego ===== */
-    const BUG_APP_VERSION = '4.11.1';
+    const BUG_APP_VERSION = '4.11.10';
     const recentErrors = [];
     window.addEventListener('error', e => { recentErrors.push(`${String(e.message || '').slice(0, 110)}${e.lineno ? ` (línea ${e.lineno})` : ''}`); if (recentErrors.length > 5) recentErrors.shift(); });
     window.addEventListener('unhandledrejection', e => { recentErrors.push(`Promesa: ${String((e.reason && e.reason.message) || e.reason || '').slice(0, 110)}`); if (recentErrors.length > 5) recentErrors.shift(); });
@@ -14762,7 +15603,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         adminBugs = (await cloud().list('bugs', 40)).sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || (b.at || 0) - (a.at || 0));
         renderAdminBugs();
-      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.11.1 en Firebase.' : cloudErrorText(e))}</p>`; }
+      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.11.10 en Firebase.' : cloudErrorText(e))}</p>`; }
     }
     function renderAdminBugs() {
       const safe = v => escapeHtml(String(v == null ? '' : v));
@@ -15072,7 +15913,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         target.sentToday = giftSentToday();
       } catch (e) {
         console.warn(e);
-        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.11.1.' : cloudErrorText(e);
+        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.11.10.' : cloudErrorText(e);
       }
       if (giftTarget === target) renderGiftModal();
     }
@@ -15162,7 +16003,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           saveMasterDb(); syncUserHeaderAndAvatars();
         }
         showToast(e && e.code === 'gift/limit' ? `Pasarías el límite de ${GIFT_DAILY_COINS} monedas de hoy.`
-          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.11.1 estén publicadas.`
+          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.11.10 estén publicadas.`
           : id ? 'No se confirmó el envío. Si no llegó, tus monedas volverán solas con conexión.'
           : cloudErrorText(e), 'error');
       } finally {
@@ -15527,77 +16368,32 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ===== v3.18.2 · Noticias ===== */
     /* Solo actualizaciones grandes: los parches no se anuncian */
     const NEWS_UPDATES = [{
-      id: 'v41101', at: new Date(2026, 11, 3, 18, 0).getTime(),
-      title: () => 'Sahe 4.11.1: analiza, filtra y concéntrate',
+      id: 'v41110', at: new Date(2026, 11, 3, 20, 0).getTime(),
+      title: () => 'Sahe 4.11.10: analiza, juega y concéntrate',
       paragraphs: [
-        'En <b>Mi registro</b> ya puedes <b>filtrar</b> tus partidas (resultado, color, fecha, modo, rival y apertura) y <b>exportar PGN</b>, una por una o todas.',
-        'En el repaso hay <b>Probar variante</b>, <b>Explicar jugada</b> y <b>Siguiente error</b>. En <b>Puzzles</b> eliges tema, y en <b>Diagnóstico</b> hay conclusión y el plan de la semana de Henckel.',
-        'Nuevo <b>modo concentrado</b> (Panel de control): sin avisos ni frases durante la partida. Y una pequeña animación de carga al cambiar de pantalla.'
+        'En <b>Mi registro</b> puedes <b>filtrar</b> tus partidas y <b>exportar PGN</b>. En el repaso hay <b>Probar variante</b>, <b>Explicar jugada</b>, <b>Siguiente error</b> y <b>Momentos clave</b>.',
+        'En <b>Puzzles</b> eliges tema; en <b>Diagnóstico</b> hay conclusión, plan de la semana de Henckel y <b>retos de la semana</b>. Los personajes tienen <b>muchas frases nuevas</b>.',
+        'Hay <b>modo concentrado</b> (Panel de control), carga animada al abrir y al cambiar de pantalla, y el gesto de retroceso vuelve a la pantalla anterior. Los regalos de monedas están arreglados y puedes <b>reportar fallos</b> en Reportes.'
       ],
       button: ['Ir a Mi registro', 'history']
     }, {
-      id: 'v41000', at: new Date(2026, 11, 3, 12, 0).getTime(),
-      title: () => 'Sahe 4.10: más orden y menos sustos',
+      id: 'v4400', archived: true, at: 0,
+      title: () => 'Sahe 4.4: importa tus partidas y tu Libro de aperturas',
       paragraphs: [
-        'La <b>Historia</b> se divide en <b>Primera parte</b> (capítulos 1–8) y <b>Segunda parte</b> (9–12), con botones para saltar a cada capítulo.',
-        'Si el celular cierra Sahe, al volver te pregunta si quieres <b>seguir la partida</b> y te deja en la pantalla donde estabas. Las noticias de más de una semana pasan al <b>Archivo</b>.',
-        'Los <b>regalos de monedas</b> están arreglados, y en <b>Reportes</b> hay una opción nueva para avisar de un <b>fallo del juego</b>.'
-      ],
-      button: ['Ir a Historia', 'story']
-    }, {
-      id: 'v4400', at: new Date(2026, 11, 1, 11, 0).getTime(),
-      title: () => 'Sahe 4.4: importa tus partidas',
-      paragraphs: [
-        'En <b>Mi registro → Importadas</b> puedes pegar un PGN o abrir su archivo, ver la partida jugada por jugada y analizarla. Hay <b>10 espacios</b>.',
-        'No afectan tu Elo, Índice, estadísticas, racha, misiones ni Libro de aperturas.',
+        'En <b>Mi registro → Importadas</b> puedes pegar un PGN o abrir su archivo, ver la partida jugada por jugada y analizarla. Hay <b>10 espacios</b>. No afectan tu Elo, Índice, estadísticas, racha, misiones ni Libro de aperturas.',
+        'En <b>Logros e hitos</b> está el <b>Libro de aperturas</b>, con 44 troncos y un mini tablero para cada uno. Descubres un tronco al jugar cualquiera de sus variantes y también cuentan las partidas que ya tenías.',
         'Si quieres, activa <b>Personalizar con mis importadas</b> para que tus personajes conozcan las aperturas de tus propias partidas. Empieza apagado.'
       ],
       button: ['Ir a Mi registro', 'history']
     }, {
-      id: 'v4300', at: new Date(2026, 11, 1, 10, 0).getTime(),
-      title: () => 'Sahe 4.3: tu Libro de aperturas',
+      id: 'v4100', archived: true, at: 0,
+      title: () => 'Sahe 4.1: Aprender con Henckel, personajes y secretos',
       paragraphs: [
-        'En <b>Logros e hitos</b> llega el <b>Libro de aperturas</b>, con 44 troncos y un mini tablero para cada uno.',
-        'Descubres un tronco al jugar cualquiera de sus variantes. Puedes verlas <b>jugada por jugada</b>, con tus victorias, tablas y derrotas.',
-        'También cuentan las <b>partidas que ya tenías</b> en tu historial, si guardaron sus jugadas.'
-      ],
-      button: ['Ver Logros e hitos', 'achievements']
-    }, {
-      id: 'v4200', at: new Date(2026, 11, 1, 8, 0).getTime(),
-      title: () => 'Sahe 4.2: los personajes te recuerdan',
-      paragraphs: [
-        'Cada personaje guarda <b>su propia memoria de tus partidas</b> contra él. Es solo tuya: no cambia al personaje para nadie más ni sube su Elo.',
-        'También <b>varían más</b> sus aperturas y jugadas, y Henckel <b>Espejo Adaptativo</b> puede imitar cómo sueles empezar.',
-        'En el tablero, al elegir un personaje, puedes ver lo que recuerda o <b>borrarlo</b>.'
-      ],
-      button: ['Ir al tablero', 'play']
-    }, {
-      id: 'v4100', at: new Date(2026, 11, 1, 3, 0).getTime(),
-      title: () => 'Sahe 4.1: Aprender con Henckel',
-      paragraphs: [
-        'Llegan <b>22 lecciones interactivas</b>: 11 desde cero y 11 para subir de nivel, con retos contra los personajes.',
-        '<b>Henckel</b> te guía y al final te entrega un análisis para saber qué repasar. Las encuentras en Inicio → <b>Aprender</b>.',
-        'En los comentarios ahora puedes <b>tocar un nombre</b> para ver su perfil.'
+        'Hay <b>22 lecciones interactivas</b>: 11 desde cero y 11 para subir de nivel, con retos contra los personajes. <b>Henckel</b> te guía y al final te entrega un análisis para saber qué repasar. Las encuentras en Inicio → <b>Aprender</b>.',
+        'Cada personaje guarda <b>su propia memoria de tus partidas</b> contra él; es solo tuya. En el tablero puedes ver lo que recuerda o <b>borrarlo</b>. Los bots tienen más aperturas y un estilo más propio, y puedes elegir color.',
+        'Sahe guarda <b>secretos</b>, tiene una <b>Colección de personajes</b> en la Tienda y una campana de notificaciones. ¿Cuántos secretos podrás descubrir?'
       ],
       button: ['Ver las lecciones', 'lessons']
-    }, {
-      id: 'v3200', at: new Date(2026, 10, 30, 23, 30).getTime(),
-      title: () => 'Sahe 3.20: Inicio y noticias',
-      paragraphs: [
-        'Sahe estrena <b>Inicio</b>: tus amigos arriba, tres accesos (<b>Jugar, Aprender y Para ti</b>) y las noticias.',
-        'Ahora puedes <b>reaccionar</b> a las noticias (mantén presionado «Me gusta» para ver más). Los mayores de 18 también pueden <b>comentar</b>.',
-        'En Chats tienes <b>Soporte</b>, con los avisos de Sahe y las respuestas a tus reportes.'
-      ],
-      button: ['Ir a Inicio', 'home']
-    }, {
-      id: 'v3190', at: new Date(2026, 10, 30, 23, 0).getTime(),
-      title: () => 'Sahe 3.19: personajes y secretos',
-      paragraphs: [
-        'Los bots tienen más aperturas y un estilo más propio, y ahora puedes elegir color.',
-        'Llegan la <b>campana</b> de notificaciones, la <b>Colección de personajes</b> en la Tienda y la opción de efectos reducidos.',
-        'Y algo más: Sahe ahora guarda <b>secretos</b>. ¿Cuántos podrás descubrir?'
-      ],
-      button: ['Ver Logros e hitos', 'achievements']
     }, {
       id: 'welcome', at: new Date(2026, 10, 30).getTime(),
       title: name => `¡Bienvenido a Sahe, ${name}!`,
@@ -15729,7 +16525,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* Todo lo que puede aparecer como noticia, con la misma forma */
     function newsEntries() {
       const u = getActiveUser(); if (!u) return [];
-      const list = NEWS_UPDATES.map(n => ({ key: `${OFFICIAL_OWNER}|${n.id}`, owner: OFFICIAL_OWNER, id: n.id, kind: 'updates', at: n.at, label: 'Actualización',
+      const list = NEWS_UPDATES.map(n => ({ key: `${OFFICIAL_OWNER}|${n.id}`, owner: OFFICIAL_OWNER, id: n.id, kind: 'updates', at: n.at, archived: Boolean(n.archived), label: 'Actualización',
         title: n.title(escapeHtml(u.username)), paragraphs: n.paragraphs, button: n.button }));
       announcements.forEach(a => list.push({ key: `${OFFICIAL_OWNER}|${a.id}`, owner: OFFICIAL_OWNER, id: a.id, kind: 'updates', at: Number(a.at) || 0, label: 'Noticia de Sahe',
         title: escapeHtml(a.title), paragraphs: paragraphsOf(a.body), remote: true }));
@@ -15780,7 +16576,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (announcementState.error && newsFilter !== 'friends') note += message(announcementState.error);
       const shown = entries.filter(e => newsFilter === 'all' || e.kind === newsFilter);
       /* Las noticias oficiales de más de una semana pasan al Archivo (no se borran) */
-      const isOld = e => e.owner === OFFICIAL_OWNER && e.at && Date.now() - e.at > 7 * 864e5;
+      const isOld = e => e.owner === OFFICIAL_OWNER && (e.archived || (e.at && Date.now() - e.at > 7 * 864e5));
       const wasOpen = Boolean(box.querySelector('details.news-archive[open]'));
       const old = shown.filter(isOld);
       box.innerHTML = publishButton() + note + shown.filter(e => !isOld(e)).map(e => newsCard(e)).join('')
@@ -16317,7 +17113,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       } catch (e) { console.warn(e); }
     }
     function supportItems() {
-      const list = NEWS_UPDATES.filter(n => n.id !== 'welcome').map(n => ({ id: n.id, at: n.at, title: n.title(''), lines: n.paragraphs, news: `${OFFICIAL_OWNER}|${n.id}`, builtin: true }));
+      const list = NEWS_UPDATES.filter(n => n.id !== 'welcome' && !n.archived).map(n => ({ id: n.id, at: n.at, title: n.title(''), lines: n.paragraphs, news: `${OFFICIAL_OWNER}|${n.id}`, builtin: true }));
       announcements.filter(a => a.support === true).forEach(a => list.push({ id: a.id, at: Number(a.at) || 0, title: escapeHtml(a.title), lines: paragraphsOf(a.body), news: `${OFFICIAL_OWNER}|${a.id}` }));
       inbox.messages.forEach(m => list.push({ id: m.id, at: Number(m.at) || 0, title: escapeHtml(String(m.title || 'Mensaje de Soporte').slice(0, 100)), lines: paragraphsOf(String(m.text).slice(0, 800)), personal: true }));
       return list.sort((a, b) => a.at - b.at);
@@ -16507,7 +17303,16 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         if (!snapPending) clearSnap();
         return r;
       };
-      switchMainView = function (v) { const r = orig.switchMainView.apply(this, arguments); if (!snapPending) saveLastView(false); return r; };
+      switchMainView = function (v) {
+        const before = currentView, r = orig.switchMainView.apply(this, arguments);
+        if (currentView !== before) {
+          if (gestureGoing) { /* ya se sacó de la pila */ }
+          else if (navGoingBack) { const i = gestureStack.lastIndexOf(currentView); if (i >= 0) gestureStack.length = i; }
+          else if (currentView === 'home') gestureStack.length = 0;
+          else { gestureStack.push(before); if (gestureStack.length > 25) gestureStack.shift(); }
+        }
+        if (!snapPending) saveLastView(false); return r;
+      };
       document.addEventListener('visibilitychange', () => { if (document.hidden) { saveSnap(); if (!snapPending) saveLastView(true); } });
       window.addEventListener('pagehide', () => { saveSnap(); });
     }
@@ -16567,7 +17372,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       syncUserHeaderAndAvatars(); refreshVerifications(); populateMatchSelectors(); selectRivalType('henckel'); resetBoardToWaiting(); switchMainView('home');
       applyAgeUi(); showGateIfNeeded();
       refreshSocial(); resumePendingReviews();
-      setTimeout(async () => { paintBugInfo(); const back = await offerRestore(); if (!back) restoreLastView(); }, 700);
+      setTimeout(async () => {
+        paintBugInfo();
+        let go = null; try { go = new URLSearchParams(location.search).get('go'); } catch (e) {}
+        const back = await offerRestore();
+        if (!back) { if (['play', 'puzzles', 'story', 'history'].includes(go)) switchMainView(go); else restoreLastView(); }
+        if (go) { try { history.replaceState(history.state, '', location.pathname); } catch (e) {} }
+      }, 700);
     }
 
     window.onload = async function () {
@@ -16582,7 +17393,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (getActiveUser()) bootAuthenticatedApp();
       else { document.getElementById('auth-screen').classList.remove('hidden'); toggleAuthMode(masterDb.accounts.length ? 'login' : 'register'); }
       startCloud();
+      hideBoot();
     };
+    function hideBoot() { const el = document.getElementById('sahe-boot'); if (!el || el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 1000); }
+    setTimeout(hideBoot, 9000);
   </script>
 <div id="sahe-loader" aria-hidden="true"><span class="q">&#9819;</span><span class="k">&#9818;</span></div>
 </body>
