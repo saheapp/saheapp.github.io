@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.11.30</title>
+  <title>Sahe · Stefkoar Sahe v4.12.0</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -105,6 +105,7 @@
     .frame-none { border: 2px solid #2d3548; }
     /* v4.4.1 · Foto ovalada: todos los marcos siguen el mismo óvalo */
     #profile-pfp-large, #pub-prof-avatar { border-radius: 50%; flex-shrink: 0; aspect-ratio: 1; }
+    .sahe-gif { display: block; } .sahe-gif .gif-img { display: block; max-width: 220px; max-height: 220px; border-radius: 12px; margin-top: 4px; cursor: pointer; } .sahe-gif .gif-tile { display: block; width: 100%; height: 100%; object-fit: cover; } .gif-wait { display: inline-block; font-size: 11px; font-weight: 700; color: #a78bfa; padding: 6px 10px; }
     #profile-pfp-large.pfp-oval { width: 4.4rem; height: 6rem; aspect-ratio: auto; }
     #pub-prof-avatar.pfp-oval { width: 3.4rem; height: 4.6rem; aspect-ratio: auto; }
     @media (min-width: 640px) { #profile-pfp-large.pfp-oval { width: 5.2rem; height: 7rem; } }
@@ -973,7 +974,7 @@ html.fx-lite #sahe-loader .k{display:none}
       <form id="register-form" class="space-y-3.5" onsubmit="handleRegister(event)">
         <div class="text-center mb-2">
           <h2 class="text-base font-semibold text-gray-100">Crear cuenta</h2>
-          <p class="text-xs text-gray-400">2 cuentas gratuitas por correo/dispositivo</p>
+          <p class="text-xs text-gray-400">2 cuentas gratis por dispositivo. La 3.ª, con Premium o 500 monedas.</p>
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-300 mb-1">Nombre de usuario</label>
@@ -1064,7 +1065,7 @@ html.fx-lite #sahe-loader .k{display:none}
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.30</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.12.0</p>
   </div>
 
   <!-- =====================================================================
@@ -1935,6 +1936,52 @@ html.fx-lite #sahe-loader .k{display:none}
         </div>
       </section>
 
+      <section id="view-posts" class="hidden max-w-3xl mx-auto space-y-4">
+        <div class="bg-obsidian-900 border border-obsidian-800 rounded-3xl p-5 sm:p-7 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Social</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Publicaciones</h2>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Reseñas, guías y ayuda entre jugadores de Sahe.</p>
+            </div>
+            <button type="button" onclick="openPostCompose()" class="shrink-0 px-4 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold min-h-[44px]">Nueva</button>
+          </div>
+          <div id="posts-filters" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+          <div id="posts-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <section id="view-postcompose" class="hidden max-w-3xl mx-auto space-y-4">
+        <div class="bg-obsidian-900 border border-obsidian-800 rounded-3xl p-5 sm:p-7 space-y-4">
+          <h2 id="pc-heading" class="text-xl font-extrabold text-white">Nueva publicación</h2>
+          <div class="space-y-2"><p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Categoría</p><div id="pc-cats" class="grid grid-cols-2 gap-2"></div></div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between"><label for="pc-title" class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Título</label><span id="pc-title-count" class="text-[11px] text-gray-400">0 / 80</span></div>
+            <input id="pc-title" type="text" maxlength="80" oninput="pcCount()" class="w-full min-h-[48px] px-3.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-white focus:outline-none focus:border-violet-500" />
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between"><span id="pc-body-label" class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Texto</span><span id="pc-count" class="text-[11px] text-gray-400"></span></div>
+            <div class="flex gap-1.5">
+              <button type="button" onmousedown="event.preventDefault()" onclick="pcFormat('bold')" aria-label="Negrita" class="w-11 h-11 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white font-black text-sm">B</button>
+              <button type="button" onmousedown="event.preventDefault()" onclick="pcFormat('italic')" aria-label="Cursiva" class="w-11 h-11 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white italic font-bold text-sm">I</button>
+              <button type="button" onmousedown="event.preventDefault()" onclick="pcFormat('underline')" aria-label="Subrayado" class="w-11 h-11 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white underline font-bold text-sm">U</button>
+            </div>
+            <div id="pc-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="pc-body-label" oninput="pcCount()" class="min-h-[200px] max-h-[50vh] overflow-y-auto px-3.5 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm leading-relaxed text-gray-100 focus:outline-none focus:border-violet-500 break-words"></div>
+          </div>
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Adjuntos (opcional)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="pcPicker('game')" class="min-h-[48px] rounded-xl bg-obsidian-850 border border-obsidian-700 text-xs font-bold text-gray-100">Añadir partida</button>
+              <button type="button" onclick="pcPicker('stats')" class="min-h-[48px] rounded-xl bg-obsidian-850 border border-obsidian-700 text-xs font-bold text-gray-100">Añadir estadística</button>
+            </div>
+            <div id="pc-picker" class="hidden space-y-1.5"></div>
+            <div id="pc-atts" class="space-y-1.5"></div>
+          </div>
+          <p id="pc-note" class="text-xs text-gray-400">Puedes publicar una vez por hora.</p>
+          <div class="grid grid-cols-3 gap-2"><button type="button" onclick="closePostCompose()" class="min-h-[50px] rounded-xl bg-obsidian-850 border border-obsidian-700 text-sm font-bold text-gray-100">Cancelar</button><button type="button" id="pc-submit" onclick="publishPost()" class="col-span-2 min-h-[50px] rounded-xl bg-violet-600 text-white text-sm font-extrabold disabled:opacity-50">Publicar</button></div>
+        </div>
+      </section>
+
       <section id="view-gifts" class="hidden max-w-3xl mx-auto space-y-5">
         <div class="bg-obsidian-900 border border-obsidian-800 rounded-3xl p-5 sm:p-7 space-y-4">
           <div>
@@ -2025,7 +2072,7 @@ html.fx-lite #sahe-loader .k{display:none}
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.30</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.12.0</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -2090,6 +2137,7 @@ html.fx-lite #sahe-loader .k{display:none}
             <div id="menu-sec-3" class="menu-sub hidden">
               <button onclick="menuNavigate('messages')" data-view="messages" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Amigos y mensajería</span><span class="req-badge hidden ml-auto min-w-[18px] px-1 rounded-full bg-violet-600 text-white text-[10px] text-center"></span></button>
               <button onclick="menuNavigate('gifts')" data-view="gifts" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0 flex-1">Regalar</span><span class="gift-badge hidden min-w-[18px] px-1 rounded-full bg-violet-600 text-white text-[10px] text-center"></span></button>
+              <button onclick="menuNavigate('posts')" data-view="posts" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Publicaciones</span></button>
               <button onclick="menuNavigate('news')" data-view="news" class="menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-gray-200"><span class="min-w-0">Noticias</span></button>
             </div>
           </div>
@@ -6632,7 +6680,42 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       } catch (e) { console.error(e); }
     }
 
+    /* ===== v4.12.0 · Cuentas: 3 como máximo; la 3.ª pide Premium o un pago único de 500 monedas ===== */
+    const MAX_ACCOUNTS = 3;
+    let proofsLoaded = false;
+    function normalizeSlots() {
+      const list = masterDb.accounts || [];
+      masterDb.extraSlots = masterDb.extraSlots || {};
+      if (!masterDb.slotsV) { masterDb.slotsV = 1; list.slice(2).forEach(a => { masterDb.extraSlots[a.id] = { paid: true }; }); }
+      list.slice(2).forEach(a => { if (!masterDb.extraSlots[a.id]) masterDb.extraSlots[a.id] = { paid: false }; });
+      Object.keys(masterDb.extraSlots).forEach(id => { if (!list.some(a => a.id === id)) delete masterDb.extraSlots[id]; });
+    }
+    const anyPremium = () => (masterDb.accounts || []).some(a => premiumInfo(a));
+    function accountLocked(acc) {
+      const s = acc && masterDb.extraSlots && masterDb.extraSlots[acc.id];
+      return Boolean(s && !s.paid && !anyPremium());
+    }
+    async function loadAccountProofs() { for (const a of masterDb.accounts || []) { try { await loadProof('SAHEPM1', a.id, a.premiumCode); } catch (e) {} } }
+    /* Cuenta bloqueada: no se borra ni se suspende; solo no se abre aquí hasta renovar Premium o pagar */
+    async function lockedAccountFlow(acc, switching) {
+      await loadAccountProofs();
+      if (!accountLocked(acc)) return false;
+      const sponsor = masterDb.accounts.find(a => a.id !== acc.id && a.coins >= 500);
+      const ok = await openDialog(`«${acc.username}» necesita Premium activo o un pago único de 500 monedas para abrirse en este teléfono. Sus datos siguen guardados.${sponsor ? '' : '\nNo hay monedas suficientes en las otras cuentas.'}`, { ok: sponsor ? 'Pagar 500 monedas' : 'Entendido', cancel: 'Ahora no' });
+      if (ok && sponsor) {
+        sponsor.coins -= 500; masterDb.extraSlots[acc.id] = { paid: true };
+        saveMasterDb(); showToast('Cuenta desbloqueada para siempre en este teléfono.', 'success');
+        if (switching) switchActiveAccount(acc.id); else bootAuthenticatedApp();
+        return true;
+      }
+      if (!switching) {
+        const other = masterDb.accounts.find(a => a.id !== acc.id && !accountLocked(a));
+        if (other) switchActiveAccount(other.id); else logoutCurrentAccount();
+      }
+      return true;
+    }
     function writeLocalDb() {
+      try { normalizeSlots(); } catch (e) {}
       try {
         localStorage.setItem(MASTER_DB_KEY, JSON.stringify(masterDb));
       } catch (e) {
@@ -6989,7 +7072,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       }
     }
     /* Páginas que siempre tienen una anterior, aunque se llegue sin recorrido */
-    const NAV_PARENT = { book: 'achievements', edit: 'profile', get article() { return articleFrom || 'news'; } };
+    const NAV_PARENT = { posts: 'home', postcompose: 'posts', book: 'achievements', edit: 'profile', get article() { return articleFrom || 'news'; } };
     /* Directa: perfil, notificaciones y, solo en Inicio, la racha. Con página anterior: volver, perfil y notificaciones */
     function paintBackButton() {
       const sub = currentView !== 'home' && (navStack.length > 0 || Boolean(NAV_PARENT[currentView]));
@@ -7102,7 +7185,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (currentView === 'play' && viewName !== 'play') pauseMatch(true);
       navTrack(viewName);
       restoreStoreGrids();
-      const views = ['lab', 'panel', 'storeall', 'book', 'lessons', 'lesson', 'review', 'live', 'edit', 'puzzles', 'play', 'profile', 'analysis', 'story', 'modes', 'store', 'achievements', 'history', 'messages', 'settings', 'nerds', 'help', 'reports', 'inventory', 'gifts', 'guide', 'news', 'home', 'article', 'support', 'watch'];
+      const views = ['posts', 'postcompose', 'lab', 'panel', 'storeall', 'book', 'lessons', 'lesson', 'review', 'live', 'edit', 'puzzles', 'play', 'profile', 'analysis', 'story', 'modes', 'store', 'achievements', 'history', 'messages', 'settings', 'nerds', 'help', 'reports', 'inventory', 'gifts', 'guide', 'news', 'home', 'article', 'support', 'watch'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
@@ -7136,6 +7219,8 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (viewName === 'profile') { renderProfileView(); const me = getActiveUser(); if (me) showSong('profile-song-box', me.id, me.songName, !fromEdit); }
       if (viewName === 'edit') renderEditView();
       if (viewName === 'puzzles') renderPuzzlesView();
+      if (viewName === 'posts') loadPosts();
+      if (viewName === 'postcompose') renderPostCompose();
       if (viewName === 'analysis') runDeepPlayerAnalysis();
       if (viewName === 'story') renderStoryChapters();
       if (viewName === 'modes') renderGameModesView();
@@ -7572,7 +7657,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ===== v4.6 · Compartir partidas dentro de Sahe (solo mirar) ===== */
     const SHARE_DELAY = 3;
     const SHARE_TOKEN = /\[sahe-partida:(s[a-z0-9]{6,30})\]/;
-    const chatPreviewText = text => SHARE_TOKEN.test(String(text)) ? 'Partida compartida' : /\[sahe-datos:[A-Za-z0-9_-]+\]/.test(String(text)) ? 'Datos compartidos' : String(text);
+    const chatPreviewText = text => /\[gif:[A-Za-z0-9_]+\]/.test(String(text)) ? 'GIF' : SHARE_TOKEN.test(String(text)) ? 'Partida compartida' : /\[sahe-datos:[A-Za-z0-9_-]+\]/.test(String(text)) ? 'Datos compartidos' : String(text);
 
     /* ===== v4.6.7 · Insignias, retroceso del celular, adjuntos del chat ===== */
     (function () {
@@ -7677,7 +7762,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     function openChatAttach() {
       if (!activeChatFriend()) return;
-      openSheet('Adjuntar', `<div class="space-y-2">${sheetButton('Compartir partida', 'openChatShareGame()')}${sheetButton('Compartir datos', 'shareMyDataInChat()')}${sheetButton('FEN', 'chatPutFen()')}</div>`);
+      openSheet('Adjuntar', `<div class="space-y-2">${sheetButton('Compartir partida', 'openChatShareGame()')}${sheetButton('Compartir datos', 'shareMyDataInChat()')}${sheetButton('FEN', 'chatPutFen()')}${sheetButton('GIF', "closeSheet(); openGifPicker('chat')")}</div>`);
     }
     function chatPutFen() { closeSheet(); sendCurrentFenToChat(); const i = document.getElementById('chat-message-input'); if (i) i.focus(); }
     const attachResult = r => ({ win: 'Ganada', loss: 'Perdida', draw: 'Tablas' })[r] || 'Terminada';
@@ -9746,7 +9831,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         if (m.at) { const label = chatDayLabel(m.at); if (label !== day) { day = label; sep = `<span class="chat-day">${label}</span>`; } }
         const time = m.at ? new Date(m.at).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : m.time;
         const read = m.sender === 'me' && (f.linked ? m.seen : f.id === 'SAHE-HNCK' && showRead);
-        return `${sep}<div class="chat-line ${m.sender === 'me' ? 'me' : 'them'}"><div class="chat-msg ${m.sender === 'me' ? 'me ' + theme.bubbleMe : 'them ' + theme.bubbleThem}">${SHARE_TOKEN.test(m.text) ? shareCardHtml(SHARE_TOKEN.exec(m.text)[1]) : DATA_TOKEN.test(m.text) ? statsCardHtml(DATA_TOKEN.exec(m.text)[1]) : `<span class="chat-text">${escapeHtml(m.text)}</span>`}<span class="chat-meta">${escapeHtml(String(time))}${read ? ' · ✓✓ Leído' : ''}</span></div></div>`;
+        return `${sep}<div class="chat-line ${m.sender === 'me' ? 'me' : 'them'}"><div class="chat-msg ${m.sender === 'me' ? 'me ' + theme.bubbleMe : 'them ' + theme.bubbleThem}">${SHARE_TOKEN.test(m.text) ? shareCardHtml(SHARE_TOKEN.exec(m.text)[1]) : DATA_TOKEN.test(m.text) ? statsCardHtml(DATA_TOKEN.exec(m.text)[1]) : `<span class="chat-text">${gifText(m.text)}</span>`}<span class="chat-meta">${escapeHtml(String(time))}${read ? ' · ✓✓ Leído' : ''}</span></div></div>`;
       }).join('');
     }
 
@@ -9758,13 +9843,13 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       document.getElementById('settings-current-email').textContent = u.email;
       const days = (Date.now() - (u.lastUsernameChange || 0)) / 86400000;
       const badge = document.getElementById('username-cooldown-badge');
-      badge.textContent = (!u.lastUsernameChange || days >= 30) ? 'Cambio gratuito disponible' : `Costo: 200 monedas (${Math.ceil(30 - days)}d para gratis)`;
+      badge.textContent = premiumInfo(u) ? 'Cambios ilimitados con Premium' : (!u.lastUsernameChange || days >= 30) ? 'Cambio gratuito disponible' : `Costo: 200 monedas (${Math.ceil(30 - days)}d para gratis)`;
     }
     function updateAccountUsername() {
       const u = getActiveUser(), name = document.getElementById('settings-new-username').value.trim();
       if (name.length < 3) return;
       const days = (Date.now() - (u.lastUsernameChange || 0)) / 86400000;
-      if (u.lastUsernameChange && days < 30) {
+      if (u.lastUsernameChange && days < 30 && !premiumInfo(u)) {
         if (u.coins < 200) { showToast('Necesitas 200 monedas.', 'error'); return; }
         u.coins -= 200;
       }
@@ -9776,19 +9861,19 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       document.getElementById('switcher-accounts-list').innerHTML = masterDb.accounts.map(acc => `
         <div class="flex items-center justify-between p-3 rounded-2xl bg-obsidian-950 border ${acc.id === u.id ? 'border-violet-500' : 'border-obsidian-800'}">
           <div class="min-w-0"><p class="text-xs font-bold text-white">${escapeHtml(acc.username)}</p><p class="text-[11px] font-mono text-gray-400">${acc.id}${officialMode(acc) ? ' · Administración' : ` · ${acc.elo} Elo`}</p>${isRemembered(acc.cloudUid) ? `<p class="text-[11px] text-emerald-400">Recordada <button type="button" data-uid="${escapeHtml(acc.cloudUid)}" onclick="stopRemembering(this.dataset.uid)" class="ml-1 py-1 underline text-gray-300">Dejar de recordar</button></p>` : ''}</div>
-          ${acc.id === u.id ? '<span class="text-[11px] font-bold text-violet-400">Activa</span>' : `<button onclick="switchActiveAccount('${acc.id}')" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Usar</button>`}
+          ${acc.id === u.id ? '<span class="text-[11px] font-bold text-violet-400">Activa</span>' : accountLocked(acc) ? `<button onclick="switchActiveAccount('${acc.id}')" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-amber-300">Bloqueada</button>` : `<button onclick="switchActiveAccount('${acc.id}')" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Usar</button>`}
         </div>
       `).join('');
       openModal('account-switcher-modal');
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.30', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.0', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.30', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.0', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -11590,7 +11675,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.30', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.12.0', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -11756,9 +11841,10 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       if (masterDb.accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) return showToast('Ese nombre de usuario ya existe en este dispositivo.', 'error');
       if (!cloud()) return showToast('No hay conexión con la nube. Revisa tu internet y vuelve a abrir la app.', 'error');
       let sponsor = null;
-      if (masterDb.accounts.length >= 2) {
+      if (masterDb.accounts.length >= MAX_ACCOUNTS) return showToast('Este dispositivo ya tiene 3 cuentas, que es el máximo.', 'error');
+      if (masterDb.accounts.length >= 2 && !anyPremium()) {
         sponsor = masterDb.accounts.find(a => a.coins >= 500);
-        if (!sponsor) return showToast('Límite de 2 cuentas gratuitas alcanzado. Se requieren 500 monedas para una 3.ª cuenta.', 'error');
+        if (!sponsor) return showToast('La 3.ª cuenta es gratis con Premium o cuesta 500 monedas, una sola vez.', 'error');
       }
       withAuthLock(async () => {
         await useFreeSlot();
@@ -11769,6 +11855,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         Object.assign(user, { cloudUid: session.uid, cloudRev: 0, cloudHash: '', birthDate, terms: { v: TERMS_VERSION, at: Date.now() } });
         document.getElementById('register-form').reset();
         masterDb.accounts.push(user);
+        if (masterDb.accounts.length > 2) { masterDb.extraSlots = masterDb.extraSlots || {}; masterDb.extraSlots[user.id] = { paid: Boolean(sponsor) }; }
         masterDb.activeAccountId = user.id;
         writeLocalDb(); bootAuthenticatedApp();
         showToast(`Cuenta creada. Tu ID es ${user.id}`, 'success');
@@ -11858,6 +11945,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     async function switchActiveAccount(id) {
       const target = masterDb.accounts.find(a => a.id === id); if (!target) return;
       closeModal('account-switcher-modal');
+      if (accountLocked(target) || (masterDb.extraSlots && masterDb.extraSlots[target.id] && !masterDb.extraSlots[target.id].paid && !proofsLoaded)) { if (await lockedAccountFlow(target, true)) return; }
       if (isCloudAccount(target)) {
         if (authBusy) return;
         await logoutCurrentAccount(true);
@@ -15987,7 +16075,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v4.10.0 · Reportar fallos del juego ===== */
-    const BUG_APP_VERSION = '4.11.30';
+    const BUG_APP_VERSION = '4.12.0';
     const recentErrors = [];
     window.addEventListener('error', e => { recentErrors.push(`${String(e.message || '').slice(0, 110)}${e.lineno ? ` (línea ${e.lineno})` : ''}`); if (recentErrors.length > 5) recentErrors.shift(); });
     window.addEventListener('unhandledrejection', e => { recentErrors.push(`Promesa: ${String((e.reason && e.reason.message) || e.reason || '').slice(0, 110)}`); if (recentErrors.length > 5) recentErrors.shift(); });
@@ -16056,7 +16144,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const isOfficialId = id => OFFICIAL_IDS.includes(String(id || '').toUpperCase());
     /* El permiso lo da Firebase (documento admins/{UID}). El ID solo indica cuál de las cuentas con permiso es la oficial */
     const officialMode = (a = getActiveUser()) => Boolean(a && a.cloudUid && a.officialAdmin === a.cloudUid);
-    const OFFICIAL_VIEWS = ['panel', 'reports', 'news', 'article', 'profile', 'edit', 'settings', 'guide', 'help'];
+    const OFFICIAL_VIEWS = ['panel', 'reports', 'news', 'posts', 'article', 'profile', 'edit', 'settings', 'guide', 'help'];
     const OFFICIAL_NO_REQUESTS = 'La cuenta oficial no recibe solicitudes ni invitaciones. Para avisar de algo usa Reportes.';
     let officialBusy = false, officialAsked = '';
 
@@ -17004,7 +17092,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       return list.sort((a, b) => b.at - a.at);
     }
     const entryAuthor = (e, full) => e.owner === OFFICIAL_OWNER ? `Sahe <span class="official-chip">Oficial${full ? ` · ${OFFICIAL_ID}` : ''}</span>` : escapeHtml(e.author);
-    const entryDate = e => e.at && !e.undated ? formatSpanishDate(new Date(e.at)) : '';
+    const entryDate = e => e.at && !e.undated ? formatSpanishDate(new Date(e.at)) + (e.forum ? ' · ' + new Date(e.at).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '') : '';
     const plainText = html => String(html).replace(/<[^>]+>/g, '');
     /* Para avisos, que vuelven a escapar el texto */
     const rawText = html => plainText(html).replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
@@ -17108,11 +17196,344 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       finally { publishing = false; }
     }
 
+
+    /* ===== v4.12.0 · Publicaciones ===== */
+    const POST_CATS = [{ id: 'review', name: 'Review' }, { id: 'guia', name: 'Guía' }, { id: 'ayuda', name: 'Ayuda' }, { id: 'offtopic', name: 'Off-topic' }];
+    const POST_MIN = 100, POST_MAX = 4000, POST_TITLE_MAX = 80, POST_WAIT = 3600000, POST_LIMIT = 40, POST_ATT_MAX = 6000;
+    const MK = { b: ['', ''], i: ['', ''], u: ['', ''] }, MK_ALL = /[-]/g;
+    let forumPosts = [], forumFilter = 'all', forumState = { loading: false, error: '', at: 0 }, savedCache = new Map();
+    const postCat = id => POST_CATS.find(c => c.id === id) || null;
+    const validPost = p => p && /^p[A-Za-z0-9_-]{5,40}$/.test(p.id) && typeof p.uid === 'string' && typeof p.name === 'string' && typeof p.title === 'string' && typeof p.body === 'string' && Boolean(postCat(p.cat)) && p.body.length <= POST_MAX + 40 && p.title.length <= POST_TITLE_MAX;
+    /* Texto con formato: se escapa todo y solo se abren las marcas que se cierran */
+    function postHtml(text) {
+      const open = { b: false, i: false, u: false }, tag = { b: 'b', i: 'i', u: 'u' };
+      let out = '';
+      for (const ch of String(text)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xE000 && code <= 0xE005) {
+          const k = ['b', 'b', 'i', 'i', 'u', 'u'][code - 0xE000], opening = (code - 0xE000) % 2 === 0;
+          if (opening && !open[k]) { open[k] = true; out += `<${tag[k]}>`; } else if (!opening && open[k]) { open[k] = false; out += `</${tag[k]}>`; }
+        } else if (ch === '\n') out += '<br>';
+        else out += escapeHtml(ch);
+      }
+      Object.keys(open).forEach(k => { if (open[k]) out += `</${tag[k]}>`; });
+      return out;
+    }
+    const postPlain = text => String(text).replace(MK_ALL, '');
+    /* Del editor a texto con marcas */
+    function serializeEditor(root) {
+      let out = '';
+      const wrap = (k, kids) => { out += MK[k][0]; kids(); out += MK[k][1]; };
+      const walk = n => {
+        if (n.nodeType === 3) { out += n.nodeValue.replace(MK_ALL, '').replace(/ /g, ' '); return; }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName.toLowerCase(), st = n.style || {};
+        if (tag === 'br') { out += '\n'; return; }
+        const bold = tag === 'b' || tag === 'strong' || st.fontWeight === 'bold' || Number(st.fontWeight) >= 600, ital = tag === 'i' || tag === 'em' || st.fontStyle === 'italic', und = tag === 'u' || /underline/.test(st.textDecoration || '') || /underline/.test(st.textDecorationLine || '');
+        const block = tag === 'div' || tag === 'p';
+        if (block && out && !out.endsWith('\n')) out += '\n';
+        const kids = () => n.childNodes.forEach(walk);
+        let run = kids;
+        if (und) { const prev = run; run = () => wrap('u', prev); }
+        if (ital) { const prev = run; run = () => wrap('i', prev); }
+        if (bold) { const prev = run; run = () => wrap('b', prev); }
+        run();
+        if (block && !out.endsWith('\n')) out += '\n';
+      };
+      root.childNodes.forEach(walk);
+      return out.replace(/\n{3,}/g, '\n\n').replace(/^\n+|\s+$/g, '');
+    }
+    const forumEntry = p => ({ key: `forum|${p.id}`, owner: 'forum', id: p.id, kind: 'forum', forum: true, at: Number(p.at) || 0, edited: Number(p.edited) || 0, label: postCat(p.cat).name, cat: p.cat,
+      title: escapeHtml(p.title), rawTitle: p.title, rawBody: p.body, paragraphs: [postHtml(p.body)], author: p.name, authorUid: p.uid, authorId: p.saheId || '', att: parseAtt(p.att) });
+    const forumEntries = () => { const seen = new Set(), list = []; [...forumPosts, ...savedCache.values()].forEach(p => { if (p && !seen.has(p.id) && validPost(p)) { seen.add(p.id); list.push(forumEntry(p)); } }); return list.sort((a, b) => b.at - a.at); };
+    const findEntry = key => newsEntries().find(e => e.key === key) || forumEntries().find(e => e.key === key);
+    function parseAtt(raw) {
+      let d = null; try { d = raw ? JSON.parse(raw) : null; } catch (e) {}
+      const games = d && Array.isArray(d.games) ? d.games.slice(0, 2).filter(g => g && typeof g === 'object' && readNews({ kind: 'game', data: JSON.stringify(g) })) : [];
+      const stats = d && Array.isArray(d.stats) ? d.stats.slice(0, 8).filter(s => s && typeof s.l === 'string' && typeof s.v === 'string').map(s => ({ l: s.l.slice(0, 24), v: s.v.slice(0, 16) })) : [];
+      return { games, stats };
+    }
+    function forumHead(e) {
+      const when = entryDate(e) + (e.edited ? ' · editada' : '');
+      return `<div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-200 text-[11px] font-extrabold">${escapeHtml(e.label)}</span></div>
+        <div class="flex items-center gap-2.5"><span class="w-10 h-10 rounded-full bg-violet-600 text-white font-extrabold flex items-center justify-center shrink-0">${escapeHtml((e.author || '?').slice(0, 1).toUpperCase())}</span><span class="min-w-0"><span class="block text-sm font-bold text-white truncate">${escapeHtml(e.author)}</span><span class="block text-[11px] text-gray-400">${escapeHtml(when)}</span></span></div>
+        <h2 class="text-lg font-extrabold text-white break-words">${e.title}</h2>`;
+    }
+    function forumAttach(e) {
+      const a = e.att; if (!a) return '';
+      const games = a.games.map((g, i) => { const info = readNews({ kind: 'game', data: JSON.stringify(g) });
+        return `<div class="rounded-2xl bg-obsidian-950 border border-obsidian-800 p-3.5 space-y-2"><p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Partida adjunta</p><p class="text-sm font-bold text-white break-words">${escapeHtml(info.title)}</p><p class="text-xs text-gray-400 break-words">${escapeHtml(info.detail)}</p><button type="button" data-i="${i}" onclick="openPostGame(+this.dataset.i)" class="w-full min-h-[44px] rounded-xl bg-violet-600/20 border border-violet-500/40 text-violet-100 text-xs font-bold">Ver la partida</button></div>`; }).join('');
+      const stats = a.stats.length ? `<div class="rounded-2xl bg-obsidian-950 border border-obsidian-800 p-3.5 space-y-2"><p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Estadísticas adjuntas</p><div class="grid grid-cols-3 gap-2">${a.stats.map(s => `<div class="rounded-xl bg-obsidian-900 border border-obsidian-800 p-2.5"><p class="text-base font-extrabold text-white break-words">${escapeHtml(s.v)}</p><p class="text-[11px] text-gray-400">${escapeHtml(s.l)}</p></div>`).join('')}</div></div>` : '';
+      return games + stats;
+    }
+    function openPostGame(i) {
+      const e = article && article.entry; if (!e || !e.att || !e.att.games[i]) return;
+      const info = readNews({ kind: 'game', data: JSON.stringify(e.att.games[i]) }); if (!info || !info.game) return;
+      const make = () => new Chess(info.game.fen || undefined), c = make(), sans = [], uci = [];
+      for (const m of info.game.uci) { const done = c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] || 'q' }); if (!done) break; sans.push(done.san); uci.push(m); }
+      newsGame = { moves: { make, uci }, sans, ply: 0, flip: info.game.flip };
+      document.getElementById('news-game-title').textContent = `${e.author} · ${info.title}`;
+      openModal('news-game-modal'); newsGameGo(0);
+    }
+    const isSaved = id => Boolean((getActiveUser().savedPosts || []).includes(id));
+    function toggleSavedPost(id) {
+      const u = getActiveUser(); if (!u) return;
+      const list = u.savedPosts || [];
+      u.savedPosts = list.includes(id) ? list.filter(x => x !== id) : [id, ...list].slice(0, 100);
+      saveMasterDb(); showToast(list.includes(id) ? 'Quitada de Guardados.' : 'Guardada.', 'info');
+      if (article) renderArticle();
+    }
+    function forumButtons(e) {
+      const u = myCloud(), mine = Boolean(u && e.authorUid === u.cloudUid), admin = canPublishOfficial(), id = escapeHtml(e.id);
+      return [
+        `<button type="button" data-id="${id}" onclick="toggleSavedPost(this.dataset.id)" class="sheet-btn menu-glass">${isSaved(e.id) ? 'Quitar de Guardados' : 'Guardar'}</button>`,
+        mine ? `<button type="button" data-id="${id}" onclick="openPostCompose(this.dataset.id)" class="sheet-btn menu-glass">Editar</button>` : '',
+        mine || admin ? `<button type="button" data-id="${id}" onclick="deletePost(this.dataset.id)" class="sheet-btn menu-glass menu-glass-rose">Borrar publicación</button>` : ''
+      ].join('');
+    }
+    async function loadPosts(force) {
+      renderPostsView();
+      const u = myCloud(); if (!u) return;
+      if (!force && Date.now() - forumState.at < 20000) return;
+      forumState.loading = true; renderPostsView();
+      try {
+        const docs = await cloud().list('forum', POST_LIMIT);
+        forumPosts = docs.filter(validPost); forumState = { loading: false, error: '', at: Date.now() };
+      } catch (e) { console.warn(e); forumState = { loading: false, error: e && e.code === 'permission-denied' ? 'Faltan las reglas de Firebase de la v4.12.0, o esta cuenta no es mayor de 18.' : cloudErrorText(e), at: 0 }; }
+      renderPostsView();
+      if (forumFilter === 'saved') loadSavedPosts();
+    }
+    async function loadSavedPosts() {
+      const u = getActiveUser(), ids = ((u && u.savedPosts) || []).filter(id => !forumPosts.some(p => p.id === id) && !savedCache.has(id)).slice(0, 30);
+      if (!ids.length || !myCloud()) return;
+      await Promise.all(ids.map(async id => { try { const d = await cloud().get(`forum/${id}`); savedCache.set(id, d ? { id, ...d } : null); } catch (e) { console.warn(e); } }));
+      renderPostsView();
+    }
+    function setForumFilter(f) { forumFilter = f; renderPostsView(); if (f === 'saved') loadSavedPosts(); }
+    function postCard(e) {
+      const plain = postPlain(e.rawBody).replace(/\s+/g, ' ').slice(0, 140);
+      return `<article class="news-post news-card"><button type="button" data-key="${escapeHtml(e.key)}" onclick="openArticle(this.dataset.key)" class="block w-full text-left space-y-1">
+        <span class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-white min-w-0 truncate">${escapeHtml(e.author)}</span><span class="text-[11px] text-gray-500 shrink-0">${escapeHtml(entryDate(e))}</span></span>
+        <span class="news-label block text-[10px] font-bold uppercase tracking-wider text-violet-400">${escapeHtml(e.label)}</span>
+        <span class="block text-sm font-extrabold text-white break-words">${e.title}</span>
+        <span class="block text-xs text-gray-300 break-words line-clamp-2">${escapeHtml(plain)}</span>
+        <span class="block text-[11px] font-bold text-violet-300 pt-0.5">Abrir, reaccionar y comentar ›</span></button></article>`;
+    }
+    function renderPostsView() {
+      const filters = document.getElementById('posts-filters'), list = document.getElementById('posts-list'); if (!filters || !list) return;
+      const items = [{ id: 'all', name: 'Todas' }, ...POST_CATS, { id: 'saved', name: 'Guardados' }];
+      filters.innerHTML = items.map(c => `<button type="button" data-f="${c.id}" onclick="setForumFilter(this.dataset.f)" class="shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold border ${forumFilter === c.id ? 'bg-violet-600 border-violet-500 text-white' : 'bg-obsidian-950 border-obsidian-700 text-gray-300'}">${c.name}</button>`).join('');
+      if (!myCloud()) { list.innerHTML = '<p class="text-xs text-gray-400">Para ver y escribir publicaciones necesitas tu cuenta en la nube con la sesión abierta y conexión.</p>'; return; }
+      if (!isAdult(getActiveUser())) { list.innerHTML = '<p class="text-xs text-gray-400">Las publicaciones son solo para mayores de 18 años.</p>'; return; }
+      if (forumState.error) { list.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(forumState.error)}</p><button type="button" onclick="loadPosts(true)" class="sheet-btn menu-glass">Reintentar</button>`; return; }
+      const u = getActiveUser(), saved = new Set(u.savedPosts || []);
+      let shown = forumEntries().filter(e => forumFilter === 'all' ? forumPosts.some(p => p.id === e.id) : forumFilter === 'saved' ? saved.has(e.id) : e.cat === forumFilter && forumPosts.some(p => p.id === e.id));
+      if (forumFilter === 'saved') { const gone = [...saved].filter(id => savedCache.has(id) && !savedCache.get(id)).length; list.innerHTML = (shown.map(postCard).join('') || '<p class="text-xs text-gray-400">Aún no has guardado publicaciones.</p>') + (gone ? `<p class="text-[11px] text-gray-500">${gone} guardada${gone === 1 ? '' : 's'} ya no existe${gone === 1 ? '' : 'n'}.</p>` : ''); return; }
+      list.innerHTML = forumState.loading && !shown.length ? '<p class="text-xs text-gray-400">Cargando…</p>' : shown.map(postCard).join('') || '<p class="text-xs text-gray-400">Aún no hay publicaciones aquí. Sé la primera persona.</p>';
+    }
+
+    /* ----- Escribir y editar ----- */
+    let pc = { cat: 'offtopic', id: '', games: [], stats: [], picker: '' };
+    const canPost = () => { const u = getActiveUser(); return Boolean(myCloud() && u && isAdult(u) && !needsGate(u)); };
+    function openPostCompose(id) {
+      if (!canPost()) { showToast('Publicar es solo para mayores de 18 años, con tu sesión en la nube abierta.', 'warning'); return; }
+      pc = { cat: 'offtopic', id: '', games: [], stats: [], picker: '' };
+      if (id && typeof id === 'string') {
+        const e = forumEntries().find(x => x.id === id), u = myCloud();
+        if (!e || !u || e.authorUid !== u.cloudUid) return;
+        pc = { cat: e.cat, id, games: e.att ? e.att.games.slice() : [], stats: e.att ? e.att.stats.slice() : [], picker: '', title: e.rawTitle, body: e.rawBody };
+      }
+      switchMainView('postcompose');
+    }
+    const closePostCompose = () => switchMainView('posts');
+    function renderPostCompose() {
+      document.getElementById('pc-heading').textContent = pc.id ? 'Editar publicación' : 'Nueva publicación';
+      document.getElementById('pc-title').value = pc.title || '';
+      document.getElementById('pc-body').innerHTML = pc.body ? postHtml(pc.body) : '';
+      document.getElementById('pc-note').classList.toggle('hidden', Boolean(pc.id));
+      document.getElementById('pc-submit').textContent = pc.id ? 'Guardar cambios' : 'Publicar';
+      renderPcCats(); renderPcAtts(); pcCount();
+    }
+    function renderPcCats() {
+      document.getElementById('pc-cats').innerHTML = POST_CATS.map(c => `<button type="button" data-c="${c.id}" onclick="pc.cat=this.dataset.c;renderPcCats()" class="min-h-[48px] rounded-xl border text-sm font-bold ${pc.cat === c.id ? 'bg-violet-600/30 border-violet-500 text-white' : 'bg-obsidian-950 border-obsidian-700 text-gray-200'}">${c.name}</button>`).join('');
+    }
+    function pcFormat(cmd) { document.getElementById('pc-body').focus(); try { document.execCommand(cmd); } catch (e) {} pcCount(); }
+    const pcText = () => serializeEditor(document.getElementById('pc-body'));
+    function pcCount() {
+      const t = document.getElementById('pc-title'), n = postPlain(pcText()).trim().length, c = document.getElementById('pc-count');
+      document.getElementById('pc-title-count').textContent = `${t.value.length} / ${POST_TITLE_MAX}`;
+      c.textContent = `${n} / ${POST_MIN} mínimo`; c.className = `text-[11px] ${n >= POST_MIN ? 'text-emerald-400' : 'text-gray-400'}`;
+    }
+    function statOptions(u) {
+      const b = (() => { try { return bookStats(u).size; } catch (e) { return 0; } })();
+      return [{ l: 'Elo', v: String(u.elo) }, { l: 'Partidas', v: String(u.history.length) }, { l: 'Victorias', v: String(u.history.filter(g => g.result === 'win').length) },
+        { l: 'Puzzles', v: String(u.puzzleSolved || 0) }, { l: 'Días de racha', v: String((u.streak && u.streak.count) || 0) }, { l: 'Logros', v: `${u.unlockedAchievements.length}/${ACHIEVEMENTS_LIST.length}` },
+        { l: 'Historia', v: `${u.storyCompleted.length}/36` }, { l: 'Aperturas', v: `${b}/44` }];
+    }
+    function pcPicker(kind) {
+      pc.picker = pc.picker === kind ? '' : kind;
+      fillPicker();
+    }
+    function fillPicker() {
+      const kind = pc.picker, box = document.getElementById('pc-picker'), u = getActiveUser();
+      if (!kind) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      if (kind === 'game') {
+        const games = u.history.filter(g => g.movesCount && gameMoves(g)).slice(0, 20);
+        box.innerHTML = games.map(g => `<button type="button" data-id="${escapeHtml(g.id)}" onclick="pcAddGame(this.dataset.id)" class="w-full min-h-[44px] px-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-left text-xs text-gray-200">${escapeHtml((g.result === 'win' ? 'Victoria' : g.result === 'loss' ? 'Derrota' : 'Tablas') + ' contra ' + newsRival(g) + ' · ' + g.movesCount + ' jugadas')}</button>`).join('') || '<p class="text-xs text-gray-400">Aún no tienes partidas para adjuntar.</p>';
+      } else {
+        box.innerHTML = statOptions(u).map((s, i) => `<button type="button" data-i="${i}" onclick="pcToggleStat(+this.dataset.i)" class="w-full min-h-[44px] px-3 rounded-xl border text-left text-xs ${pc.stats.some(x => x.l === s.l) ? 'bg-violet-600/20 border-violet-500 text-white' : 'bg-obsidian-950 border-obsidian-700 text-gray-200'}">${escapeHtml(s.l)}: ${escapeHtml(s.v)}</button>`).join('');
+      }
+    }
+    function pcAddGame(id) {
+      const u = getActiveUser(), payload = newsPayload(u, 'game', id);
+      if (!payload) { showToast('No se puede adjuntar esa partida.', 'warning'); return; }
+      if (pc.games.length >= 2) { showToast('Puedes adjuntar hasta 2 partidas.', 'info'); return; }
+      pc.games.push(payload); pc.picker = ''; document.getElementById('pc-picker').classList.add('hidden'); renderPcAtts();
+    }
+    function pcToggleStat(i) {
+      const s = statOptions(getActiveUser())[i], at = pc.stats.findIndex(x => x.l === s.l);
+      if (at >= 0) pc.stats.splice(at, 1); else if (pc.stats.length < 8) pc.stats.push(s);
+      fillPicker(); renderPcAtts();
+    }
+    function pcRemove(kind, i) { pc[kind].splice(i, 1); renderPcAtts(); fillPicker(); }
+    function renderPcAtts() {
+      const row = (title, sub, kind, i) => `<div class="flex items-center gap-2 rounded-xl bg-obsidian-950 border border-obsidian-800 px-3 py-2"><span class="min-w-0 flex-1"><span class="block text-sm font-bold text-white truncate">${escapeHtml(title)}</span><span class="block text-[11px] text-gray-400 truncate">${escapeHtml(sub)}</span></span><button type="button" onclick="pcRemove('${kind}', ${i})" aria-label="Quitar adjunto" class="w-11 h-11 rounded-xl bg-obsidian-900 border border-obsidian-700 text-rose-300 text-lg">&times;</button></div>`;
+      const games = pc.games.map((g, i) => { const info = readNews({ kind: 'game', data: JSON.stringify(g) }); return row(info ? info.title : 'Partida', 'Partida', 'games', i); }).join('');
+      const stats = pc.stats.length ? row(`${pc.stats.length} estadística${pc.stats.length === 1 ? '' : 's'}`, pc.stats.map(s => s.l).join(' · '), 'stats', -1).replace("pcRemove('stats', -1)", 'pc.stats=[];fillPicker();renderPcAtts()') : '';
+      document.getElementById('pc-atts').innerHTML = games + stats;
+    }
+    let postSending = false;
+    async function publishPost() {
+      const u = myCloud(), me = getActiveUser();
+      if (!u || !canPost() || postSending) return;
+      const title = document.getElementById('pc-title').value.trim(), body = pcText(), n = postPlain(body).trim().length;
+      if (title.length < 3) { showToast('Escribe un título.', 'warning'); return; }
+      if (n < POST_MIN) { showToast(`El texto necesita al menos ${POST_MIN} caracteres.`, 'warning'); return; }
+      if (body.length > POST_MAX) { showToast(`El texto es muy largo (máximo ${POST_MAX}).`, 'warning'); return; }
+      const att = pc.games.length || pc.stats.length ? JSON.stringify({ games: pc.games, stats: pc.stats }) : '';
+      if (att.length > POST_ATT_MAX) { showToast('Los adjuntos pesan demasiado. Quita una partida.', 'warning'); return; }
+      const key = `sahe_last_post_${u.cloudUid}`;
+      if (!pc.id) {
+        let last = 0; try { last = Number(localStorage.getItem(key)) || 0; } catch (e) {}
+        const wait = Math.ceil((POST_WAIT - (Date.now() - last)) / 60000);
+        if (wait > 0) { showToast(`Podrás publicar de nuevo en ${wait} min.`, 'warning'); return; }
+      }
+      postSending = true; document.getElementById('pc-submit').disabled = true;
+      try {
+        if (pc.id) {
+          await cloud().patch(`forum/${pc.id}`, { title, body, cat: pc.cat, att, edited: TS });
+          const p = forumPosts.find(x => x.id === pc.id); if (p) Object.assign(p, { title, body, cat: pc.cat, att, edited: serverNow() });
+          showToast('Publicación actualizada.', 'success');
+          const entryKey = `forum|${pc.id}`; pc = { cat: 'offtopic', id: '', games: [], stats: [], picker: '' };
+          openArticle(entryKey);
+        } else {
+          const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+          const data = { uid: u.cloudUid, name: String(u.username).slice(0, 40), saheId: u.id, cat: pc.cat, title, body, att, at: TS };
+          await cloud().createComment(`forum/${id}`, data, `forumGate/${u.cloudUid}`, id);
+          try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+          forumPosts.unshift({ ...data, id, at: serverNow() }); forumState.at = 0;
+          showToast('Publicado.', 'success');
+          pc = { cat: 'offtopic', id: '', games: [], stats: [], picker: '' };
+          forumFilter = 'all'; switchMainView('posts');
+        }
+      } catch (e) {
+        console.warn(e);
+        showToast(e && e.code === 'permission-denied' ? 'No se pudo publicar. Solo una publicación por hora, y hacen falta las reglas de la v4.12.0.' : cloudErrorText(e), 'error');
+      }
+      postSending = false; const b = document.getElementById('pc-submit'); if (b) b.disabled = false;
+    }
+    async function deletePost(id) {
+      const e = forumEntries().find(x => x.id === id); if (!e) return;
+      if (!(await saheConfirm('¿Borrar esta publicación? Se borra para todas las personas.', { ok: 'Borrar', danger: true }))) return;
+      try {
+        await cloud().del(`forum/${id}`);
+        forumPosts = forumPosts.filter(p => p.id !== id); savedCache.delete(id); forumState.at = 0;
+        showToast('Publicación borrada.', 'info');
+        if (currentView === 'article') closeArticle(); else renderPostsView();
+      } catch (err) { console.warn(err); showToast(engageError(err), 'error'); }
+    }
+
+
+    /* ===== v4.12.0 · Gifs propios: hasta 30 por cuenta, 400 KB cada uno ===== */
+    const GIF_MAX = 400 * 1024, GIF_SLOTS = 30, GIF_PREFIX = 'data:image/gif;base64,';
+    const GIF_TOKEN = /\[gif:([A-Za-z0-9]{20,40}_\d{1,2})\]/g, GIF_ID = /^[A-Za-z0-9]{20,40}_\d{1,2}$/;
+    const gifCache = new Map(), gifLoading = new Set();
+    let gifTarget = 'chat';
+    const validGifData = d => typeof d === 'string' && d.startsWith(GIF_PREFIX) && d.length <= 560000;
+    const gifText = text => escapeHtml(text).replace(GIF_TOKEN, (m, id) => `<span class="sahe-gif" data-gif="${id}"><span class="gif-wait">GIF</span></span>`);
+    function paintGif(el, data) {
+      if (!data) { el.innerHTML = '<span class="gif-wait">GIF eliminado</span>'; el.dataset.done = '1'; return; }
+      el.innerHTML = `<img src="${data}" alt="GIF" ${el.dataset.tile ? 'class="gif-tile"' : 'class="gif-img" data-id="' + el.dataset.gif + '" onclick="gifTap(this.dataset.id)"'} />`; el.dataset.done = '1';
+    }
+    async function hydrateGifs() {
+      const els = [...document.querySelectorAll('.sahe-gif:not([data-done])')];
+      for (const el of els) {
+        const id = el.dataset.gif; if (!GIF_ID.test(id)) { el.dataset.done = '1'; continue; }
+        if (gifCache.has(id)) { paintGif(el, gifCache.get(id)); continue; }
+        if (gifLoading.has(id) || !myCloud()) continue;
+        gifLoading.add(id);
+        cloud().get(`gifs/${id}`).then(d => { gifCache.set(id, d && validGifData(d.data) ? d.data : null); }).catch(e => { console.warn(e); gifCache.set(id, null); })
+          .finally(() => { gifLoading.delete(id); hydrateGifs(); });
+      }
+    }
+    let gifFrame = 0;
+    const gifWatch = new MutationObserver(() => { if (gifFrame) return; gifFrame = requestAnimationFrame(() => { gifFrame = 0; hydrateGifs(); }); });
+    const gifSlotsOf = u => (u.gifSlots || []).filter(n => Number.isInteger(n) && n >= 0 && n < GIF_SLOTS);
+    function openGifPicker(target) {
+      const u = getActiveUser(), c = myCloud();
+      if (!c || !isAdult(u)) { showToast('Los gifs son para mayores de 18 años, con tu sesión en la nube abierta.', 'warning'); return; }
+      gifTarget = target;
+      const slots = gifSlotsOf(u), tiles = slots.map(n => `<div class="relative"><button type="button" data-id="${c.cloudUid}_${n}" onclick="pickGif(this.dataset.id)" class="block w-full aspect-square rounded-xl bg-obsidian-950 border border-obsidian-700 overflow-hidden"><span class="sahe-gif" data-gif="${c.cloudUid}_${n}" data-tile="1"><span class="gif-wait">GIF</span></span></button><button type="button" data-n="${n}" onclick="deleteGif(+this.dataset.n)" aria-label="Borrar gif" class="absolute top-1 right-1 w-8 h-8 rounded-lg bg-black/70 text-rose-300 text-base">&times;</button></div>`).join('');
+      openSheet('GIF', `<div class="space-y-3"><div class="grid grid-cols-3 gap-2">${tiles || '<p class="col-span-3 text-xs text-gray-400">Tu colección está vacía. Sube un gif de hasta 400 KB.</p>'}</div>
+        <input id="gif-file" type="file" accept="image/gif" class="hidden" onchange="uploadGif(this)" />
+        <button type="button" onclick="document.getElementById('gif-file').click()" class="sheet-btn sheet-btn-main" ${slots.length >= GIF_SLOTS ? 'disabled' : ''}>Subir gif (${slots.length}/${GIF_SLOTS})</button></div>`);
+      hydrateGifs();
+    }
+    async function uploadGif(input) {
+      const f = input.files && input.files[0], u = getActiveUser(), c = myCloud(); input.value = '';
+      if (!f || !c || !isAdult(u)) return;
+      if (f.type !== 'image/gif') { showToast('Solo se pueden subir archivos .gif.', 'warning'); return; }
+      if (f.size > GIF_MAX) { showToast(`Ese gif pesa ${Math.ceil(f.size / 1024)} KB. El máximo es 400 KB.`, 'warning'); return; }
+      const slots = gifSlotsOf(u), slot = [...Array(GIF_SLOTS).keys()].find(n => !slots.includes(n));
+      if (slot === undefined) { showToast('Tu colección está llena (30 gifs). Borra alguno.', 'warning'); return; }
+      const data = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => res(''); r.readAsDataURL(f); });
+      if (!validGifData(data) || !atob(data.slice(GIF_PREFIX.length, GIF_PREFIX.length + 16)).startsWith('GIF8')) { showToast('Ese archivo no es un gif válido.', 'warning'); return; }
+      const id = `${c.cloudUid}_${slot}`;
+      try {
+        await cloud().put(`gifs/${id}`, { data, at: TS });
+        u.gifSlots = [...slots, slot]; gifCache.set(id, data); saveMasterDb();
+        showToast('Gif guardado en tu colección.', 'success'); openGifPicker(gifTarget);
+      } catch (e) { console.warn(e); showToast(e && e.code === 'permission-denied' ? 'No se pudo subir. Faltan las reglas de la v4.12.0.' : cloudErrorText(e), 'error'); }
+    }
+    async function deleteGif(n) {
+      const u = getActiveUser(), c = myCloud(); if (!c || !(await saheConfirm('¿Borrar este gif? Dejará de verse en los mensajes donde lo usaste.', { ok: 'Borrar', danger: true }))) return;
+      try { await cloud().del(`gifs/${c.cloudUid}_${n}`); u.gifSlots = gifSlotsOf(u).filter(x => x !== n); gifCache.delete(`${c.cloudUid}_${n}`); saveMasterDb(); openGifPicker(gifTarget); }
+      catch (e) { console.warn(e); showToast(cloudErrorText(e), 'error'); }
+    }
+    function pickGif(id) {
+      if (!GIF_ID.test(id)) return;
+      if (gifTarget === 'comment') { if (article) { article.gif = id; renderArticle(); } closeSheet(); return; }
+      const f = activeChatFriend();
+      if (!f || !f.linked || !myCloud()) { showToast('Los gifs solo se envían a amigos con cuenta en la nube.', 'warning'); return; }
+      closeSheet(); sendCloudMessage(f, `[gif:${id}]`, { value: '' });
+    }
+    async function gifTap(id) {
+      const c = myCloud(), u = getActiveUser(); if (!c || !isAdult(u) || id.startsWith(c.cloudUid + '_') || !gifCache.get(id)) return;
+      if (!(await saheConfirm('¿Guardar este gif en tu colección?', { ok: 'Guardar' }))) return;
+      const slots = gifSlotsOf(u), slot = [...Array(GIF_SLOTS).keys()].find(n => !slots.includes(n));
+      if (slot === undefined) { showToast('Tu colección está llena (30 gifs).', 'warning'); return; }
+      try { const data = gifCache.get(id); await cloud().put(`gifs/${c.cloudUid}_${slot}`, { data, at: TS }); u.gifSlots = [...slots, slot]; gifCache.set(`${c.cloudUid}_${slot}`, data); saveMasterDb(); showToast('Gif guardado.', 'success'); }
+      catch (e) { console.warn(e); showToast(cloudErrorText(e), 'error'); }
+    }
+    const gifChip = () => article && article.gif ? '<div class="flex items-center gap-2 text-xs text-violet-200"><span>GIF adjunto</span><button type="button" onclick="article.gif=\'\';renderArticle()" class="comment-act">Quitar</button></div>' : '';
+    window.addEventListener('load', () => { try { gifWatch.observe(document.body, { childList: true, subtree: true }); hydrateGifs(); } catch (e) {} });
+
     /* ----- Una noticia abierta ----- */
     let article = null, articleFrom = 'home', hiddenAuthors = new Set(), lastCommentAt = 0;
     function openArticle(key) {
-      const entry = newsEntries().find(e => e.key === key); if (!entry) return;
-      if (currentView !== 'article') articleFrom = currentView === 'news' ? 'news' : 'home';
+      const entry = findEntry(key); if (!entry) return;
+      if (currentView !== 'article') articleFrom = currentView === 'news' ? 'news' : currentView === 'posts' ? 'posts' : 'home';
       article = { key, entry, reactions: [], comments: [], loading: Boolean(myCloud()), error: '', tray: false, draft: '', sending: false, reacting: false };
       switchMainView('article');
       renderArticle(); loadEngagement();
@@ -17253,11 +17674,11 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
     }
     function commentRow(c, shown = [], nested = false) {
       const u = myCloud(), own = Boolean(u && c.from === u.cloudUid);
-      const canDelete = own || Boolean(u && article.entry.owner === u.cloudUid) || canPublishOfficial();
+      const canDelete = own || Boolean(u && (article.entry.owner === u.cloudUid || article.entry.authorUid === u.cloudUid)) || canPublishOfficial();
       const act = (label, call) => `<button type="button" data-id="${escapeHtml(c.id)}" onclick="${call}(this.dataset.id)" class="comment-act">${label}</button>`;
       const canReply = Boolean(u && isAdult(getActiveUser()) && !commentsClosed());
       return `<li class="comment-row${nested ? ' comment-reply' : ''}" data-comment="${escapeHtml(c.id)}">${replyNote(c, shown)}<div class="flex items-center justify-between gap-2"><button type="button" data-id="${escapeHtml(c.id)}" onclick="openCommentProfile(this.dataset.id)" aria-label="Ver el perfil de ${escapeHtml(c.name)}" class="comment-name text-xs font-bold text-white min-w-0 truncate text-left">${escapeHtml(c.name)}${c.saheId === OFFICIAL_ID ? ' <span class="official-chip">Oficial</span>' : ''} <span class="font-mono font-normal text-[10px] text-gray-500">${escapeHtml(String(c.saheId || ''))}</span></button><span class="text-[10px] text-gray-500 shrink-0">${c.at ? escapeHtml(chatTime(c.at)) : ''}</span></div>
-        <p class="text-xs text-gray-200 whitespace-pre-wrap break-words">${escapeHtml(c.text)}</p>
+        <p class="text-xs text-gray-200 whitespace-pre-wrap break-words">${gifText(c.text)}</p>
         <div class="flex flex-wrap gap-3">${canReply ? act('Responder', 'startReply') : ''}${canDelete ? act('Borrar', 'deleteComment') : ''}${social.uid && !own ? act('Bloquear', 'blockCommenter') : ''}</div></li>`;
     }
     function commentSection() {
@@ -17266,17 +17687,19 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       if (article.loading) return '<p class="text-xs text-gray-400">Cargando comentarios…</p>';
       if (article.error) return `<p class="text-xs text-rose-400">${escapeHtml(article.error)}</p><button type="button" onclick="loadEngagement()" class="sheet-btn menu-glass">Reintentar</button>`;
       const shown = article.comments.filter(c => !hiddenAuthors.has(c.from));
-      const form = commentsClosed() ? '<p class="comment-notice">Los comentarios están cerrados. Puedes seguir reaccionando.</p>' : isAdult(u) ? `<div class="space-y-1.5">${replyBanner()}
+      const form = commentsClosed() ? '<p class="comment-notice">Los comentarios están cerrados. Puedes seguir reaccionando.</p>' : isAdult(u) ? `<div class="space-y-1.5">${replyBanner()}${gifChip()}
           <div class="flex gap-2 items-end"><textarea id="comment-input" rows="2" maxlength="${COMMENT_MAX}" placeholder="Escribe un comentario" aria-label="Escribe un comentario" oninput="article.draft = this.value" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs text-white focus:outline-none focus:border-violet-500">${escapeHtml(article.draft)}</textarea>
+          <button type="button" onclick="openGifPicker('comment')" aria-label="Añadir un GIF" class="px-3 py-2.5 rounded-xl bg-obsidian-850 border border-obsidian-700 text-violet-200 text-xs font-bold min-h-[44px]">GIF</button>
           <button type="button" id="comment-send" onclick="sendComment()" ${article.sending ? 'disabled' : ''} class="px-3.5 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold disabled:opacity-50">Enviar</button></div></div>`
         : '<p class="comment-notice">Comentar es solo para mayores de 18 años. Puedes reaccionar y leer.</p>';
       return `${form}<ul id="comment-list" class="space-y-2">${commentListHtml(shown) || '<li class="text-xs text-gray-400">Aún no hay comentarios.</li>'}</ul>`;
     }
     function renderArticle() {
       const box = document.getElementById('article-box'); if (!box || !article) return;
-      const fresh = newsEntries().find(e => e.key === article.key); if (fresh) article.entry = fresh;
+      const fresh = findEntry(article.key); if (fresh) article.entry = fresh;
       const e = article.entry, key = escapeHtml(e.key), u = myCloud();
       const buttons = [
+        e.forum ? forumButtons(e) : '',
         e.game ? `<button type="button" data-key="${key}" onclick="openNewsGame(this.dataset.key)" class="sheet-btn sheet-btn-main">Ver jugadas</button>` : '',
         e.button ? sheetButton(e.button[0], `switchMainView('${e.button[1]}')`, true) : '',
         social.uid && e.owner === social.uid ? `<button type="button" onclick="toggleCommentsClosed()" class="sheet-btn menu-glass">${article.closed ? 'Abrir comentarios' : 'Cerrar comentarios'}</button>` : '',
@@ -17284,10 +17707,11 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
         e.remote && canPublishOfficial() ? `<button type="button" data-id="${escapeHtml(e.id)}" onclick="deleteAnnouncement(this.dataset.id)" class="sheet-btn menu-glass menu-glass-rose">Borrar noticia</button>` : ''
       ].join('');
       box.innerHTML = `<div class="home-glass rounded-3xl p-4 sm:p-6 space-y-3">
-          <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-white min-w-0">${entryAuthor(e, true)}</span><span class="text-[11px] text-gray-500 shrink-0">${entryDate(e)}</span></div>
+          ${e.forum ? forumHead(e) : `<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-white min-w-0">${entryAuthor(e, true)}</span><span class="text-[11px] text-gray-500 shrink-0">${entryDate(e)}</span></div>
           <span class="block text-[10px] font-bold uppercase tracking-wider text-violet-400">${e.label}</span>
-          <h2 class="text-lg font-extrabold text-white break-words">${e.title}</h2>
+          <h2 class="text-lg font-extrabold text-white break-words">${e.title}</h2>`}
           ${e.paragraphs.map(t => `<p class="text-sm text-gray-300 leading-relaxed break-words">${t}</p>`).join('')}
+          ${e.forum ? forumAttach(e) : ''}
           ${buttons ? `<div class="space-y-2">${buttons}</div>` : ''}
           ${reactionBar()}
         </div>
@@ -17299,7 +17723,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       if (!a || !u || a.sending) return;
       if (!isAdult(me) || needsGate(me)) { showToast('Comentar es solo para mayores de 18 años.', 'warning'); return; }
       if (commentsClosed()) { showToast('Los comentarios están cerrados.', 'info'); return; }
-      const text = a.draft.trim().slice(0, COMMENT_MAX);
+      const text = (a.draft.trim().slice(0, COMMENT_MAX - 60) + (a.gif ? ` [gif:${a.gif}]` : '')).trim();
       if (!text) { showToast('Escribe tu comentario.', 'warning'); return; }
       const wait = Math.ceil((COMMENT_WAIT - (Date.now() - lastCommentAt)) / 1000);
       if (wait > 0) { showToast(`Espera ${wait} s antes de comentar otra vez.`, 'warning'); return; }
@@ -17310,7 +17734,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       try {
         await cloud().createComment(`${engagePath(a.entry.owner, a.entry.id)}/comments/${cid}`, data, `commentGate/${u.cloudUid}`, `${a.entry.owner}/${a.entry.id}/${cid}`);
         lastCommentAt = Date.now();
-        a.comments.push({ ...data, id: cid, at: serverNow() }); a.draft = ''; a.replyTo = '';
+        a.comments.push({ ...data, id: cid, at: serverNow() }); a.draft = ''; a.replyTo = ''; a.gif = '';
       } catch (e) {
         console.warn(e);
         showToast(e && e.code === 'permission-denied' ? data.reply ? 'No se envió. Las respuestas necesitan las reglas de la v4.6.4; también hay que esperar 20 segundos entre comentarios.' : 'No se envió. Espera 20 segundos entre comentarios; si sigue fallando, faltan las reglas de la v4.6.4.' : cloudErrorText(e), 'error');
@@ -17744,7 +18168,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       if (restored) saveSnap(); else clearSnap();
       return restored;
     }
-    const RESTORE_VIEWS = ['story', 'history', 'store', 'storeall', 'achievements', 'profile', 'news', 'modes', 'analysis', 'book', 'lessons', 'puzzles', 'panel', 'reports'];
+    const RESTORE_VIEWS = ['posts', 'story', 'history', 'store', 'storeall', 'achievements', 'profile', 'news', 'modes', 'analysis', 'book', 'lessons', 'puzzles', 'panel', 'reports'];
     function saveLastView(touch) {
       if (viewRestoring) return;
       try {
@@ -17836,6 +18260,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
     function bootAuthenticatedApp() {
       const u = getActiveUser();
       if (!u) { document.getElementById('app-shell').classList.add('hidden'); document.getElementById('auth-screen').classList.remove('hidden'); return; }
+      if (accountLocked(u)) { lockedAccountFlow(u, false).then(shown => { if (!shown) bootAuthenticatedApp(); }); return; }
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       viewRestoring = true;
@@ -17862,6 +18287,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       browserNotice();
       syncPreferenceButtons();
       await loadMasterDb();
+      await loadAccountProofs(); proofsLoaded = true;
       if (getActiveUser()) bootAuthenticatedApp();
       else { document.getElementById('auth-screen').classList.remove('hidden'); toggleAuthMode(masterDb.accounts.length ? 'login' : 'register'); }
       startCloud();
