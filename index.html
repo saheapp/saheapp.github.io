@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.10.0</title>
+  <title>Sahe · Stefkoar Sahe v4.11.1</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -842,6 +842,18 @@
     @keyframes fx-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
 </style>
+<style>
+#sahe-loader{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:9999;display:none;pointer-events:none;opacity:0}
+#sahe-loader.on{display:block;animation:sl-in .2s .3s forwards}
+@keyframes sl-in{to{opacity:1}}
+#sahe-loader span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:#c4b5fd;text-shadow:0 1px 6px rgba(0,0,0,.65);font-variant-emoji:text}
+#sahe-loader .q{animation:sl-q 2.4s ease-in-out infinite}
+#sahe-loader .k{animation:sl-k 2.4s ease-in-out infinite;opacity:0}
+@keyframes sl-q{0%{transform:translateY(0);opacity:1}18%{transform:translateY(-8px);opacity:1}36%{transform:translateY(0);opacity:1}42%,100%{transform:translateY(0);opacity:0}}
+@keyframes sl-k{0%,42%{transform:translateY(0);opacity:0}48%{opacity:1}66%{transform:translateY(-8px);opacity:1}84%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(0);opacity:0}}
+html.fx-lite #sahe-loader .q,html.fx-lite #sahe-loader .k{animation:none}
+html.fx-lite #sahe-loader .k{display:none}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-obsidian-950 text-gray-100 selection:bg-violet-500/30 selection:text-violet-200">
 
@@ -1001,7 +1013,7 @@
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.10.0</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.11.1</p>
   </div>
 
   <!-- =====================================================================
@@ -1050,7 +1062,7 @@
           </button>
           <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-obsidian-800 shrink-0">
             <span class="text-base font-extrabold tracking-tight text-white">Sahe</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.10.0</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">v4.11.1</span>
           </div>
         </div>
       </div>
@@ -1354,9 +1366,11 @@
               0 / 36 Completados
             </span>
           </div>
-          <div id="story-jump" class="sticky top-[3.6rem] z-20 -mx-1 px-1 py-2 mb-3 bg-obsidian-900/95 backdrop-blur space-y-2"></div>
+          <div id="story-jump" class="mb-3 space-y-2"></div>
           <div id="story-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
+        <button id="story-capsule" type="button" onclick="toggleStoryIsland()" aria-label="Abrir capítulos" class="hidden fixed z-30 right-3 top-[4.4rem] flex items-center gap-1.5 pl-2.5 pr-3 py-2 rounded-full bg-violet-600 text-white text-xs font-bold shadow-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span id="story-capsule-n">Cap. 1</span></button>
+        <div id="story-island" class="hidden fixed z-30 left-3 right-3 top-[4.4rem] max-w-md ml-auto p-3 rounded-2xl bg-obsidian-900 border border-violet-500/40 shadow-2xl space-y-2"></div>
       </section>
 
       <!-- VIEW 5: 7 MODOS DE JUEGO (DEDICATED) -->
@@ -1481,6 +1495,10 @@
               <button data-filter="imports" onclick="renderHistoryView('imports')" class="px-3 py-1.5 rounded-xl bg-obsidian-850 text-xs font-semibold text-gray-300">Importadas</button>
             </div>
           </div>
+          <details id="history-filters" class="mb-3 rounded-2xl bg-obsidian-950 border border-obsidian-800 p-3">
+            <summary id="history-filters-sum" class="cursor-pointer text-xs font-bold text-gray-200">Filtros</summary>
+            <div id="history-filters-body" class="pt-3 space-y-2"></div>
+          </details>
           <div id="history-list-container" class="space-y-3"></div>
         </div>
       </section>
@@ -1583,6 +1601,8 @@
         </div>
         <p id="review-percent" class="text-center text-[11px] text-gray-400"></p>
         <p id="review-move-info" class="text-center text-xs min-h-[2rem]"></p>
+        <div id="review-tools" class="flex flex-wrap gap-1.5 justify-center max-w-[560px] mx-auto"></div>
+        <div id="review-explain" class="hidden max-w-[560px] mx-auto p-3 rounded-2xl bg-obsidian-900 border border-violet-500/30 text-xs text-gray-200 space-y-1"></div>
         <div class="grid grid-cols-4 gap-2 max-w-[560px] mx-auto">
           <button onclick="reviewGo(0)" aria-label="Inicio" class="py-2.5 rounded-xl bg-obsidian-800 text-white font-bold text-sm">|&lt;</button>
           <button onclick="reviewStep(-1)" aria-label="Anterior" class="py-2.5 rounded-xl bg-obsidian-800 text-white font-bold text-sm">&lt;</button>
@@ -1719,6 +1739,10 @@
             <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Gestos</p><p class="text-[11px] text-gray-400">El rival reacciona en su retrato: se alegra, se queja o piensa según la partida.</p></div><button type="button" id="panel-char-gestures" role="switch" aria-checked="false" onclick="toggleCharPref('gestures')" class="panel-switch text-white">Activado</button></div>
             <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Sonidos de personajes</p><p class="text-[11px] text-gray-400">Cada rival tiene su propia voz. Respetan el interruptor de sonidos del juego.</p></div><button type="button" id="panel-char-sounds" role="switch" aria-checked="false" onclick="toggleCharPref('sounds')" class="panel-switch text-white">Activado</button></div>
             <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Frases</p><p class="text-[11px] text-gray-400">Un globo de texto con lo que dice el rival al capturar, dar jaque o terminar la partida.</p></div><button type="button" id="panel-char-phrases" role="switch" aria-checked="false" onclick="toggleCharPref('phrases')" class="panel-switch text-white">Activado</button></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800">
+            <h3 class="text-sm font-extrabold text-violet-400 mb-1">Partidas</h3>
+            <div class="panel-row"><div class="min-w-0"><p class="text-sm font-bold text-white">Modo concentrado</p><p class="text-[11px] text-gray-400">Durante una partida no salen avisos, premios ni frases del rival. Los errores importantes sí.</p></div><button type="button" id="panel-focus" role="switch" aria-checked="false" onclick="toggleFocusMode()" class="panel-switch text-white">Desactivado</button></div>
           </div>
           <div id="panel-personal" class="p-4 rounded-2xl bg-obsidian-950 border border-obsidian-800">
             <h3 class="text-sm font-extrabold text-violet-400 mb-1">Personalización</h3>
@@ -1976,7 +2000,7 @@
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.10.0</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.11.1</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -2483,7 +2507,7 @@
     <div class="relative w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 rounded-3xl bg-obsidian-900 border border-obsidian-700 space-y-3">
       <div class="flex items-center justify-between gap-3"><h3 class="text-base font-bold text-white">Licencias de software</h3><button onclick="closeLicenses()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-xs font-semibold text-white">Cerrar</button></div>
       <h4 class="text-sm font-bold text-white pt-1">Sahe</h4>
-      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.10.0, 2 de diciembre de 2026.</p>
+      <p class="text-xs text-gray-300"><b>Copyright © 2026 Stefkoar.</b> Sahe es software libre: puedes usarlo, modificarlo y compartirlo bajo la <b>GNU GPL versión 3</b>. Se entrega <b>sin ninguna garantía</b>, ni siquiera la de servir para un fin concreto. El texto completo está al final. Versión 4.11.1, 2 de diciembre de 2026.</p>
       <p class="text-xs text-gray-300"><b>Propósito:</b> Sahe nace para jugar y aprender ajedrez entre amigos. Es la intención de quien la hizo, no una condición de la licencia: la GPL permite usar el código para cualquier fin.</p>
       <h4 class="text-sm font-bold text-white pt-1">Cómo conseguir el código</h4>
       <p class="text-xs text-gray-300"><b>Sahe:</b> el propio archivo HTML es su código y se puede abrir con un editor de texto.</p>
@@ -6174,7 +6198,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         b.setAttribute('aria-checked', String(Boolean(on))); b.textContent = on ? yes : no;
       };
       const theme = document.getElementById('panel-theme'); if (theme) theme.textContent = light ? 'Diurno' : 'Nocturno';
-      set('panel-sound', soundOn); set('panel-char-gestures', charPref.gestures); set('panel-char-sounds', charPref.sounds); set('panel-char-phrases', charPref.phrases); set('panel-notify', notifySoundOn); set('fx-btn', fxLite, 'Activados', 'Desactivados');
+      set('panel-sound', soundOn); set('panel-char-gestures', charPref.gestures); set('panel-char-sounds', charPref.sounds); set('panel-char-phrases', charPref.phrases); set('panel-notify', notifySoundOn); set('panel-focus', focusPref); set('fx-btn', fxLite, 'Activados', 'Desactivados');
       const box = document.getElementById('panel-personal');
       if (box) box.classList.toggle('hidden', officialMode(u));
       const imp = document.getElementById('import-personalize'); if (imp) imp.checked = Boolean(u && u.importPersonalize);
@@ -8048,7 +8072,16 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const tips = card('Qué trabajar', advice.length ? advice.map(a => `<div class="p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-800"><p class="text-xs font-bold text-violet-300">${a.title}</p><p class="text-xs text-gray-300 mt-0.5">${a.text}</p></div>`).join('') : `<p class="text-xs text-gray-400">${games.length < 3 ? 'Se necesitan al menos 3 partidas analizadas.' : 'Con estos datos no veo un patrón repetido lo bastante claro.'}</p>`);
       const worst = games.filter(g => g.an.worst).sort((a, b) => b.an.worst.loss - a.an.worst.loss).slice(0, 5);
       const moments = worst.length ? card('Momentos para repasar', worst.map(g => `<button onclick="openReview('${g.id}', ${g.an.worst.ply - 1})" class="w-full flex justify-between gap-2 p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-800 text-xs text-left"><span class="text-gray-200">vs ${escapeHtml(g.rival)} · jugada ${Math.ceil(g.an.worst.ply / 2)}</span><span class="font-mono text-rose-400 shrink-0">−${Math.round(g.an.worst.loss * 100)} pts</span></button>`).join('') + '<p class="text-[10px] text-gray-500">Se abre justo antes de tu error. Los puntos son probabilidad de ganar perdida.</p>') : '';
-      box.innerHTML = `${basics}${small}${tiles}<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${tips}${trend}${indexTrend}${phases}${sides}${errors}${time}${moments}</div><p class="text-[11px] text-gray-500">Análisis con Stockfish 19 Lite. Precisión, signos y consejos son estimaciones de Sahe; no coinciden necesariamente con otras plataformas.</p>`;
+      const weakPh = Object.keys(t.ph).filter(k => t.ph[k][1] >= 10).map(k => [k, t.ph[k][0] / t.ph[k][1]]).sort((x, y) => x[1] - y[1])[0];
+      const topTag = Object.keys(TAG_INFO).map(k => [k, t.tags[k] || 0]).sort((x, y) => y[1] - x[1])[0];
+      const sentences = [`Tu precisión media es ${pct1(acc)} en ${games.length} partida${games.length === 1 ? '' : 's'}.`];
+      if (weakPh) sentences.push(`Tu fase más floja es ${PHASE_NAMES[weakPh[0]].toLowerCase()} (${pct1(weakPh[1])}).`);
+      if (topTag && topTag[1] > 0) sentences.push(`Lo que más se repite: ${TAG_INFO[topTag[0]][0].toLowerCase()} (${topTag[1]}).`);
+      if (games.length >= 10) { const half = Math.min(10, Math.floor(games.length / 2)), diff = avgOf(games.slice(0, half).map(x => x.an.acc)) - avgOf(games.slice(half, half * 2).map(x => x.an.acc)); sentences.push(diff >= 1 ? 'Vas mejorando.' : diff <= -1 ? 'Últimamente has bajado un poco.' : 'Te mantienes estable.'); }
+      const conclusion = card('Conclusión', `<p class="text-xs text-gray-200 leading-relaxed">${sentences.join(' ')}</p>`);
+      const plan = planOf(u), focus = topTag && topTag[1] > 0 ? `Esta semana, enfócate en: ${TAG_INFO[topTag[0]][0].toLowerCase()}.` : 'Esta semana: mantén el ritmo.';
+      const planCard = card('Plan de la semana de Henckel', `<p class="text-[11px] text-violet-300">${focus}</p>` + PLAN_GOALS.map(([k, name, goal]) => { const n = Math.min(plan.n[k] || 0, goal); return `<div>${line(name, `${n}/${goal}`)}<div class="w-full h-1.5 mt-1 bg-obsidian-800 rounded-full overflow-hidden"><div class="h-full ${n >= goal ? 'bg-emerald-500' : 'bg-violet-500'}" style="width:${Math.round(n / goal * 100)}%"></div></div></div>`; }).join('') + '<p class="text-[10px] text-gray-500">Se reinicia cada lunes. No da monedas.</p>');
+      box.innerHTML = `${basics}${small}${tiles}${conclusion}<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${planCard}${tips}${trend}${indexTrend}${phases}${sides}${errors}${time}${moments}</div><p class="text-[11px] text-gray-500">Análisis con Stockfish 19 Lite. Precisión, signos y consejos son estimaciones de Sahe; no coinciden necesariamente con otras plataformas.</p>`;
     }
     function runDeepPlayerAnalysis() {
       const user = getActiveUser(); if (!user) return;
@@ -8057,12 +8090,26 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       renderStats();
     }
 
+    /* ===== v4.11.1 · Plan semanal de Henckel ===== */
+    const PLAN_GOALS = [['mate', 'Mates entrenados', 6], ['fix', 'Errores corregidos', 4], ['review', 'Partidas repasadas completas', 2], ['games', 'Partidas jugadas', 3]];
+    function weekKey() { const d = new Date(); const day = (d.getDay() + 6) % 7; const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - day); return `${m.getFullYear()}-${m.getMonth() + 1}-${m.getDate()}`; }
+    function planOf(u) { if (!u.plan || u.plan.week !== weekKey()) u.plan = { week: weekKey(), n: {} }; return u.plan; }
+    function planBump(u, k) { if (!u) return; const p = planOf(u); p.n[k] = (p.n[k] || 0) + 1; saveMasterDb(); }
+    {
+      const o = { rx: recordExercise, rf: recordFix, tr: trackReviewSteps, fm: finishMatch };
+      recordExercise = function (u, key) { const before = dailyOf(u).solved.length, r = o.rx.apply(this, arguments); if (dailyOf(u).solved.length > before) planBump(u, 'mate'); return r; };
+      recordFix = function (u) { const before = dailyOf(u).fixed.length, r = o.rf.apply(this, arguments); if (dailyOf(u).fixed.length > before) planBump(u, 'fix'); return r; };
+      trackReviewSteps = function (g, rv, ply) { const u = getActiveUser(), before = u && u.reviewed ? u.reviewed.full.length : 0, r = o.tr.apply(this, arguments); if (u && u.reviewed && u.reviewed.full.length > before) planBump(u, 'review'); return r; };
+      finishMatch = function () { const had = matchOver, r = o.fm.apply(this, arguments); if (!had && matchOver && !currentStoryContext) planBump(getActiveUser(), 'games'); return r; };
+    }
+
     /* ===== v4.10.0 · La Historia en dos partes, con botones para saltar de capítulo ===== */
     let storyPart = null;
     const storyPartOf = id => STORY_PART2.includes(id) ? 2 : 1;
     const storyNextKey = user => STORY_ORDER.find(k => !user.storyCompleted.includes(k) && storyOpen(k, user)) || null;
-    function setStoryPart(p) { storyPart = p; renderStoryChapters(); window.scrollTo(0, 0); }
+    function setStoryPart(p) { storyPart = p; closeStoryIsland(); renderStoryChapters(); window.scrollTo(0, 0); }
     function goStoryChapter(id) {
+      closeStoryIsland();
       if (storyPart !== storyPartOf(id)) { storyPart = storyPartOf(id); renderStoryChapters(); }
       const el = document.getElementById(`story-ch-${id}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8081,9 +8128,29 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         const tone = done ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-200' : locked ? 'bg-obsidian-950 border-obsidian-800 text-gray-500' : cur ? 'bg-violet-600/30 border-violet-400 text-white' : 'bg-obsidian-950 border-obsidian-700 text-gray-200';
         return `<button onclick="goStoryChapter('${ch.id}')" aria-label="Capítulo ${n}: ${escapeHtml(ch.title)}" class="min-w-[2.5rem] px-2.5 py-1.5 rounded-xl border text-xs font-bold ${tone}">${n}</button>`;
       }).join('');
-      box.innerHTML = `<div class="flex gap-2">${tab(1, 'Primera parte', 'Cap. 1–8')}${tab(2, 'Segunda parte', 'Cap. 9–12')}</div>
+      const html = `<div class="flex gap-2">${tab(1, 'Primera parte', 'Cap. 1–8')}${tab(2, 'Segunda parte', 'Cap. 9–12')}</div>
         <div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] text-gray-400 mr-1">Ir al capítulo</span>${chips}<button onclick="goStoryNext()" class="ml-auto px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Mi siguiente nivel</button></div>`;
+      box.innerHTML = html;
+      const isl = document.getElementById('story-island'); if (isl) isl.innerHTML = html;
     }
+    const closeStoryIsland = () => { const i = document.getElementById('story-island'); if (i) i.classList.add('hidden'); };
+    function toggleStoryIsland() { const i = document.getElementById('story-island'); if (i) i.classList.toggle('hidden'); }
+    let storyScrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (currentView !== 'story' || storyScrollTick) return;
+      storyScrollTick = true;
+      requestAnimationFrame(() => {
+        storyScrollTick = false;
+        const bar = document.getElementById('story-jump'), cap = document.getElementById('story-capsule'); if (!bar || !cap) return;
+        const past = bar.getBoundingClientRect().bottom < 64;
+        cap.classList.toggle('hidden', !past); if (!past) closeStoryIsland();
+        const cards = [...document.querySelectorAll('#story-chapters-grid [id^=story-ch-]')];
+        let cur = cards[0];
+        cards.forEach(c => { if (c.getBoundingClientRect().top <= 140) cur = c; });
+        if (cur) { const n = STORY_CHAPTERS.findIndex(c => `story-ch-${c.id}` === cur.id) + 1; document.getElementById('story-capsule-n').textContent = `Cap. ${n}`; }
+      });
+    }, { passive: true });
+    document.addEventListener('click', e => { const i = document.getElementById('story-island'); if (i && !i.classList.contains('hidden') && !e.target.closest('#story-island, #story-capsule')) closeStoryIsland(); });
 
     function renderStoryChapters() {
       const user = getActiveUser(); if (!user) return;
@@ -8282,6 +8349,63 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const HISTORY_PAGE = 30;
     let historyLimit = HISTORY_PAGE;
     function showMoreHistory() { historyLimit += HISTORY_PAGE; renderHistoryView(historyFilter); }
+    /* ===== v4.11.1 · Filtros del historial y exportar PGN ===== */
+    const historyF = { res: 'all', rival: 'all', mode: 'all', color: 'all', opening: 'all', range: 'all' };
+    let historyShown = [];
+    const RANGE_DAYS = { all: 0, '7': 7, '30': 30, '365': 365 };
+    function applyHistoryFilters(items) {
+      const f = historyF, limit = RANGE_DAYS[f.range] ? Date.now() - RANGE_DAYS[f.range] * 864e5 : 0;
+      return items.filter(g => (f.res === 'all' || g.result === f.res) && (f.rival === 'all' || g.rival === f.rival)
+        && (f.mode === 'all' || (g.mode || 'rapid') === f.mode) && (f.color === 'all' || myColorOf(g) === f.color)
+        && (!limit || (g.ts || 0) >= limit)
+        && (f.opening === 'all' || (() => { const o = openingOfGame(g); return o && o.name === f.opening; })()));
+    }
+    function setHistoryF(key, value) { historyF[key] = value; historyLimit = HISTORY_PAGE; renderHistoryView(historyFilter); document.getElementById('history-filters').open = true; }
+    function clearHistoryF() { Object.keys(historyF).forEach(k => { historyF[k] = 'all'; }); renderHistoryView(historyFilter); }
+    function paintHistoryFilters(all) {
+      const body = document.getElementById('history-filters-body'), sum = document.getElementById('history-filters-sum'); if (!body) return;
+      const uniq = list => [...new Set(list.filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'es'));
+      const sel = (key, label, opts) => `<label class="block text-[11px] text-gray-400">${label}<select onchange="setHistoryF('${key}', this.value)" class="mt-0.5 block w-full px-2.5 py-2 rounded-xl bg-obsidian-900 border border-obsidian-700 text-xs text-white">${opts.map(([v, t]) => `<option value="${escapeHtml(v)}" ${historyF[key] === v ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></label>`;
+      const modes = uniq(all.map(g => g.mode || 'rapid')).map(m => [m, (GAME_MODES_DATA.find(x => x.id === m) || { name: m }).name]);
+      const openings = uniq(all.map(g => { const o = openingOfGame(g); return o && o.name; })).map(n => [n, n]);
+      const active = Object.values(historyF).filter(v => v !== 'all').length;
+      sum.textContent = active ? `Filtros (${active} activos)` : 'Filtros y exportar';
+      body.innerHTML = `<div class="grid grid-cols-2 gap-2">
+        ${sel('res', 'Resultado', [['all', 'Todos'], ['win', 'Victorias'], ['loss', 'Derrotas'], ['draw', 'Tablas']])}
+        ${sel('color', 'Color', [['all', 'Todos'], ['w', 'Blancas'], ['b', 'Negras']])}
+        ${sel('range', 'Fecha', [['all', 'Siempre'], ['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['365', 'Último año']])}
+        ${sel('mode', 'Modo', [['all', 'Todos'], ...modes])}
+        ${sel('rival', 'Rival', [['all', 'Todos'], ...uniq(all.map(g => g.rival)).map(r => [r, r])])}
+        ${sel('opening', 'Apertura', [['all', 'Todas'], ...openings])}
+      </div>
+      <p class="text-[11px] text-gray-400">${applyHistoryFilters(all).length} de ${all.length} partidas.</p>
+      <div class="flex flex-wrap gap-2"><button onclick="clearHistoryF()" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-gray-200 text-[11px] font-bold">Quitar filtros</button><button onclick="exportPgnList(true)" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Descargar PGN</button><button onclick="exportPgnList(false)" class="px-3 py-1.5 rounded-xl bg-obsidian-800 text-gray-200 text-[11px] font-bold">Copiar PGN</button></div>`;
+    }
+    function gamePgn(g) {
+      const u = getActiveUser(), dt = new Date(g.ts || Date.now()), p2 = n => String(n).padStart(2, '0');
+      const mine = myColorOf(g), white = mine === 'w' ? u.username : g.rival, black = mine === 'w' ? g.rival : u.username;
+      const res = g.result === 'draw' ? '1/2-1/2' : ((g.result === 'win') === (mine === 'w')) ? '1-0' : '0-1';
+      const strip = t => String(t || '').split('\n').filter(l => !l.trim().startsWith('[')).join(' ').replace(/\s+/g, ' ').trim();
+      let body = strip(g.pgn);
+      if (!body) { try { const m = gameMoves(g); body = strip(replayTo(g, m, m.uci.length).pgn()); } catch (e) {} }
+      body = body.replace(/\s*(1-0|0-1|1\/2-1\/2|\*)\s*$/, '');
+      let op = null; try { op = openingOfGame(g); } catch (e) {}
+      const head = [['Event', 'Partida de Sahe'], ['Site', 'Sahe'], ['Date', `${dt.getFullYear()}.${p2(dt.getMonth() + 1)}.${p2(dt.getDate())}`], ['Round', '-'], ['White', white], ['Black', black], ['Result', res],
+        g.mode === 'chess960' ? ['Variant', 'Chess960'] : null, g.startFen ? ['SetUp', '1'] : null, g.startFen ? ['FEN', g.startFen] : null, op ? ['Opening', op.name] : null].filter(Boolean);
+      return `${head.map(([k, v]) => `[${k} "${String(v).replace(/"/g, "'")}"]`).join('\n')}\n\n${body} ${res}\n`;
+    }
+    function copyGamePgn(id) { const u = getActiveUser(), g = findGame(u, id); if (!g) return; copyTextToClipboard(gamePgn(g), 'PGN copiado.'); }
+    function exportPgnList(download) {
+      const list = historyShown.filter(g => g.movesCount); if (!list.length) { showToast('No hay partidas con estos filtros.', 'info'); return; }
+      const text = list.map(gamePgn).join('\n');
+      if (!download) { copyTextToClipboard(text, `PGN de ${list.length} partidas copiado.`); return; }
+      try {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/x-chess-pgn' }));
+        a.download = `Sahe_partidas_${list.length}.pgn`; a.click();
+        showToast(`PGN de ${list.length} partidas listo.`, 'success');
+      } catch (e) { console.warn(e); copyTextToClipboard(text, 'No se pudo descargar; PGN copiado.'); }
+    }
+
     function renderHistoryView(filter = 'all') {
       if (filter !== historyFilter) historyLimit = HISTORY_PAGE;
       historyFilter = filter;
@@ -8291,6 +8415,9 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       let items = user.history;
       if (filter === 'rated') items = items.filter(g => g.rated);
       if (filter === 'story') items = items.filter(g => g.isStory);
+      paintHistoryFilters(items);
+      items = applyHistoryFilters(items);
+      historyShown = items;
       const container = document.getElementById('history-list-container');
       if (items.length === 0) { container.innerHTML = '<p class="text-xs text-gray-500 p-4 bg-obsidian-950 rounded-2xl">Sin partidas en esta categoría.</p>'; return; }
       const more = items.length - historyLimit;
@@ -8307,7 +8434,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
             <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
               ${idxOf(g) ? `<span class="text-[11px] text-gray-300">Índice <b class="font-mono text-violet-400">${g.idx.total.toFixed(1)}</b></span>` : g.wantsIndex ? '<span class="text-[11px] text-gray-500">Índice pendiente</span>' : ''}
               <span class="text-xs font-mono font-bold ${g.rated ? (g.eloDelta >= 0 ? 'text-emerald-400' : 'text-rose-400') : 'text-gray-500'}">${g.rated ? `${g.eloDelta >= 0 ? '+' : ''}${g.eloDelta} Elo` : 'Sin Elo'}</span>
-              ${g.movesCount ? `<button onclick="openReview('${g.id}')" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Repasar</button>` : ''}
+              ${g.movesCount ? `<button onclick="copyGamePgn('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-obsidian-800 text-gray-200 text-[11px] font-bold">PGN</button><button onclick="openReview('${g.id}')" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold">Repasar</button>` : ''}
             </div>
             ${g.movesCount && canShareNews() && gameMoves(g) ? `<div class="shrink-0">${newsShareButton('game', g.id)}</div>` : ''}
             ${reviewJobs.has(g.id) ? `<div class="w-full basis-full" data-job="${g.id}">${progressHtml(reviewJobs.get(g.id))}</div>` : ''}
@@ -8653,12 +8780,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.10.0', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.1', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.10.0', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.11.1', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -10245,7 +10372,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.10.0', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.11.1', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -12449,6 +12576,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     const reviewGame = () => { const u = getActiveUser(); return u && reviewState && findGame(u, reviewState.id); };
     function reviewGo(ply) {
       if (!reviewState) return;
+      reviewState.variant = null; variantToken++;
       const before = reviewState.ply;
       reviewState.ply = Math.max(0, Math.min(reviewState.moves.uci.length, ply));
       renderReview();
@@ -12502,7 +12630,108 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const full = replayTo(g, moves, moves.uci.length).history();
       document.getElementById('review-move-list').innerHTML = full.map((san, i) => `<button onclick="reviewGo(${i + 1})" class="px-2 py-1 rounded-lg text-[11px] font-mono ${i + 1 === ply ? 'bg-violet-600 text-white' : 'bg-obsidian-950 text-gray-300'}">${i % 2 === 0 ? `${i / 2 + 1}. ` : ''}${escapeHtml(sanEs(san))}${rv && rv.marks[i] ? ` <b style="color:${i + 1 === ply ? '#fff' : MARK_INFO[rv.marks[i]].color}">${rv.marks[i]}</b>` : ''}</button>`).join('');
       renderReviewHeader();
+      renderReviewTools(g, rv, ply, flip);
       trackReviewSteps(g, rv, ply);
+    }
+    /* ===== v4.11.1 · Explicar errores, siguiente error y probar variantes ===== */
+    let variantEngine = null, variantToken = 0, variantStopTimer = null;
+    const PIECE_ES = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' };
+    function describeMove(board, san) {
+      const m = board.moves({ verbose: true }).find(x => x.san === san); if (!m) return '';
+      if (san.includes('#')) return `da mate con ${PIECE_ES[m.piece]} a ${m.to}`;
+      const parts = [];
+      if (m.captured) parts.push(`captura ${PIECE_ES[m.captured]} en ${m.to}`);
+      if (san.includes('+')) parts.push('da jaque');
+      if (m.flags.includes('k') || m.flags.includes('q')) parts.push('enroca');
+      if (m.promotion) parts.push('corona un peón');
+      return parts.length ? parts.join(' y ') : `mueve ${PIECE_ES[m.piece]} a ${m.to}`;
+    }
+    function explainMove(g, rv, ply) {
+      try {
+        const i = ply - 1, moves = reviewState.moves, before = replayTo(g, moves, i), after = replayTo(g, moves, ply);
+        const played = after.history({ verbose: true }).pop(), mine = played.color === myColorOf(g), out = [];
+        const wpOf = k => played.color === 'w' ? rv.wp[k] : 100 - rv.wp[k];
+        const was = Math.round(wpOf(i)), now = Math.round(wpOf(ply));
+        out.push(was - now >= 5 ? `${mine ? 'Tu ventaja' : 'La ventaja del rival'} bajó de ${was}% a ${now}%.` : 'La valoración casi no cambió con esta jugada.');
+        const best = rv.best[i];
+        if (best && best !== played.san) {
+          const d = describeMove(before, best);
+          out.push(`La mejor era ${escapeHtml(sanEs(best))}${d ? `: ${d}` : ''}.`);
+        }
+        if (was - now >= 8) {
+          if (after.moves({ verbose: true }).some(x => x.to === played.to && x.captured)) out.push(`La pieza que moviste a ${played.to} quedó atacada.`);
+          const reply = rv.best[ply];
+          if (reply) { const d = describeMove(after, reply); if (/captura|jaque|mate|corona/.test(d)) out.push(`El rival podía responder ${escapeHtml(sanEs(reply))}: ${d}.`); }
+        }
+        (rv.tags[i] || []).forEach(t => out.push(`${TAG_INFO[t][0]}: ${TAG_INFO[t][1]}`));
+        return out.map(t => `<p>${t}</p>`).join('');
+      } catch (e) { console.warn(e); return '<p>No se pudo explicar esta jugada.</p>'; }
+    }
+    function toggleReviewExplain() { if (!reviewState) return; reviewState.explainPly = reviewState.explainPly === reviewState.ply ? null : reviewState.ply; renderReview(); }
+    function reviewNextError() {
+      const g = reviewGame(), rv = g && isCurrentReview(g.review) ? g.review : null; if (!rv || !reviewState) return;
+      const first = firstIndexOf(g), errs = rv.marks.map((m, i) => (i % 2 === first && (m === '?' || m === '??')) ? i + 1 : 0).filter(Boolean);
+      if (!errs.length) { showToast('No hay errores tuyos en esta partida.', 'info'); return; }
+      const next = errs.find(p => p > reviewState.ply) || errs[0];
+      reviewGo(next); reviewState.explainPly = next; renderReview();
+    }
+    function reviewVariantStart() {
+      const g = reviewGame(); if (!g || !reviewState) return;
+      reviewState.explainPly = null;
+      reviewState.variant = { game: new Chess(replayTo(g, reviewState.moves, reviewState.ply).fen()), selected: null, san: [], eval: '' };
+      renderReview(); evalVariant();
+    }
+    function reviewVariantStop() { if (reviewState) { reviewState.variant = null; variantToken++; renderReview(); } }
+    function reviewVariantUndo() {
+      const v = reviewState && reviewState.variant; if (!v || !v.san.length) return;
+      v.game.undo(); v.san.pop(); v.selected = null; renderReview(); evalVariant();
+    }
+    function clickVariantSquare(sq) {
+      const v = reviewState && reviewState.variant; if (!v) return;
+      if (v.selected) {
+        const mv = v.game.moves({ square: v.selected, verbose: true }).find(m => m.to === sq);
+        if (mv) { const r = v.game.move({ from: mv.from, to: mv.to, promotion: 'q' }); if (r) { v.san.push(r.san); v.selected = null; playMoveSound(r); renderReview(); evalVariant(); return; } }
+      }
+      const piece = v.game.get(sq);
+      v.selected = piece && piece.color === v.game.turn() ? sq : null;
+      renderReview();
+    }
+    async function evalVariant() {
+      const v = reviewState && reviewState.variant; if (!v) return;
+      const token = ++variantToken;
+      if (v.game.in_checkmate()) { v.eval = 'Jaque mate.'; renderReview(); return; }
+      if (v.game.in_draw() || v.game.in_stalemate()) { v.eval = 'Tablas.'; renderReview(); return; }
+      v.eval = 'Evaluando…'; paintVariantNote();
+      try {
+        variantEngine = variantEngine || createStockfish();
+        const r = await variantEngine.search(`position fen ${v.game.fen()}`, 300000);
+        clearTimeout(variantStopTimer); variantStopTimer = setTimeout(() => { try { variantEngine.stop(); } catch (e) {} }, 60000);
+        if (token !== variantToken || !reviewState || reviewState.variant !== v) return;
+        const p = winPct(r[0]), white = Math.round(v.game.turn() === 'w' ? p : 100 - p);
+        v.eval = `Ventaja estimada · Blancas ${white}% · Negras ${100 - white}%`;
+      } catch (e) { console.warn(e); if (token === variantToken) v.eval = 'No se pudo evaluar ahora.'; }
+      if (reviewState && reviewState.variant === v) paintVariantNote();
+    }
+    function paintVariantNote() {
+      const v = reviewState && reviewState.variant, info = document.getElementById('review-move-info'); if (!v || !info) return;
+      info.innerHTML = `<b class="text-violet-300">Variante</b> <span class="font-mono text-gray-300">${v.san.map(escapeHtml).map(sanEs).join(' ') || 'toca una pieza y mueve'}</span><span class="block text-[11px] text-gray-400">${v.eval}</span>`;
+    }
+    function renderReviewTools(g, rv, ply, flip) {
+      const box = document.getElementById('review-tools'), ex = document.getElementById('review-explain'); if (!box) return;
+      const btn = (label, fn, tone) => `<button onclick="${fn}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${tone || 'bg-obsidian-800 text-gray-100'}">${label}</button>`;
+      const v = reviewState.variant;
+      if (v) {
+        const targets = v.selected ? v.game.moves({ square: v.selected, verbose: true }).map(m => m.to) : [];
+        drawBoard(document.getElementById('review-board'), v.game, { flip, selected: v.selected, targets, onSquare: clickVariantSquare });
+        paintVariantNote();
+        box.innerHTML = btn('Deshacer', 'reviewVariantUndo()') + btn('Volver a la partida', 'reviewVariantStop()', 'bg-violet-600 text-white');
+        ex.classList.add('hidden'); return;
+      }
+      box.innerHTML = btn('Probar variante', 'reviewVariantStart()') + (rv && !g.imported ? btn('Siguiente error', 'reviewNextError()') : '')
+        + (rv && ply > 0 ? btn(reviewState.explainPly === ply ? 'Ocultar explicación' : 'Explicar jugada', 'toggleReviewExplain()') : '');
+      const show = rv && ply > 0 && reviewState.explainPly === ply;
+      ex.classList.toggle('hidden', !show);
+      if (show) ex.innerHTML = explainMove(g, rv, ply);
     }
     function showReviewButton(gameId) {
       const btn = document.getElementById('btn-review-last');
@@ -13806,7 +14035,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ----- Entrenamiento y corrección de errores (no dan monedas por sí solos) ----- */
     let train = null, checker = null, checkerTimer = null;
     function nextBankExercise(u) {
-      const order = shuffled(TRAIN_BANK.map((x, i) => i), seededRandom(`${u.id}|bank`));
+      const order = shuffled(TRAIN_BANK.map((x, i) => i).filter(i => trainTheme === 'all' || String(TRAIN_BANK[i][1]) === trainTheme), seededRandom(`${u.id}|bank`));
       const seen = new Set((u.train && u.train.seen) || []), today = new Set(dailyOf(u).solved);
       const item = i => ({ fen: TRAIN_BANK[i][0], n: TRAIN_BANK[i][1], key: puzzleKey(TRAIN_BANK[i][0]) });
       let index = order.find(i => !seen.has(i));
@@ -13821,12 +14050,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     function mistakeQueue(u) {
       const today = new Set(dailyOf(u).fixed);
-      return mistakesOf(u).filter(p => !today.has(p.id)).sort((a, b) => (a.solvedAt || 0) - (b.solvedAt || 0) || (b.fails || 0) - (a.fails || 0));
+      return mistakesOf(u).filter(p => !today.has(p.id) && (fixTheme === 'all' || mistakeTags(u, p).some(t => FIX_THEMES[fixTheme][1].includes(t)))).sort((a, b) => (a.solvedAt || 0) - (b.solvedAt || 0) || (b.fails || 0) - (a.fails || 0));
     }
     function startFix(skipId) {
       const u = getActiveUser(); if (!u) return;
       const queue = mistakeQueue(u), p = queue.find(x => x.id !== skipId) || queue[0];
-      if (!p) { showToast(mistakesOf(u).length ? 'Hoy ya corregiste todos tus errores guardados.' : 'Aún no hay errores graves detectados. Analiza tus partidas en el Diagnóstico.', 'info'); closeTrain(); return; }
+      if (!p) { showToast(mistakesOf(u).length ? (fixTheme === 'all' ? 'Hoy ya corregiste todos tus errores guardados.' : 'No hay errores de este tema por practicar hoy.') : 'Aún no hay errores graves detectados. Analiza tus partidas en el Diagnóstico.', 'info'); closeTrain(); return; }
       openTrain({ kind: 'fix', id: p.id, fen: p.fen, title: 'Corrige tu error' });
     }
     function openTrain(data) {
@@ -13985,12 +14214,22 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         startTraining();
       } else startFix(train.id);
     }
+    let trainTheme = 'all', fixTheme = 'all';
+    const FIX_THEMES = { all: ['Todos', null], mate: ['Mates', ['mate_missed', 'mate_allowed']], material: ['Material', ['material_lost', 'material_missed']], ventaja: ['Ventaja', ['advantage_thrown']] };
+    function mistakeTags(u, p) {
+      const m = /^SF-(.+)-(\d+)$/.exec(String(p.id)); if (!m) return [];
+      const g = findGame(u, m[1]); const rv = g && g.review;
+      return (rv && rv.tags && rv.tags[Number(m[2])]) || [];
+    }
+    function setTrainTheme(v) { trainTheme = v; renderTrainCards(); }
+    function setFixTheme(v) { fixTheme = v; renderTrainCards(); }
     function renderTrainCards() {
       const u = getActiveUser(), box = document.getElementById('train-cards'); if (!u || !box) return;
       const d = dailyOf(u), total = mistakesOf(u).length, left = mistakeQueue(u).length;
-      const card = (title, text, done, label, fn) => `<div class="p-3.5 rounded-2xl bg-obsidian-950 border border-obsidian-800 space-y-2"><div class="flex justify-between gap-2"><h3 class="text-sm font-bold text-white">${title}</h3><span class="text-xs font-mono text-violet-400">${Math.min(done, 3)}/3</span></div><p class="text-[11px] text-gray-400">${text}</p><button onclick="${fn}" class="w-full py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">${label}</button></div>`;
-      box.innerHTML = card('Entrenar', 'Mates en 1 y en 2. Con 3 mantienes la racha. No dan monedas.', d.solved.length, 'Entrenar', 'startTraining()') +
-        card('Corregir mis errores', total ? `${left} de ${total} posiciones por practicar hoy. Con 3 mantienes la racha.` : 'Aparecerán cuando el análisis detecte errores graves (??) en tus partidas.', d.fixed.length, 'Corregir un error', 'startFix()');
+      const chips = (list, cur, fn) => `<div class="flex flex-wrap gap-1">${list.map(([v, t]) => `<button onclick="${fn}('${v}')" aria-pressed="${cur === v}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${cur === v ? 'bg-violet-600 text-white' : 'bg-obsidian-900 border border-obsidian-800 text-gray-300'}">${t}</button>`).join('')}</div>`;
+      const card = (title, text, done, label, fn, extra = '') => `<div class="p-3.5 rounded-2xl bg-obsidian-950 border border-obsidian-800 space-y-2"><div class="flex justify-between gap-2"><h3 class="text-sm font-bold text-white">${title}</h3><span class="text-xs font-mono text-violet-400">${Math.min(done, 3)}/3</span></div><p class="text-[11px] text-gray-400">${text}</p>${extra}<button onclick="${fn}" class="w-full py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">${label}</button></div>`;
+      box.innerHTML = card('Entrenar', 'Mates en 1 y en 2. Con 3 mantienes la racha. No dan monedas.', d.solved.length, 'Entrenar', 'startTraining()', chips([['all', 'Mezcla'], ['1', 'Mate en 1'], ['2', 'Mate en 2']], trainTheme, 'setTrainTheme')) +
+        card('Corregir mis errores', total ? `${left} de ${total} posiciones por practicar hoy${fixTheme === 'all' ? '' : ` (tema: ${FIX_THEMES[fixTheme][0]})`}. Con 3 mantienes la racha.` : 'Aparecerán cuando el análisis detecte errores graves (??) en tus partidas.', d.fixed.length, 'Corregir un error', 'startFix()', chips(Object.entries(FIX_THEMES).map(([k, x]) => [k, x[0]]), fixTheme, 'setFixTheme'));
     }
 
     /* ----- Calendario de racha, tareas y misiones en la ventana de la llama ----- */
@@ -14481,7 +14720,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v4.10.0 · Reportar fallos del juego ===== */
-    const BUG_APP_VERSION = '4.10.0';
+    const BUG_APP_VERSION = '4.11.1';
     const recentErrors = [];
     window.addEventListener('error', e => { recentErrors.push(`${String(e.message || '').slice(0, 110)}${e.lineno ? ` (línea ${e.lineno})` : ''}`); if (recentErrors.length > 5) recentErrors.shift(); });
     window.addEventListener('unhandledrejection', e => { recentErrors.push(`Promesa: ${String((e.reason && e.reason.message) || e.reason || '').slice(0, 110)}`); if (recentErrors.length > 5) recentErrors.shift(); });
@@ -14523,7 +14762,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       try {
         adminBugs = (await cloud().list('bugs', 40)).sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || (b.at || 0) - (a.at || 0));
         renderAdminBugs();
-      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.10.0 en Firebase.' : cloudErrorText(e))}</p>`; }
+      } catch (e) { console.warn(e); box.innerHTML = `<p class="text-xs text-rose-400">${escapeHtml(e && e.code === 'permission-denied' ? 'Faltan las reglas de la 4.11.1 en Firebase.' : cloudErrorText(e))}</p>`; }
     }
     function renderAdminBugs() {
       const safe = v => escapeHtml(String(v == null ? '' : v));
@@ -14833,7 +15072,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
         target.sentToday = giftSentToday();
       } catch (e) {
         console.warn(e);
-        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.10.0.' : cloudErrorText(e);
+        target.error = e && e.code === 'permission-denied' ? 'Firestore rechazó el acceso: publica las reglas de la v4.11.1.' : cloudErrorText(e);
       }
       if (giftTarget === target) renderGiftModal();
     }
@@ -14923,7 +15162,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
           saveMasterDb(); syncUserHeaderAndAvatars();
         }
         showToast(e && e.code === 'gift/limit' ? `Pasarías el límite de ${GIFT_DAILY_COINS} monedas de hoy.`
-          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.10.0 estén publicadas.`
+          : rejected ? `Firebase rechazó el regalo (${e.code}). Tus monedas no se gastaron. Revisa que las reglas de la 4.11.1 estén publicadas.`
           : id ? 'No se confirmó el envío. Si no llegó, tus monedas volverán solas con conexión.'
           : cloudErrorText(e), 'error');
       } finally {
@@ -15288,6 +15527,15 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     /* ===== v3.18.2 · Noticias ===== */
     /* Solo actualizaciones grandes: los parches no se anuncian */
     const NEWS_UPDATES = [{
+      id: 'v41101', at: new Date(2026, 11, 3, 18, 0).getTime(),
+      title: () => 'Sahe 4.11.1: analiza, filtra y concéntrate',
+      paragraphs: [
+        'En <b>Mi registro</b> ya puedes <b>filtrar</b> tus partidas (resultado, color, fecha, modo, rival y apertura) y <b>exportar PGN</b>, una por una o todas.',
+        'En el repaso hay <b>Probar variante</b>, <b>Explicar jugada</b> y <b>Siguiente error</b>. En <b>Puzzles</b> eliges tema, y en <b>Diagnóstico</b> hay conclusión y el plan de la semana de Henckel.',
+        'Nuevo <b>modo concentrado</b> (Panel de control): sin avisos ni frases durante la partida. Y una pequeña animación de carga al cambiar de pantalla.'
+      ],
+      button: ['Ir a Mi registro', 'history']
+    }, {
       id: 'v41000', at: new Date(2026, 11, 3, 12, 0).getTime(),
       title: () => 'Sahe 4.10: más orden y menos sustos',
       paragraphs: [
@@ -16264,6 +16512,52 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       window.addEventListener('pagehide', () => { saveSnap(); });
     }
 
+    /* ===== v4.11.1 · Modo concentrado ===== */
+    const FOCUS_KEY = 'sahe_focus';
+    let focusPref = (() => { try { return localStorage.getItem(FOCUS_KEY) === 'on'; } catch (e) { return false; } })();
+    const inFocusMatch = () => focusPref && gameActive && !matchOver && currentView === 'play';
+    function toggleFocusMode() {
+      focusPref = !focusPref;
+      try { localStorage.setItem(FOCUS_KEY, focusPref ? 'on' : 'off'); } catch (e) {}
+      if (!focusPref) { try { charHideBubble(); } catch (e) {} }
+      renderPanelView();
+    }
+    {
+      const oToast = showToast, oSay = charSay;
+      showToast = function (message, type) { if (inFocusMatch() && (type === undefined || type === 'info' || type === 'success')) return; return oToast.apply(this, arguments); };
+      charSay = function () { if (inFocusMatch()) return false; return oSay.apply(this, arguments); };
+    }
+
+    /* ===== v4.11.1 · Carga breve al cambiar de pantalla (reina y rey) ===== */
+    let loaderBusy = false, loaderTimer = null;
+    function showLoader() {
+      const el = document.getElementById('sahe-loader'); if (!el) return;
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      clearTimeout(loaderTimer); loaderTimer = setTimeout(hideLoader, 4000);
+    }
+    function hideLoader() { clearTimeout(loaderTimer); const el = document.getElementById('sahe-loader'); if (el) el.classList.remove('on'); }
+    const userClick = () => { const e = window.event; return Boolean(e && e.isTrusted && e.type === 'click'); };
+    const HEAVY_VIEWS = ['analysis', 'history', 'review', 'story', 'puzzles', 'achievements', 'profile', 'store', 'storeall', 'panel', 'lessons', 'book', 'nerds'];
+    function deferWithLoader(fn, self, args) {
+      loaderBusy = true; showLoader();
+      requestAnimationFrame(() => requestAnimationFrame(() => { try { fn.apply(self, args); } catch (e) { console.warn(e); } finally { loaderBusy = false; hideLoader(); } }));
+    }
+    {
+      const oSwitch = switchMainView, oReview = openReview;
+      switchMainView = function (v) {
+        if (!loaderBusy && !navGoingBack && HEAVY_VIEWS.includes(v) && v !== currentView && userClick()) {
+          const fromBar = navFromBar, self = this, args = arguments;
+          deferWithLoader(function () { navFromBar = fromBar; return oSwitch.apply(self, args); }, this, []);
+          return;
+        }
+        return oSwitch.apply(this, arguments);
+      };
+      openReview = function () {
+        if (!loaderBusy && userClick()) { deferWithLoader(oReview, this, arguments); return; }
+        return oReview.apply(this, arguments);
+      };
+    }
+
     function bootAuthenticatedApp() {
       const u = getActiveUser();
       if (!u) { document.getElementById('app-shell').classList.add('hidden'); document.getElementById('auth-screen').classList.remove('hidden'); return; }
@@ -16290,5 +16584,6 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       startCloud();
     };
   </script>
+<div id="sahe-loader" aria-hidden="true"><span class="q">&#9819;</span><span class="k">&#9818;</span></div>
 </body>
 </html>
