@@ -19,7 +19,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sahe · Stefkoar Sahe v4.12.0</title>
+  <title>Sahe · Stefkoar Sahe v4.12.1</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07080b">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -1065,7 +1065,7 @@ html.fx-lite #sahe-loader .k{display:none}
         </div>
       </form>
     </div>
-    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.12.0</p>
+    <p class="mt-6 text-[11px] text-gray-500">Stefkoar Sahe · Stefkoar · v4.12.1</p>
   </div>
 
   <!-- =====================================================================
@@ -1977,6 +1977,7 @@ html.fx-lite #sahe-loader .k{display:none}
             <div id="pc-picker" class="hidden space-y-1.5"></div>
             <div id="pc-atts" class="space-y-1.5"></div>
           </div>
+          <div id="pc-alert-row" class="hidden"><label class="flex items-center gap-2 text-xs text-gray-300"><input type="checkbox" id="pc-alert" class="w-4 h-4 accent-violet-500"> Mostrar a todos al entrar</label></div>
           <p id="pc-note" class="text-xs text-gray-400">Puedes publicar una vez por hora.</p>
           <div class="grid grid-cols-3 gap-2"><button type="button" onclick="closePostCompose()" class="min-h-[50px] rounded-xl bg-obsidian-850 border border-obsidian-700 text-sm font-bold text-gray-100">Cancelar</button><button type="button" id="pc-submit" onclick="publishPost()" class="col-span-2 min-h-[50px] rounded-xl bg-violet-600 text-white text-sm font-extrabold disabled:opacity-50">Publicar</button></div>
         </div>
@@ -2072,7 +2073,7 @@ html.fx-lite #sahe-loader .k{display:none}
     </nav>
 
     <footer class="border-t border-obsidian-800/80 py-4 px-4 text-center text-[11px] text-gray-500">
-      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.12.0</span><br>
+      <span class="select-none" onclick="tapSignature()">Stefkoar Sahe · Stefkoar · v4.12.1</span><br>
       <button type="button" onclick="openLicenses()" class="underline">© 2026 Stefkoar · GPLv3, sin garantía</button>
     </footer>
   </div>
@@ -9868,12 +9869,12 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
     const backupAccount = u => { if (!isCloudAccount(u)) return u; const { password, ...rest } = u; return rest; };
     function exportBackupJson() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.0', account: backupAccount(u) }, null, 2);
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.1', account: backupAccount(u) }, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
       a.download = `Sahe_${u.username}_${u.id}.json`; a.click();
     }
     function copyBackupText() {
-      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.0', account: backupAccount(u) });
+      const u = getActiveUser(), payload = JSON.stringify({ saheBackup: true, version: '4.12.1', account: backupAccount(u) });
       copyTextToClipboard(payload, 'Código de respaldo copiado. Guárdalo en tus Notas.');
     }
     function openRestoreBackupPrompt() { document.getElementById('paste-backup-textarea').value = ''; openModal('backup-import-modal'); }
@@ -11675,7 +11676,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
       const { local, remote, revision } = conflictData;
       /* La versión descartada se guarda como copia de seguridad en este dispositivo */
       const discarded = choice === 'cloud' ? cloudPayload(local) : stableText(remote);
-      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.12.0', account: JSON.parse(discarded) })); }
+      try { localStorage.setItem('sahe_conflict_copy', JSON.stringify({ saheBackup: true, version: '4.12.1', account: JSON.parse(discarded) })); }
       catch (e) { showToast('No se pudo guardar la copia de seguridad; cancela y guarda un respaldo primero.', 'error'); return; }
       conflictData = null; conflictUid = null; closeModal('conflict-modal');
       if (choice === 'cloud') applyRemote(local, remote, revision);
@@ -16075,7 +16076,7 @@ return Object.fromEntries(Object.entries(all).map(([key,art])=>[key,`<img class=
     }
 
     /* ===== v4.10.0 · Reportar fallos del juego ===== */
-    const BUG_APP_VERSION = '4.12.0';
+    const BUG_APP_VERSION = '4.12.1';
     const recentErrors = [];
     window.addEventListener('error', e => { recentErrors.push(`${String(e.message || '').slice(0, 110)}${e.lineno ? ` (línea ${e.lineno})` : ''}`); if (recentErrors.length > 5) recentErrors.shift(); });
     window.addEventListener('unhandledrejection', e => { recentErrors.push(`Promesa: ${String((e.reason && e.reason.message) || e.reason || '').slice(0, 110)}`); if (recentErrors.length > 5) recentErrors.shift(); });
@@ -17067,8 +17068,11 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
     }
     const validAnnouncement = a => a && typeof a.title === 'string' && typeof a.body === 'string' && /^[A-Za-z0-9_-]{1,90}$/.test(a.id);
     function setAnnouncements(docs) {
-      announcements = docs.filter(validAnnouncement);
+      const valid = docs.filter(validAnnouncement);
+      postAlerts = valid.map(alertOf).filter(Boolean).sort((x, y) => y.at - x.at);
+      announcements = valid.filter(a => !ALERT_RE.test(String(a.body || '')));
       announcementState.error = '';
+      setTimeout(() => maybeShowPostAlert(0), 1200);
       renderNewsView(); announceSupport(); updateChatBadges();
       if (currentView === 'support') renderSupport();
     }
@@ -17138,7 +17142,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
     }
     async function loadAnnouncements() {
       const u = myCloud();
-      if (!u) { announcements = []; announcementState = { uid: null, error: '', at: 0 }; return; }
+      if (!u) { announcements = []; postAlerts = []; announcementState = { uid: null, error: '', at: 0 }; return; }
       try {
         const docs = await cloud().list('announcements', 20);
         if (myCloud() !== u) return;
@@ -17351,6 +17355,8 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       document.getElementById('pc-title').value = pc.title || '';
       document.getElementById('pc-body').innerHTML = pc.body ? postHtml(pc.body) : '';
       document.getElementById('pc-note').classList.toggle('hidden', Boolean(pc.id));
+      document.getElementById('pc-alert').checked = false; updateAlertRow();
+      checkNewsAdmin().then(updateAlertRow);
       document.getElementById('pc-submit').textContent = pc.id ? 'Guardar cambios' : 'Publicar';
       renderPcCats(); renderPcAtts(); pcCount();
     }
@@ -17432,6 +17438,13 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
           const data = { uid: u.cloudUid, name: String(u.username).slice(0, 40), saheId: u.id, cat: pc.cat, title, body, att, at: TS };
           await cloud().createComment(`forum/${id}`, data, `forumGate/${u.cloudUid}`, id);
           try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+          if (document.getElementById('pc-alert').checked && canPublishOfficial()) {
+            try {
+              const annId = `a${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+              await cloud().put(`announcements/${annId}`, { title: title.slice(0, 80), body: `[[post:${id}]] ${postPlain(body).replace(/\s+/g, ' ').trim().slice(0, 280)}`, support: false, at: TS });
+              markAlertSeen(annId);
+            } catch (e) { console.warn(e); showToast('Se publicó, pero no se pudo crear el aviso.', 'warning'); }
+          }
           forumPosts.unshift({ ...data, id, at: serverNow() }); forumState.at = 0;
           showToast('Publicado.', 'success');
           pc = { cat: 'offtopic', id: '', games: [], stats: [], picker: '' };
@@ -17454,6 +17467,30 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
       } catch (err) { console.warn(err); showToast(engageError(err), 'error'); }
     }
 
+
+    /* ===== v4.12.1 · Aviso de una publicación del administrador ===== */
+    const ALERT_RE = /^\[\[post:(p[a-z0-9]{6,40})\]\]\s*/, ALERT_DAYS = 30;
+    let postAlerts = [], alertBusy = false;
+    const alertOf = a => { const m = ALERT_RE.exec(String(a.body || '')); return m ? { id: m[1], annId: a.id, title: String(a.title), extract: String(a.body).slice(m[0].length), at: Number(a.at) || 0 } : null; };
+    function updateAlertRow() { const row = document.getElementById('pc-alert-row'); if (row) row.classList.toggle('hidden', !(canPublishOfficial() && !pc.id)); }
+    function markAlertSeen(annId) { const u = getActiveUser(); if (!u) return; u.seenAlerts = [...(u.seenAlerts || []).filter(x => x !== annId), annId].slice(-30); saveMasterDb(); }
+    async function maybeShowPostAlert(tries) {
+      if (alertBusy || !postAlerts.length || !canPost()) return;
+      const u = getActiveUser(), a = postAlerts[0];
+      if ((u.seenAlerts || []).includes(a.annId)) return;
+      const age = (Date.now() + (social.offset || 0)) - a.at;
+      if (a.at && age > ALERT_DAYS * 86400000) return;
+      if (viewRestoring || sxDialog || currentView === 'postcompose') { if ((tries || 0) < 12) setTimeout(() => maybeShowPostAlert((tries || 0) + 1), 2000); return; }
+      alertBusy = true;
+      try {
+        markAlertSeen(a.annId);
+        const d = await cloud().get(`forum/${a.id}`);
+        if (!d) return;
+        const go = await saheConfirm(`${a.title}\n\n${a.extract}`, { ok: 'Ver publicación', cancel: 'Continuar' });
+        if (go) { savedCache.set(a.id, { id: a.id, ...d }); openArticle(`forum|${a.id}`); }
+      } catch (e) { console.warn(e); }
+      finally { alertBusy = false; }
+    }
 
     /* ===== v4.12.0 · Gifs propios: hasta 30 por cuenta, 400 KB cada uno ===== */
     const GIF_MAX = 400 * 1024, GIF_SLOTS = 30, GIF_PREFIX = 'data:image/gif;base64,';
@@ -17984,7 +18021,7 @@ Puedes añadir un comentario corto (opcional, hasta 140 letras).`, { ok: 'Compar
     function stopInbox() {
       inbox.stop.forEach(f => { try { f(); } catch (e) {} });
       Object.assign(inbox, { uid: null, stop: [], messages: [], error: '', loaded: false, newsLoaded: false });
-      announcements = []; announcementState = { uid: null, error: '', at: 0 }; newsAdmin = null; hiddenAuthors = new Set(); article = null;
+      announcements = []; postAlerts = []; announcementState = { uid: null, error: '', at: 0 }; newsAdmin = null; hiddenAuthors = new Set(); article = null;
     }
     /* Funciona también para menores: no depende de las funciones sociales */
     function syncInbox() {
